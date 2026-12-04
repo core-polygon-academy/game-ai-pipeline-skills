@@ -1,0 +1,150 @@
+ceilings: removed 349 hall ceiling faces above +15
+kit meshes textured: 335 in 36 kit collections; [('beacon_amber', 3), ('cable_black', 5), ('composite_black', 100), ('glass_clear', 10), ('glass_smoked', 13), ('hazard_stripes', 7), ('lamp_white', 6), ('led_turq', 8), ('orange', 14), ('paint_yellow', 8), ('shell_white', 87), ('signs_print', 2), ('steel_dark', 52), ('steel_teal', 20)]
+great board meshes: 137
+permit press meshes: 87
+props: 231 sources
+phase materials 0.2s
+railings: 14 runs
+columns: 16
+trusses: 11
+escalators dressed
+floor marks
+glazing + hull
+props modelled {'^PR-BIN': 6, '^PR-BRUSH': 4, '^PR-HOSE': 4, '^PR-PLANT': 6, '^PR-TM7': 6}; removed 438 greybox prop faces
+permit wall faces: 1
+signs: WF-2 instances retargeted 5
+bevelled meshes: 158
+board legs: 4
+jack-leg casings: 2
+bucket top station
+board soffit downlights: 20
+gates: G-7 / G-7W / G-7L cabinets, hoods, decks, treadles rebuilt
+vending: HD-1 / ND-2 / PT-3 shells and fascias, LK-4 bays rebuilt
+totem WF-7 rebuilt
+tube station UR-PS face rebuilt
+call bollards: 2
+gate booth rebuilt
+softened kit box parts: 89
+ceiling: obstacle BVH: 2030 meshes, 233740 triangles in z 6.5..16.38
+ceiling: Great Board keep-out: face [-12.08, 12.08, -1.26, 5.21, 15.18]
+ceiling: frame: 11 secondary trusses, 690 purlins, 30 braces, 12684 tris
+ceiling: ducts: 5 runs (r, b0, b1, seams, hangers, grilles) [(140.0, 295.6, 329.4, 69, 22, 12), (168.0, 295.4, 311.1, 42, 10, 5), (168.0, 312.7, 329.6, 46, 11, 6), (214.0, 295.4, 329.6, 114, 22, 12), (226.0, 295.4, 329.6, 114, 22, 12)]; trays: 4 runs; 14636 tris
+ceiling: AC units: 52 placed, 3 skipped (clash / headroom), 462 tris each
+ceiling: linear LEDs: 246 placed in 22 rows (per height {12.6: 66, 9.6: 177, 16.25: 3}), 194 skipped, 3 hung under the chord clear of the Great Board face, 15252 tris
+ceiling: downlights: 175 placed, 34 skipped, 36 tris each
+ceiling: added triangles (instanced count): 72896
+counter: parked 12 kit instances ['Z03_BL-CB3E-07', 'Z03_BL-HS1-PC-01', 'Z03_BL-HS1-PC-02', 'Z03_BL-HS1-PC-03', 'Z03_BL-HS1-PC-04', 'Z03_BL-HS1-PC-05', 'Z03_UR-CV-PC__0001', 'Z03_UR-CV-PC__0002', 'Z03_UR-CV-PC__0003', 'Z03_UR-CV-PC__0004', 'Z03_WF4-PC', 'Z03_WF5-PC']; removed 36 desk / chair prop faces
+counter: windows [(1.0, 2.8), (5.0, 6.8), (7.6, 9.4)] (closed [1]), 25 shutter slats, pilasters [(-0.15, 0.55), (3.55, 4.25), (6.95, 7.45), (9.5, 9.85)], pendants at s [1.9, 4.2, 6.5, 8.5, 10.8], fire cabinet s (18.72, 19.47), notice board W-SO-B301 s (13.2, 16.5); view right = -s
+counter: added triangles: counter 2062, notice board 62, total 2124
+props: stanchions: gate 8 posts / 4 belts restyled, counter 14 posts / 10 belts; lane centres s {'A': 5.9, 'B': 4.825, 'C': 3.775, 'W3': 8.5}
+props: trolleys: 12 at ['PR-CART-1', 'PR-CART-2', 'PR-CART-3', 'PR-CART-4', 'PR-CART-5', 'PR-CART-6', 'PR-CART-7', 'PR-CART-8', 'PR-CART-9', 'PR-CART-10', 'PR-CART-11', 'PR-CART-12']
+props: luggage: 6 hard-case stacks, 10 loose cases
+props: added triangles: belts 6144, trolleys 17636, luggage 6212, total 29992
+signs: obstacle BVH: 3424 meshes, 466514 triangles above +1.0
+signs: HS-10 shift (0.0, 0.0): rod meets a03_ceil_ducts at +15.88
+signs: HS-10 shift (0.6, 0.0): rod meets a03_ceil_ducts at +15.88
+signs: HS-1 shift (0.0, 0.0): pool point 2.68 m from z03_surface_GB-S6
+signs: HS-1 shift (0.6, 0.0): pool point 2.69 m from z03_surface_GB-S6
+signs: HS-1 shift (-0.6, 0.0): pool point 2.80 m from z03_surface_GB-S6
+signs: HS-1 shift (1.2, 0.0): pool point 2.83 m from z03_surface_GB-S6
+signs: HS-2 shift (0.0, 0.0): rod meets a03_ceil_ac_29 at +14.85
+signs: HS-2 shift (0.6, 0.0): rod meets a03_ceil_ac_29 at +14.85
+signs: HS-2 shift (-0.6, 0.0): rod passes a03_trusses 0.06 m at +16.36
+signs: HS-2 shift (1.2, 0.0): pool point 2.81 m from Z03_UR-O-IN__0006
+signs: HS-3 shift (0.0, 0.0): pool point 2.70 m from a03_bucket_station
+signs: HS-3 shift (0.6, 0.0): pool point 2.92 m from a03_bucket_station
+signs: HS-3 shift (-0.6, 0.0): pool point 2.59 m from a03_bucket_station
+signs: HS-4 shift (0.0, 0.0): pool point 2.13 m from Z03_BL-CT2-13
+signs: HS-4 shift (0.6, 0.0): pool point 2.03 m from Z03_BL-CT2-13
+signs: HS-4 shift (-0.6, 0.0): pool point 2.37 m from Z03_BL-CT2-13
+signs: HS-4 shift (1.2, 0.0): pool point 2.06 m from Z03_BL-CT2-13
+signs: HS-4 shift (-1.2, 0.0): pool point 2.70 m from Z03_BL-CT2-13
+signs: HS-4 shift (0.0, 1.0): pool point 2.26 m from Z03_BL-CT2-13
+signs: HS-4 shift (0.0, -1.0): pool point 2.10 m from Z03_BL-CT2-13
+signs: HS-4 shift (1.8, 0.0): pool point 2.24 m from Z03_BL-CT2-13
+signs: hanging HS-10 @ 473.57,298.10 (shift -0.6/+0.0) face0 z 4.30-5.14 rods [12.39, 12.39] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-1 @ 483.91,289.63 (shift -1.2/+0.0) face1 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-2 @ 490.76,292.67 (shift -1.2/+0.0) face4 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-3 @ 497.37,293.81 (shift +1.2/+0.0) face3 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-4 @ 471.58,258.87 (shift -1.8/+0.0) face2 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-5 @ 482.00,264.00 (shift +0.0/+0.0) face5 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-6 @ 441.00,262.00 (shift +0.0/+0.0) face1 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-OUT']
+signs: hanging HS-7 @ 458.00,246.00 (shift +0.0/+0.0) face4 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-OUT']
+signs: hanging HS-8 @ 449.50,304.00 (shift +0.0/+0.0) face0 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-IN']
+signs: hanging HS-9 @ 476.00,236.00 (shift +0.0/+0.0) face2 z 4.45-5.29 rods [12.24, 12.24] m to ['z03_surface_S-RF-OUT']
+signs: hanging signs placed 10/10, tris 8820
+signs: column wraps: 13 ID boxes, 96 LED dashes, tris 2754; C-317 box +2.5; C-321 box +2.5; C-325 box +2.5; C-303 box at +2.5: a03_counter 0.02 m; C-303 box at +4.1: a03_counter 0.01 m; C-303 box at +5.6: z03_wall_W-SO-FACE-UP 0.03 m; C-303 box +8.6; C-307 box +2.5; D-303 box +2.5; D-307 box +2.5; D-311 box +2.5; D-315 box +2.5; D-319 box +2.5; D-323 box +2.5; D-327 box +2.5; S-36 box on z03_structure_C-URR face area 4.20 m2, +4.0
+signs: floor paint: 9/9 markings, tris 130, lift 3 mm; chev (445.0, 291.2) quads 6 floor +0.000; chev (464.5, 298.6) quads 6 floor +0.000; chev (474.5, 283.5) quads 6 floor +0.000; chev (452.6, 267.5) quads 6 floor +0.000; chev (485.2, 294.4) quads 4 floor +0.000; sten (442.0, 284.0) quads 9 floor +0.000; sten (454.4, 281.6) quads 11 floor +0.000; sten (470.0, 302.4) quads 8 floor +0.000; sten (481.5, 247.0) quads 9 floor +0.000
+signs: added triangles: hanging signs 8820, column wraps 2754, floor paint 130, total 11704
+island: parked kit instances Z03_VD-ND2, Z03_WB-WS3D; stall in the ND-2 frame on the C-URR pillar, pod in the WS-3D frame
+island: anchor a03_island_fx_steam_1 plan 451.91 287.15 z 1.45 {"fx": "steam", "radius_m": 0.23, "src": "noodle stall pot"}
+island: anchor a03_island_fx_steam_2 plan 452.33 286.53 z 1.45 {"fx": "steam", "radius_m": 0.23, "src": "noodle stall pot"}
+island: anchor a03_island_fx_steam_3 plan 452.77 285.87 z 1.31 {"fx": "steam", "radius_m": 0.16, "src": "noodle stall pot"}
+island: anchor a03_island_seat_stall_1 plan 453.54 288.74 z 0.0 {"seat": {"group": "stall_stools", "yaw_deg": 56.0, "seat_h": 0.76, "kind": "stool"}}
+island: anchor a03_island_seat_stall_2 plan 454.04 287.99 z 0.0 {"seat": {"group": "stall_stools", "yaw_deg": 56.0, "seat_h": 0.76, "kind": "stool"}}
+island: anchor a03_island_seat_stall_3 plan 454.55 287.24 z 0.0 {"seat": {"group": "stall_stools", "yaw_deg": 56.0, "seat_h": 0.76, "kind": "stool"}}
+island: anchor a03_island_seat_stall_4 plan 451.1 289.07 z 0.0 {"seat": {"group": "stall_stools", "yaw_deg": 326.0, "seat_h": 0.76, "kind": "stool"}}
+island: anchor a03_island_seat_stall_5 plan 451.62 289.42 z 0.0 {"seat": {"group": "stall_stools", "yaw_deg": 326.0, "seat_h": 0.76, "kind": "stool"}}
+island: anchor a03_island_seat_pod_1 plan 458.26 289.85 z 0.0 {"seat": {"group": "pod_bench", "yaw_deg": 138.0, "seat_h": 0.47, "kind": "bench"}}
+island: anchor a03_island_seat_pod_2 plan 457.51 289.19 z 0.0 {"seat": {"group": "pod_bench", "yaw_deg": 138.0, "seat_h": 0.47, "kind": "bench"}}
+island: anchor a03_island_seat_pod_3 plan 456.77 288.52 z 0.0 {"seat": {"group": "pod_bench", "yaw_deg": 138.0, "seat_h": 0.47, "kind": "bench"}}
+island: anchor a03_island_seat_pod_4 plan 457.13 291.1 z 0.0 {"seat": {"group": "pod_bench", "yaw_deg": 318.0, "seat_h": 0.47, "kind": "bench"}}
+island: anchor a03_island_seat_pod_5 plan 456.39 290.43 z 0.0 {"seat": {"group": "pod_bench", "yaw_deg": 318.0, "seat_h": 0.47, "kind": "bench"}}
+island: anchor a03_island_seat_pod_6 plan 455.64 289.77 z 0.0 {"seat": {"group": "pod_bench", "yaw_deg": 318.0, "seat_h": 0.47, "kind": "bench"}}
+island: anchors: steam 3, seats 11
+island: added triangles: stall 5984, pod 4080, total 10064
+walls: rim windows: 144 hull vertices +12.1 -> +15.5; 12 SPD-S storm-shutter kit instances parked
+walls: obstacle BVH: 5072 meshes, 641430 triangles
+walls: hall-facing wall planes: 38 (W-HULL, W-S295, W-S330A, W-SO-B301, W-SO-FACE, W-SO-FL1, W-SO-FL2, W-SO-R174, W-ST-B301, W-ST-R186, W-WC)
+walls: glass tube column on W-SO-FACE s 4.0 (plan (469.05, 316.65)) +3.95..+7.85, 1427 tris; clearance probes: 4.2:0.29 a03_counter, 5.5:clear, 7.0:clear, 7.8:clear
+walls: run pieces 135, joined across plane edges 42
+walls: rim: 12 bays raised to +15.5; parts within 0.6 m in front of the new glass: {'a03_glazing': 15}
+walls: backdrop card: 75.3 m x 12.5 m, 1.5 m outside the rim glazing (image 4:1 -> 6.0:1), unlit
+walls: anchor a03_walls_fx_steam_0 plan 476.0 308.44 z 2.2 {"fx": "steam", "kind": "vent", "radius_m": 0.35, "dir": [-0.792, 0.0, -0.61], "src": "wall vent W-SO-FACE (v1)"}
+walls: anchor a03_walls_fx_steam_1 plan 473.26 312.0 z 6.4 {"fx": "steam", "kind": "vent", "radius_m": 0.35, "dir": [-0.792, 0.0, -0.61], "src": "wall vent W-SO-FACE (v1)"}
+walls: anchor a03_walls_fx_steam_2 plan 412.57 250.91 z 2.2 {"fx": "steam", "kind": "vent", "radius_m": 0.35, "dir": [0.783, 0.0, 0.623], "src": "wall vent W-HULL (v2)"}
+walls: anchor a03_walls_fx_steam_3 plan 420.63 241.3 z 2.2 {"fx": "steam", "kind": "vent", "radius_m": 0.35, "dir": [0.749, 0.0, 0.663], "src": "wall vent W-HULL (v2)"}
+walls: runs (pieces, metres): conduit_a 38 / 443 m, conduit_b 35 / 448 m, pipe_grey 20 / 417 m, pipe_orange 19 / 319 m, pipe_upper 23 / 358 m
+walls: fittings: ac 33, ac_skipped 17, box 50, box_skipped 15, lamp 62, lamp_skipped 25, riser 33, vent_high 34, vent_high_skipped 18, vent_low 33, vent_low_skipped 23
+walls: rim / banners: banner_hull 9, banner_pier 5, banner_pier_skipped 6, shutter_housing 12
+walls: plane W-HULL@(391.45, 282.01) s 12.6 m, z 8.1..18.0, datum +8.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-HULL@(404.92, 260.85) s 12.6 m, z 0.1..18.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-HULL@(420.54, 241.22) s 12.6 m, z 0.1..18.0, datum -0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-HULL@(397.91, 271.25) s 12.6 m, z 0.1..18.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-HULL@(412.48, 250.83) s 12.6 m, z 0.1..18.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-HULL@(385.56, 293.08) s 12.6 m, z 8.1..18.0, datum +8.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-HULL@(426.75, 234.38) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(448.49, 214.28) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(439.63, 221.87) s 5.6 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(467.57, 200.23) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(472.55, 197.01) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(462.67, 203.56) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(457.85, 207.02) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(477.6, 193.92) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(443.94, 218.09) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(430.89, 230.15) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(435.14, 226.02) s 5.2 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-HULL@(452.98, 210.7) s 5.6 m, z 8.1..18.0, datum +8.00, runs conduit_a:0, conduit_b:0, pipe_orange:0, pipe_grey:0, pipe_upper:1
+walls: plane W-S295@(436.95, 323.75) s 120.0 m, z 3.6..18.0, datum +3.65, runs conduit_a:8, conduit_b:8, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-S330A@(516.83, 256.34) s 92.0 m, z 0.1..18.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1, pipe_upper:3
+walls: plane W-SO-B301@(459.05, 315.19) s 19.0 m, z 0.2..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1
+walls: plane W-SO-FACE@(473.92, 311.34) s 22.3 m, z 0.2..8.0, datum +0.00, runs conduit_a:5, conduit_b:2, pipe_orange:2, pipe_grey:2
+walls: plane W-SO-FL1@(484.62, 305.65) s 10.0 m, z 2.4..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1
+walls: plane W-SO-FL2@(497.38, 316.8) s 23.9 m, z -3.6..8.0, datum -6.00, runs conduit_a:2, conduit_b:2, pipe_orange:1, pipe_grey:1, pipe_upper:1
+walls: plane W-SO-R174@(443.89, 323.02) s 7.6 m, z 2.4..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1
+walls: plane W-SO-R174@(447.02, 316.94) s 6.1 m, z 0.2..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1
+walls: plane W-SO-R174@(449.62, 312.3) s 4.6 m, z 3.6..8.0, datum +3.20, runs conduit_a:1, conduit_b:1
+walls: plane W-ST-B301@(417.48, 290.21) s 54.0 m, z 2.4..8.0, datum -0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:3
+walls: plane W-ST-R186@(432.94, 318.52) s 6.5 m, z 0.2..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1
+walls: plane W-ST-R186@(438.21, 308.51) s 5.4 m, z 0.2..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:0
+walls: plane W-ST-R186@(435.49, 313.45) s 4.9 m, z 0.2..8.0, datum +0.00, runs conduit_a:1, conduit_b:1, pipe_orange:1, pipe_grey:1
+walls: plane W-ST-R186@(440.24, 304.95) s 1.6 m, z 0.2..8.0, datum -0.00, runs conduit_a:1, conduit_b:1, pipe_orange:0, pipe_grey:0
+walls: plane W-WC@(482.98, 204.47) s 7.2 m, z 3.6..7.6, datum +3.45, runs conduit_a:1, conduit_b:1
+walls: plane W-WC@(473.88, 210.19) s 4.8 m, z 3.6..7.6, datum +3.45, runs conduit_a:1, conduit_b:1
+walls: plane W-WC@(477.89, 207.58) s 4.8 m, z 3.6..7.6, datum +3.45, runs conduit_a:1, conduit_b:1
+walls: plane W-WC@(474.59, 209.72) s 3.1 m, z 0.2..3.6, datum +0.00, runs conduit_a:1, conduit_b:1
+walls: plane W-WC@(478.61, 207.13) s 3.1 m, z 0.2..3.6, datum +0.00, runs conduit_a:1, conduit_b:1
+walls: plane W-WC@(480.97, 205.67) s 2.5 m, z 0.2..3.6, datum +0.00, runs conduit_a:1, conduit_b:1
+walls: steam anchors: 4
+walls: added triangles: services 55236, tube 1427, rim + backdrop + banners 1786, total 58449
+saved <central-city>/blender/central-city_ART-Z03.blend

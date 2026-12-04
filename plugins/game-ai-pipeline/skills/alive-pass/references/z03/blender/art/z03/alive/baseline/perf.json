@@ -1,0 +1,673 @@
+{
+ "about": "T-002 fps baseline, zone 03, 1600x900 headless Chrome (ANGLE Metal, M2 Pro), pixelRatio 1, before any alive-pass change (commit 02a1c3a, GLB from T-001). fps = requestAnimationFrame timing over 3 s after the view settled (shoot_alive.mjs). capped = normal vsync (what a player sees, ceiling 60); uncapped = --uncapped (Chrome --disable-gpu-vsync --disable-frame-rate-limit), shows the headroom. calls/tris = one full frame incl. post chain; scene_* = scene only. Every zone inside the 250 m load radius is drawn, so tris exceed zone_03's own 320k.",
+ "how": "node blender/art/z03/alive/shoot_alive.mjs <out> --look <id> [--uncapped]",
+ "looks": {
+  "bright": {
+   "date": "2026-10-12T08:32:19.889Z",
+   "views": {
+    "v1": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.8,
+     "fps_uncapped": 189.2,
+     "p95_ms_uncapped": 6.1,
+     "calls": 208,
+     "tris": 2073852,
+     "scene_calls": 194,
+     "scene_tris": 2073838
+    },
+    "v2": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.8,
+     "fps_uncapped": 213.1,
+     "p95_ms_uncapped": 5.9,
+     "calls": 100,
+     "tris": 876186,
+     "scene_calls": 86,
+     "scene_tris": 876172
+    },
+    "g_gates": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.8,
+     "fps_uncapped": 192.8,
+     "p95_ms_uncapped": 6.3,
+     "calls": 181,
+     "tris": 1772642,
+     "scene_calls": 167,
+     "scene_tris": 1772628
+    },
+    "b_island": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.7,
+     "fps_uncapped": 179.5,
+     "p95_ms_uncapped": 6.6,
+     "calls": 201,
+     "tris": 2026834,
+     "scene_calls": 187,
+     "scene_tris": 2026820
+    },
+    "ceil": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.7,
+     "fps_uncapped": 230.7,
+     "p95_ms_uncapped": 5,
+     "calls": 106,
+     "tris": 902580,
+     "scene_calls": 92,
+     "scene_tris": 902566
+    }
+   },
+   "min_fps_capped": 60,
+   "min_fps_uncapped": 179.5
+  },
+  "airport": {
+   "date": "2026-10-12T08:33:27.757Z",
+   "views": {
+    "v1": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.8,
+     "fps_uncapped": 71.2,
+     "p95_ms_uncapped": 15,
+     "calls": 238,
+     "tris": 2208364,
+     "scene_calls": 224,
+     "scene_tris": 2208350,
+     "fps_uncapped_repeat": 69.8
+    },
+    "v2": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.7,
+     "fps_uncapped": 90.6,
+     "p95_ms_uncapped": 12.2,
+     "calls": 130,
+     "tris": 1010698,
+     "scene_calls": 116,
+     "scene_tris": 1010684,
+     "fps_uncapped_repeat": 89.1
+    },
+    "g_gates": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.8,
+     "fps_uncapped": 75.5,
+     "p95_ms_uncapped": 14.3,
+     "calls": 211,
+     "tris": 1907154,
+     "scene_calls": 197,
+     "scene_tris": 1907140,
+     "fps_uncapped_repeat": 73.8
+    },
+    "b_island": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.7,
+     "fps_uncapped": 67.9,
+     "p95_ms_uncapped": 16.3,
+     "calls": 231,
+     "tris": 2161346,
+     "scene_calls": 217,
+     "scene_tris": 2161332,
+     "fps_uncapped_repeat": 67.2
+    },
+    "ceil": {
+     "fps_capped": 60,
+     "p95_ms_capped": 16.7,
+     "fps_uncapped": 105,
+     "p95_ms_uncapped": 10.6,
+     "calls": 136,
+     "tris": 1037092,
+     "scene_calls": 122,
+     "scene_tris": 1037078,
+     "fps_uncapped_repeat": 104.7
+    }
+   },
+   "min_fps_capped": 60,
+   "min_fps_uncapped": 67.9
+  }
+ },
+ "machine": {
+  "bright": {
+   "capped": {
+    "before": {
+     "loadavg": [
+      2.81,
+      2.79,
+      2.87
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 1.1
+     },
+     "codex": {
+      "n": 11,
+      "cpu": 0.3
+     },
+     "chrome": {
+      "n": 44,
+      "cpu": 15.5
+     },
+     "node": {
+      "n": 12,
+      "cpu": 46.5
+     },
+     "top_cpu": [
+      {
+       "pid": 81059,
+       "cpu": 46.4,
+       "cmd": "node"
+      },
+      {
+       "pid": 3061,
+       "cpu": 8.7,
+       "cmd": "Google"
+      },
+      {
+       "pid": 1044,
+       "cpu": 7.1,
+       "cmd": "claude"
+      },
+      {
+       "pid": 411,
+       "cpu": 6.3,
+       "cmd": "WindowServer"
+      },
+      {
+       "pid": 43518,
+       "cpu": 4.6,
+       "cmd": "Google"
+      },
+      {
+       "pid": 36622,
+       "cpu": 3.4,
+       "cmd": "Visual"
+      },
+      {
+       "pid": 40463,
+       "cpu": 2.5,
+       "cmd": "claude"
+      },
+      {
+       "pid": 494,
+       "cpu": 2.3,
+       "cmd": "syspolicyd"
+      }
+     ]
+    },
+    "after": {
+     "loadavg": [
+      3.12,
+      2.86,
+      2.89
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 1.4
+     },
+     "codex": {
+      "n": 7,
+      "cpu": 0.4
+     },
+     "chrome": {
+      "n": 52,
+      "cpu": 61
+     },
+     "node": {
+      "n": 8,
+      "cpu": 0.5
+     },
+     "top_cpu": [
+      {
+       "pid": 81074,
+       "cpu": 29.2,
+       "cmd": "Google"
+      },
+      {
+       "pid": 411,
+       "cpu": 25.5,
+       "cmd": "WindowServer"
+      },
+      {
+       "pid": 81068,
+       "cpu": 19.2,
+       "cmd": "Google"
+      },
+      {
+       "pid": 3061,
+       "cpu": 8.7,
+       "cmd": "Google"
+      },
+      {
+       "pid": 36622,
+       "cpu": 3.8,
+       "cmd": "Visual"
+      },
+      {
+       "pid": 494,
+       "cpu": 2.9,
+       "cmd": "syspolicyd"
+      },
+      {
+       "pid": 43518,
+       "cpu": 2.7,
+       "cmd": "Google"
+      },
+      {
+       "pid": 2043,
+       "cpu": 2.3,
+       "cmd": "Visual"
+      }
+     ]
+    }
+   },
+   "uncapped": {
+    "before": {
+     "loadavg": [
+      3.12,
+      2.86,
+      2.89
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 1.2
+     },
+     "codex": {
+      "n": 6,
+      "cpu": 4.8
+     },
+     "chrome": {
+      "n": 44,
+      "cpu": 39.5
+     },
+     "node": {
+      "n": 7,
+      "cpu": 45.3
+     },
+     "top_cpu": [
+      {
+       "pid": 81443,
+       "cpu": 44.8,
+       "cmd": "node"
+      },
+      {
+       "pid": 86890,
+       "cpu": 28.8,
+       "cmd": "Google"
+      },
+      {
+       "pid": 411,
+       "cpu": 15.7,
+       "cmd": "WindowServer"
+      },
+      {
+       "pid": 79125,
+       "cpu": 4.8,
+       "cmd": "codex"
+      },
+      {
+       "pid": 3061,
+       "cpu": 4.7,
+       "cmd": "Google"
+      },
+      {
+       "pid": 79345,
+       "cpu": 4.3,
+       "cmd": "Application"
+      },
+      {
+       "pid": 494,
+       "cpu": 3.5,
+       "cmd": "syspolicyd"
+      },
+      {
+       "pid": 342,
+       "cpu": 2.8,
+       "cmd": "fseventsd"
+      }
+     ]
+    },
+    "after": {
+     "loadavg": [
+      5.18,
+      3.34,
+      3.06
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 3.3
+     },
+     "codex": {
+      "n": 5,
+      "cpu": 0
+     },
+     "chrome": {
+      "n": 52,
+      "cpu": 181.5
+     },
+     "node": {
+      "n": 6,
+      "cpu": 0.1
+     },
+     "top_cpu": [
+      {
+       "pid": 81452,
+       "cpu": 123.8,
+       "cmd": "Google"
+      },
+      {
+       "pid": 81775,
+       "cpu": 85.7,
+       "cmd": "deleted"
+      },
+      {
+       "pid": 53988,
+       "cpu": 57.3,
+       "cmd": "cloudd"
+      },
+      {
+       "pid": 81850,
+       "cpu": 50.8,
+       "cmd": "intelligenceflowd"
+      },
+      {
+       "pid": 81479,
+       "cpu": 41.1,
+       "cmd": "Google"
+      },
+      {
+       "pid": 78785,
+       "cpu": 17,
+       "cmd": "mobileassetd"
+      },
+      {
+       "pid": 681,
+       "cpu": 12.9,
+       "cmd": "accountsd"
+      },
+      {
+       "pid": 3061,
+       "cpu": 11.2,
+       "cmd": "Google"
+      }
+     ]
+    }
+   }
+  },
+  "airport": {
+   "capped": {
+    "before": {
+     "loadavg": [
+      5.18,
+      3.34,
+      3.06
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 2.1
+     },
+     "codex": {
+      "n": 5,
+      "cpu": 0
+     },
+     "chrome": {
+      "n": 44,
+      "cpu": 12.1
+     },
+     "node": {
+      "n": 6,
+      "cpu": 41.6
+     },
+     "top_cpu": [
+      {
+       "pid": 81775,
+       "cpu": 81.1,
+       "cmd": "deleted"
+      },
+      {
+       "pid": 53988,
+       "cpu": 51.7,
+       "cmd": "cloudd"
+      },
+      {
+       "pid": 81852,
+       "cpu": 41.4,
+       "cmd": "node"
+      },
+      {
+       "pid": 681,
+       "cpu": 15.1,
+       "cmd": "accountsd"
+      },
+      {
+       "pid": 81850,
+       "cpu": 12.1,
+       "cmd": "intelligenceflowd"
+      },
+      {
+       "pid": 412,
+       "cpu": 11.1,
+       "cmd": "tccd"
+      },
+      {
+       "pid": 53986,
+       "cpu": 10.5,
+       "cmd": "tccd"
+      },
+      {
+       "pid": 672,
+       "cpu": 9.1,
+       "cmd": "ContinuityCaptureAgent"
+      }
+     ]
+    },
+    "after": {
+     "loadavg": [
+      7.09,
+      4.06,
+      3.34
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 2.1
+     },
+     "codex": {
+      "n": 11,
+      "cpu": 23.5
+     },
+     "chrome": {
+      "n": 52,
+      "cpu": 37
+     },
+     "node": {
+      "n": 18,
+      "cpu": 3
+     },
+     "top_cpu": [
+      {
+       "pid": 611,
+       "cpu": 56.6,
+       "cmd": "secd"
+      },
+      {
+       "pid": 87191,
+       "cpu": 49,
+       "cmd": "ecosystemd"
+      },
+      {
+       "pid": 87189,
+       "cpu": 45.9,
+       "cmd": "ecosystemanalyticsd"
+      },
+      {
+       "pid": 83402,
+       "cpu": 32.9,
+       "cmd": "heard"
+      },
+      {
+       "pid": 83403,
+       "cpu": 30.9,
+       "cmd": "syncdefaultsd"
+      },
+      {
+       "pid": 411,
+       "cpu": 20,
+       "cmd": "WindowServer"
+      },
+      {
+       "pid": 82407,
+       "cpu": 16.7,
+       "cmd": "codex"
+      },
+      {
+       "pid": 81886,
+       "cpu": 13.9,
+       "cmd": "Google"
+      }
+     ]
+    }
+   },
+   "uncapped": {
+    "before": {
+     "loadavg": [
+      7.09,
+      4.06,
+      3.34
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 1.5
+     },
+     "codex": {
+      "n": 11,
+      "cpu": 45.1
+     },
+     "chrome": {
+      "n": 44,
+      "cpu": 9.9
+     },
+     "node": {
+      "n": 18,
+      "cpu": 47
+     },
+     "top_cpu": [
+      {
+       "pid": 83405,
+       "cpu": 46.2,
+       "cmd": "node"
+      },
+      {
+       "pid": 87191,
+       "cpu": 40.7,
+       "cmd": "ecosystemd"
+      },
+      {
+       "pid": 87189,
+       "cpu": 38.1,
+       "cmd": "ecosystemanalyticsd"
+      },
+      {
+       "pid": 83402,
+       "cpu": 31.5,
+       "cmd": "heard"
+      },
+      {
+       "pid": 420,
+       "cpu": 19.9,
+       "cmd": "coreaudiod"
+      },
+      {
+       "pid": 681,
+       "cpu": 19.8,
+       "cmd": "accountsd"
+      },
+      {
+       "pid": 36476,
+       "cpu": 16.4,
+       "cmd": "trustd"
+      },
+      {
+       "pid": 82404,
+       "cpu": 15.7,
+       "cmd": "codex"
+      }
+     ]
+    },
+    "after": {
+     "loadavg": [
+      5.23,
+      3.94,
+      3.33
+     ],
+     "cpus": 12,
+     "blender": {
+      "n": 1,
+      "cpu": 0.9
+     },
+     "codex": {
+      "n": 11,
+      "cpu": 2.3
+     },
+     "chrome": {
+      "n": 52,
+      "cpu": 202.3
+     },
+     "node": {
+      "n": 18,
+      "cpu": 0.1
+     },
+     "top_cpu": [
+      {
+       "pid": 83414,
+       "cpu": 116.6,
+       "cmd": "Google"
+      },
+      {
+       "pid": 83767,
+       "cpu": 99,
+       "cmd": "Python"
+      },
+      {
+       "pid": 86890,
+       "cpu": 53.4,
+       "cmd": "Google"
+      },
+      {
+       "pid": 83421,
+       "cpu": 23,
+       "cmd": "Google"
+      },
+      {
+       "pid": 36622,
+       "cpu": 7.1,
+       "cmd": "Visual"
+      },
+      {
+       "pid": 411,
+       "cpu": 6.4,
+       "cmd": "WindowServer"
+      },
+      {
+       "pid": 3061,
+       "cpu": 5.1,
+       "cmd": "Google"
+      },
+      {
+       "pid": 1044,
+       "cpu": 4,
+       "cmd": "claude"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "notes": [
+  "Running alongside: the user's GUI Blender 4.5 (pid 6154, idle ~1% cpu, untouched), T-007's codex-image-gen jobs (5-17 codex processes, mostly waiting on the network, 0-45% cpu in bursts), the user's own Chrome (~44 processes) and the vite dev server. Load average 2.4-7.1 on 12 cores.",
+  "T-001's 25-36 fps came from __demo.fps() read right after a teleport/settle (the HUD average still includes the load stall), not from steady rendering.",
+  "airport is ~2.7x heavier than bright (uncapped 67-105 vs 180-231 fps): its 12 point-light pools and the hanging fixtures; bright has no pools.",
+  "Two airport uncapped runs agree within 2 fps."
+ ]
+}

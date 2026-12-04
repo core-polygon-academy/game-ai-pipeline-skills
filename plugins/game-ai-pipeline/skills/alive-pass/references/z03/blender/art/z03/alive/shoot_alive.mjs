@@ -1,0 +1,185 @@
+// Zone 03 alive pass: shoot the walkable demo at the concept-matched views (alive/views.json).
+//
+//   node blender/art/z03/alive/shoot_alive.mjs <outdir> [--look id] [--query "&x=1"] [--only v1,v2]
+//        [--views file.json] [--perf-seconds 3] [--no-perf] [--uncapped] [--url http://localhost:5178/]
+//
+// Per view: <outdir>/<id>.png (1600x900, HUD hidden) and one line "<id> fps .. calls .. tris ..".
+// <outdir>/shoot.json holds everything: look, gpu, per-view stats, console errors, what else was running.
+// fps = requestAnimationFrame timing of the live render loop over --perf-seconds after the view has
+// settled (not __demo.fps(), which still averages the teleport). calls / tris = one full frame
+// (scene + post chain) counted with renderer.info.autoReset off; scene_calls / scene_tris = one plain
+// renderer.render(scene, camera) without the post chain.
+// --uncapped launches Chrome without vsync / frame-rate limit, so fps shows the headroom above 60
+// (the default run is vsync-capped at 60, which is what a player sees).
+// Then: python3 blender/art/z03/alive/compare.py <outdir>   (demo | concept sheets for v1, v2)
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const C = path.resolve(HERE, '../../../..'); // central-city
+
+// playwright-core does not resolve from blender/art/z03: try the demo's node_modules, then /tmp/pw.
+function loadPlaywright() {
+  for (const base of [path.join(C, 'walkable-demo'), '/tmp/pw', HERE]) {
+    try { return createRequire(path.join(base, 'package.json'))('playwright-core'); } catch { /* next */ }
+  }
+  throw new Error('playwright-core not found (looked in walkable-demo/node_modules and /tmp/pw/node_modules)');
+}
+
+function parseArgs(argv) {
+  const a = { out: null, look: null, query: '', only: null, views: path.join(HERE, 'views.json'), perf: 3, uncapped: false, url: 'http://localhost:5178/' };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    const next = () => { if (i + 1 >= argv.length) throw new Error(`${k} needs a value`); return argv[++i]; };
+    if (k === '--look') a.look = next();
+    else if (k === '--query') a.query = next();
+    else if (k === '--only') a.only = next().split(',').map((s) => s.trim()).filter(Boolean);
+    else if (k === '--views') a.views = path.resolve(next());
+    else if (k === '--perf-seconds') a.perf = Number(next());
+    else if (k === '--no-perf') a.perf = 0;
+    else if (k === '--uncapped') a.uncapped = true;
+    else if (k === '--url') a.url = next();
+    else if (k.startsWith('--')) throw new Error(`unknown option ${k}`);
+    else if (!a.out) a.out = path.resolve(k);
+    else throw new Error(`unexpected argument ${k}`);
+  }
+  if (!a.out) throw new Error('usage: node shoot_alive.mjs <outdir> [--look id] [--query "&x=1"] [--only v1,v2]');
+  return a;
+}
+
+// What else is using the machine (Blender, codex, other Chrome / node jobs) while we measure.
+function machine() {
+  let procs = [];
+  try {
+    const ps = execSync('ps -Ao pid,pcpu,pmem,comm', { encoding: 'utf8' }).split('\n').slice(1);
+    procs = ps.map((l) => l.trim().split(/\s+/)).filter((p) => p.length >= 4)
+      .map(([pid, cpu, mem, ...cmd]) => ({ pid: +pid, cpu: +cpu, mem: +mem, cmd: cmd.join(' ') }));
+  } catch { /* ps unavailable */ }
+  const pick = (re) => procs.filter((p) => re.test(p.cmd));
+  const sum = (list) => ({ n: list.length, cpu: +list.reduce((s, p) => s + p.cpu, 0).toFixed(1) });
+  const top = [...procs].sort((p, q) => q.cpu - p.cpu).slice(0, 8)
+    .map((p) => ({ pid: p.pid, cpu: p.cpu, cmd: path.basename(p.cmd.split(' ')[0]).slice(0, 60) }));
+  return {
+    loadavg: os.loadavg().map((x) => +x.toFixed(2)),
+    cpus: os.cpus().length,
+    blender: sum(pick(/Blender\.app|\/blender$/i)),
+    codex: sum(pick(/codex/i)),
+    chrome: sum(pick(/Google Chrome/)),
+    node: sum(pick(/(^|\/)node$/)),
+    top_cpu: top,
+  };
+}
+
+const args = parseArgs(process.argv.slice(2));
+const { chromium } = loadPlaywright();
+fs.mkdirSync(args.out, { recursive: true });
+let views = JSON.parse(fs.readFileSync(args.views, 'utf8'));
+views = Array.isArray(views) ? views : views.views;
+if (args.only) views = views.filter((v) => args.only.includes(v.id));
+if (!views.length) throw new Error('no views selected');
+
+const query = `${args.look ? `&look=${encodeURIComponent(args.look)}` : ''}${args.query}`;
+const machineBefore = machine();
+const chromeArgs = ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'];
+if (args.uncapped) chromeArgs.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: chromeArgs });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+const logs = [];
+page.on('console', (m) => logs.push({ type: m.type(), text: m.text() }));
+page.on('pageerror', (e) => logs.push({ type: 'pageerror', text: e.message }));
+const url = `${args.url}?spawn=03:X-B${query}`;
+await page.goto(url);
+await page.waitForFunction(() => window.__demo && window.__demo.ready, null, { timeout: 120000 });
+await page.evaluate(() => Promise.all([__demo.characterReady, __demo.npcsReady]).catch(() => null));
+const info = await page.evaluate(() => {
+  const gl = __demo.renderer.getContext();
+  const ext = gl.getExtension('WEBGL_debug_renderer_info');
+  const h = document.getElementById('hud'); if (h) h.style.display = 'none';
+  return {
+    look: __demo.looks.id,
+    gpu: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '?',
+    pixelRatio: __demo.renderer.getPixelRatio(),
+    zone03: __demo.level.log.filter((r) => r.id === 'zone_03'),
+  };
+});
+console.log(`look ${info.look} · ${info.gpu} · ${url}${args.uncapped ? ' · uncapped' : ''}`);
+
+const results = [];
+for (const v of views) {
+  const st = await page.evaluate(async (v) => {
+    const d = __demo;
+    const yaw = Math.atan2(v.look[0] - v.pos[0], v.look[2] - v.pos[2]);
+    await d.teleport(v.pos, yaw);
+    await d.settle();
+    d.advance(0.5, 30);
+    d.cam.yaw += v.yaw || 0;
+    d.cam.setPitch(v.pitch ?? 0);
+    if (v.dist) { d.cam.boom = v.dist; d.cam.distance = v.dist; }
+    if (v.fov) { d.camera.fov = v.fov; d.camera.updateProjectionMatrix(); }
+    d.advance(0.6, 30);
+    await d.settle();
+    d.advance(0.1, 30);
+    const c = d.camera.position;
+    return { cam: [c.x, c.y, c.z].map((x) => +x.toFixed(2)), camDist: +d.cam.distance.toFixed(2), player: d.player.position.toArray().map((x) => +x.toFixed(2)), ground: d.player.onGround };
+  }, v);
+  const b64 = await page.evaluate(async () => {
+    const blob = await __demo.snapshot();
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return btoa(s);
+  });
+  fs.writeFileSync(path.join(args.out, `${v.id}.png`), Buffer.from(b64, 'base64'));
+  // one full frame's draw calls and triangles
+  Object.assign(st, await page.evaluate(() => {
+    const r = __demo.renderer;
+    r.info.autoReset = false; r.info.reset();
+    __demo.looks.render();
+    const out = { calls: r.info.render.calls, tris: r.info.render.triangles };
+    r.info.reset();
+    r.render(__demo.scene, __demo.camera); // the scene alone, without the post chain
+    out.scene_calls = r.info.render.calls; out.scene_tris = r.info.render.triangles;
+    r.info.autoReset = true;
+    return out;
+  }));
+  if (args.perf > 0) {
+    Object.assign(st, await page.evaluate(async (secs) => {
+      await new Promise((r) => setTimeout(r, 500)); // let the live loop settle after the scripted advance
+      const t = [];
+      await new Promise((done) => {
+        const tick = (now) => { t.push(now); if (now - t[0] < secs * 1000) requestAnimationFrame(tick); else done(); };
+        requestAnimationFrame(tick);
+      });
+      const dt = t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b);
+      const q = (p) => dt[Math.min(dt.length - 1, Math.floor(p * dt.length))];
+      return {
+        fps: +((t.length - 1) / ((t[t.length - 1] - t[0]) / 1000)).toFixed(1),
+        frames: t.length - 1,
+        ms_median: +q(0.5).toFixed(1), ms_p95: +q(0.95).toFixed(1), ms_max: +dt[dt.length - 1].toFixed(1),
+      };
+    }, args.perf));
+  }
+  st.id = v.id;
+  results.push(st);
+  console.log(`${v.id} fps ${st.fps ?? '-'} calls ${st.calls} tris ${st.tris} (scene ${st.scene_calls} / ${st.scene_tris}) · p95 ${st.ms_p95 ?? '-'} ms · cam ${st.cam.join(',')} d ${st.camDist}${st.ground ? '' : ' · NOT ON GROUND'}`);
+}
+
+const pageerrors = logs.filter((l) => l.type === 'pageerror');
+const errors = logs.filter((l) => l.type === 'error' && !/\[vite\]/.test(l.text));
+const warnings = logs.filter((l) => l.type === 'warning' && !/\[vite\]/.test(l.text));
+const report = {
+  date: new Date().toISOString(), url, look: info.look, gpu: info.gpu, viewport: [1600, 900], pixelRatio: info.pixelRatio,
+  perfSeconds: args.perf, uncapped: args.uncapped, zone03: info.zone03, views: results,
+  pageerrors: pageerrors.map((l) => l.text), consoleErrors: errors.map((l) => l.text), warnings: warnings.map((l) => l.text).slice(0, 20),
+  machine: { before: machineBefore, after: machine() },
+};
+fs.writeFileSync(path.join(args.out, 'shoot.json'), JSON.stringify(report, null, 1));
+console.log(`pageerrors ${pageerrors.length} · console errors ${errors.length} · warnings ${warnings.length}`);
+for (const l of [...pageerrors, ...errors].slice(0, 10)) console.log(`  ${l.type}: ${l.text.slice(0, 200)}`);
+const m = report.machine.before;
+console.log(`machine: load ${m.loadavg.join(' ')} · blender ${m.blender.n} (${m.blender.cpu}% cpu) · codex ${m.codex.n} (${m.codex.cpu}%) · chrome ${m.chrome.n} (${m.chrome.cpu}%)`);
+console.log(`wrote ${results.length} shots + shoot.json to ${args.out}`);
+await browser.close();

@@ -1,0 +1,16 @@
+# T-003 acceptance check 2026-10-12 15:08:19
+counter_bay.png 1774x887 long=1774 OK prompt=counter_bay.prompt.txt 1774B
+trolley_cases.png 1774x887 long=1774 OK prompt=trolley_cases.prompt.txt 1532B
+waiting_pod.png 1774x887 long=1774 OK prompt=waiting_pod.prompt.txt 1595B
+noodle_stall.png 1774x887 long=1774 OK prompt=noodle_stall.prompt.txt 1620B
+hanging_signs.png 1774x887 long=1774 OK prompt=hanging_signs.prompt.txt 1255B
+ceiling_kit.png 1774x887 long=1774 OK prompt=ceiling_kit.prompt.txt 1273B
+wall_services.png 1774x887 long=1774 OK prompt=wall_services.prompt.txt 1306B
+glazing_view.png 1774x887 long=1774 OK prompt=glazing_view.prompt.txt 1308B
+floor_plate.png 1024x1024 long=1024 OK prompt=floor_plate.prompt.txt 633B
+contact_sheet.png 2464x1726 long=2464 OK prompt=n/a (built by make_contact_sheet.py)
+floor_plate_roll.png 1024x1024 = floor_plate.png rolled +256+256 (half a 1.2 m plate)
+seam metric (rolled, mean abs step across old edge vs internal joint edge): wrap 24.8 / internal-joint 12.8-16.2 / median row step 9.9; wrap edge falls on a full joint line, visually identical to internal joints
+refs passed to codex (all also got images/z03-concept-view1_1.png):
+{"counter_bay": "z03-concept-view1_2.png", "trolley_cases": "z03-concept-view1_1.png", "waiting_pod": "z03-concept-view2_1.png", "noodle_stall": "z03-concept-view2_1.png", "hanging_signs": "z03-concept-view2_1.png", "ceiling_kit": "z03-concept-view1_1.png", "wall_services": "z03-concept-view1_2.png", "glazing_view": "z03-concept-view2_2.png", "floor_plate": "z03-concept-view1_1.png"}
+retries: waiting_pod, hanging_signs, glazing_view x1 each (HTTP 429 rate limit, not palette drift); palette retries 0

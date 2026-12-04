@@ -1,0 +1,560 @@
+{
+ "floor_rubber": {
+  "tile_m": 4.8,
+  "normal_strength": 1.0,
+  "src": "alive/concept/floor_plate.png + procedural studs",
+  "wet": "orm.R",
+  "plates": 1.2,
+  "studs_per_plate": 20,
+  "files": [
+   "floor_rubber_col.png",
+   "floor_rubber_nrm.png",
+   "floor_rubber_orm.png"
+  ]
+ },
+ "floor_vest": {
+  "tile_m": 4.8,
+  "normal_strength": 1.0,
+  "src": "alive/concept/floor_plate.png + procedural studs",
+  "wet": "orm.R",
+  "plates": 1.2,
+  "studs_per_plate": 20,
+  "files": [
+   "floor_vest_col.png",
+   "floor_vest_nrm.png",
+   "floor_vest_orm.png"
+  ]
+ },
+ "vinyl_grey": {
+  "tile_m": 3.0,
+  "files": [
+   "vinyl_grey_col.png",
+   "vinyl_grey_orm.png"
+  ]
+ },
+ "tactile_yellow": {
+  "tile_m": 0.6,
+  "files": [
+   "tactile_yellow_col.png",
+   "tactile_yellow_nrm.png",
+   "tactile_yellow_orm.png"
+  ]
+ },
+ "fibreglass_wall": {
+  "tile_m": [
+   4.8,
+   9.6
+  ],
+  "src": "frp_offwhite",
+  "files": [
+   "fibreglass_wall_col.png",
+   "fibreglass_wall_nrm.png",
+   "fibreglass_wall_orm.png"
+  ]
+ },
+ "shell_white": {
+  "tile_m": 1.0,
+  "src": "frp_offwhite",
+  "files": [
+   "shell_white_col.png",
+   "shell_white_nrm.png",
+   "shell_white_orm.png"
+  ]
+ },
+ "steel_teal": {
+  "tile_m": 2.0,
+  "src": "steel_teal",
+  "files": [
+   "steel_teal_col.png",
+   "steel_teal_nrm.png",
+   "steel_teal_orm.png"
+  ]
+ },
+ "composite_black": {
+  "tile_m": 1.0,
+  "src": "composite_black",
+  "files": [
+   "composite_black_col.png",
+   "composite_black_nrm.png",
+   "composite_black_orm.png"
+  ]
+ },
+ "hazard_stripes": {
+  "tile_m": 0.8,
+  "src": "hazard_worn + grime_mask",
+  "files": [
+   "hazard_stripes_col.png",
+   "hazard_stripes_nrm.png",
+   "hazard_stripes_orm.png"
+  ]
+ },
+ "paint_yellow": {
+  "tile_m": 1.0,
+  "files": [
+   "paint_yellow_col.png",
+   "paint_yellow_orm.png"
+  ]
+ },
+ "grating": {
+  "tile_m": 1.0,
+  "alpha": "MASK",
+  "files": [
+   "grating_col.png",
+   "grating_nrm.png",
+   "grating_orm.png"
+  ]
+ },
+ "aluminium_ribbed": {
+  "tile_m": 0.4,
+  "files": [
+   "aluminium_ribbed_col.png",
+   "aluminium_ribbed_nrm.png",
+   "aluminium_ribbed_orm.png"
+  ]
+ },
+ "steel_dark": {
+  "tile_m": 1.0,
+  "files": [
+   "steel_dark_col.png",
+   "steel_dark_orm.png"
+  ]
+ },
+ "roof_deck": {
+  "tile_m": 2.0,
+  "files": [
+   "roof_deck_col.png",
+   "roof_deck_nrm.png",
+   "roof_deck_orm.png"
+  ]
+ },
+ "ceiling_panels": {
+  "tile_m": 2.4,
+  "files": [
+   "ceiling_panels_col.png",
+   "ceiling_panels_nrm.png",
+   "ceiling_panels_orm.png"
+  ]
+ },
+ "concrete": {
+  "tile_m": 2.0,
+  "src": "concrete",
+  "files": [
+   "concrete_col.png",
+   "concrete_nrm.png",
+   "concrete_orm.png"
+  ]
+ },
+ "glass_hex": {
+  "tile_m": [
+   2.4,
+   2.0766
+  ],
+  "alpha": "BLEND",
+  "files": [
+   "glass_hex_col.png",
+   "glass_hex_orm.png"
+  ]
+ },
+ "board_face": {
+  "tile_m": null,
+  "unique": true,
+  "emissive_strength": 1.0,
+  "files": [
+   "board_face_col.png",
+   "board_face_emi.png",
+   "board_face_orm.png"
+  ]
+ },
+ "rivet_wall": {
+  "tile_m": 2.0,
+  "files": [
+   "rivet_wall_col.png",
+   "rivet_wall_nrm.png",
+   "rivet_wall_orm.png"
+  ]
+ },
+ "permit_wall": {
+  "tile_m": null,
+  "unique": true,
+  "files": [
+   "permit_wall_col.png",
+   "permit_wall_orm.png"
+  ]
+ },
+ "floor_target": {
+  "tile_m": null,
+  "unique": true,
+  "emissive_strength": 2.0,
+  "files": [
+   "floor_target_col.png",
+   "floor_target_emi.png",
+   "floor_target_orm.png"
+  ]
+ },
+ "signs": {
+  "tile_m": null,
+  "unique": true,
+  "size": [
+   2048,
+   1024
+  ],
+  "cells": {
+   "B": [
+    0,
+    0,
+    256,
+    256
+   ],
+   "C": [
+    256,
+    0,
+    512,
+    256
+   ],
+   "L": [
+    512,
+    0,
+    768,
+    256
+   ],
+   "NW-3": [
+    768,
+    0,
+    1024,
+    256
+   ],
+   "W-3": [
+    0,
+    256,
+    256,
+    512
+   ],
+   "S-36": [
+    256,
+    256,
+    512,
+    512
+   ],
+   "spare": [
+    512,
+    256,
+    768,
+    512
+   ],
+   "ticker": [
+    768,
+    256,
+    1024,
+    512
+   ],
+   "id:C-303": [
+    1024,
+    0,
+    1280,
+    128
+   ],
+   "id:C-307": [
+    1280,
+    0,
+    1536,
+    128
+   ],
+   "id:C-317": [
+    1536,
+    0,
+    1792,
+    128
+   ],
+   "id:C-321": [
+    1792,
+    0,
+    2048,
+    128
+   ],
+   "id:C-325": [
+    1024,
+    128,
+    1280,
+    256
+   ],
+   "id:D-303": [
+    1280,
+    128,
+    1536,
+    256
+   ],
+   "id:D-307": [
+    1536,
+    128,
+    1792,
+    256
+   ],
+   "id:D-311": [
+    1792,
+    128,
+    2048,
+    256
+   ],
+   "id:D-315": [
+    1024,
+    256,
+    1280,
+    384
+   ],
+   "id:D-319": [
+    1280,
+    256,
+    1536,
+    384
+   ],
+   "id:D-323": [
+    1536,
+    256,
+    1792,
+    384
+   ],
+   "id:D-327": [
+    1792,
+    256,
+    2048,
+    384
+   ],
+   "id:S-36": [
+    1024,
+    384,
+    1280,
+    512
+   ],
+   "face0": [
+    0,
+    512,
+    1024,
+    682
+   ],
+   "face1": [
+    1024,
+    512,
+    2048,
+    682
+   ],
+   "face2": [
+    0,
+    682,
+    1024,
+    852
+   ],
+   "face3": [
+    1024,
+    682,
+    2048,
+    852
+   ],
+   "face4": [
+    0,
+    852,
+    1024,
+    1022
+   ],
+   "face5": [
+    1024,
+    852,
+    2048,
+    1022
+   ]
+  },
+  "files": [
+   "signs_col.png",
+   "signs_emi.png"
+  ]
+ },
+ "screens": {
+  "tile_m": null,
+  "unique": true,
+  "src": "screen_tvm / screen_map / screen_gate / screen_vend",
+  "cells": {
+   "tvm": [
+    0,
+    0,
+    768,
+    1024
+   ],
+   "map": [
+    768,
+    0,
+    1536,
+    1024
+   ],
+   "gate": [
+    1536,
+    0,
+    2048,
+    512
+   ],
+   "vend": [
+    1536,
+    512,
+    2048,
+    640
+   ]
+  },
+  "files": [
+   "screens_col.png",
+   "screens_emi.png",
+   "screens_orm.png"
+  ]
+ },
+ "floor_wet": {
+  "tile_m": 4.8,
+  "files": [
+   "floor_wet.png"
+  ],
+  "channels": {
+   "R": "floor_rubber",
+   "G": "floor_vest"
+  }
+ },
+ "counter_atlas": {
+  "tile_m": null,
+  "unique": true,
+  "src": "ai_src/counter_fascia, counter_interior, fire_cabinet; alive/concept/notices",
+  "size": [
+   2048,
+   1024
+  ],
+  "cells": {
+   "fascia": [
+    0,
+    0,
+    2048,
+    226
+   ],
+   "interior": [
+    0,
+    240,
+    900,
+    840
+   ],
+   "notices": [
+    900,
+    240,
+    1800,
+    840
+   ],
+   "fire": [
+    1800,
+    240,
+    2048,
+    612
+   ],
+   "led01": [
+    1800,
+    620,
+    2048,
+    713
+   ],
+   "led02": [
+    1800,
+    716,
+    2048,
+    809
+   ],
+   "led03": [
+    1800,
+    812,
+    2048,
+    905
+   ]
+  },
+  "files": [
+   "counter_atlas_col.png",
+   "counter_atlas_emi.png",
+   "counter_atlas_orm.png"
+  ]
+ },
+ "floor_paint": {
+  "tile_m": 4.8,
+  "wet": "orm.R (= floor_rubber_orm.R lifted by a 0.22 film)",
+  "nrm": "floor_rubber_nrm.png (shared)",
+  "files": [
+   "floor_paint_col.png",
+   "floor_paint_orm.png"
+  ]
+ },
+ "stall_atlas": {
+  "tile_m": null,
+  "unique": true,
+  "src": "alive/concept/stall_menu, stall_lantern, stall_sign, stall_kitchen",
+  "size": [
+   2048,
+   1024
+  ],
+  "cells": {
+   "menu": [
+    0,
+    0,
+    1536,
+    512
+   ],
+   "lantern": [
+    1536,
+    0,
+    2048,
+    512
+   ],
+   "sign": [
+    0,
+    512,
+    1536,
+    768
+   ],
+   "kitchen": [
+    0,
+    768,
+    768,
+    1024
+   ]
+  },
+  "files": [
+   "stall_atlas_col.png",
+   "stall_atlas_emi.png",
+   "stall_atlas_orm.png"
+  ]
+ },
+ "frp_grime": {
+  "tile_m": [
+   4.8,
+   2.4
+  ],
+  "src": "fibreglass_wall bottom row + grime band (T-014)",
+  "files": [
+   "frp_grime_col.png",
+   "frp_grime_nrm.png",
+   "frp_grime_orm.png"
+  ]
+ },
+ "banner": {
+  "tile_m": null,
+  "unique": true,
+  "src": "alive/concept/banner_chevron.png",
+  "size": [
+   512,
+   1536
+  ],
+  "files": [
+   "banner_col.png",
+   "banner_orm.png"
+  ]
+ },
+ "backdrop_night": {
+  "tile_m": null,
+  "unique": true,
+  "src": "alive/concept/backdrop_night.png",
+  "size": [
+   4096,
+   1024
+  ],
+  "files": [
+   "backdrop_night_col.png"
+  ]
+ }
+}

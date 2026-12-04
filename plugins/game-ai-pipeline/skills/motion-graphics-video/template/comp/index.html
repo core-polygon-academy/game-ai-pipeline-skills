@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Composition</title>
+<!-- Contract: references/composition.md (motion-graphics-video skill). Frozen once shots are in progress:
+     shot work edits only shots/sNN.js. -->
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="comp.css">
+<!-- ui kit css here -->
+</head>
+<body>
+<div id="viewport"><div id="stage"></div></div>
+
+<script src="config.js"></script>
+<script src="../tools/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../tools/node_modules/gsap/dist/MotionPathPlugin.min.js"></script>
+<script src="../tools/node_modules/gsap/dist/CustomEase.min.js"></script>
+<script src="lib/engine.js"></script>
+<script src="lib/fx.js"></script>
+<!-- ui kit js here (before the shots) -->
+
+<!-- shots: one file per shot, each calls COMP.register() with its CANON window -->
+<script src="shots/s01.js"></script>
+</body>
+</html>

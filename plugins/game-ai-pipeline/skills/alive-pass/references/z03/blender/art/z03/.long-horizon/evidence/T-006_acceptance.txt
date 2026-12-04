@@ -1,0 +1,34 @@
+T-006 Wet floor reflections: acceptance evidence (2026-10-12)
+
+Deliverables: walkable-demo/src/reflect.js (new), looks.js (Reflection pass + patchFloor on the FLOOR materials, 'reflect' fx),
+config.js (REFLECT section after DEPTH_BIAS; LOOKS INDOOR/hall/pbr `reflect`), hud.js ('reflections' toggle), main.js (one line:
+looks.reflect.addSource(crowd)), README.md (Lighting looks: reflections bullet + "Floor reflections" paragraph, HUD, test hooks, files),
+blender/art/z03/alive/check_reflect.mjs (toggle check), alive/shots/T-006/ (final shots, compare sheets, floor close-ups, 4.9 MB).
+Decisions: D T-006.1 (mirrored x-flipped camera + screen lookup), D T-006.2 (base + water-film shading), D T-006.3 (crowd hook use).
+
+1. Compare sheets: lights, Board and signage reflected on wet patches, softer on dry plate (verifier vs V1/V2)
+   alive/shots/T-006/compare_v1.jpg, compare_v2.jpg (copies evidence/T-006_compare_v1.jpg, _v2.jpg):
+     row 1 = hall look with reflections (fps label), row 2 = same build with setFx('reflect', false); right = concept.
+   Floor close-ups, identical frame off (top) | on (bottom): evidence/T-006_floor_v1.jpg, T-006_floor_v2.jpg
+   Extra: evidence/T-006_b_island.jpg (pillar, cabinet, BeeBobos mirrored sharp in a puddle by the Board Island).
+   What shows: v1 - wall lamps, the cyan floor/wall LED lines, gate machines and the crowd mirrored in the puddles and boot
+   trails, distant ceiling-light reflections near the horizon; v2 - left-wall light rows, NW-3 blade, UR-R pillar, the Board
+   bench and BeeBobos with their cyan glow mirrored; dry plate shows a blurred, vertically stretched sheen; near the feet
+   the film fades (Schlick Fresnel, F0 0.04).
+   Mean luma (PIL L) vs concept: v1 67.0 / 75.5 = 0.888 (off 0.886), v2 71.5 / 79.5 = 0.900 (off 0.862): within +-15 %,
+   so LOOKS.hall hemi stays 2.1 (no retune needed; the T-005 note asked to lower it only above +15 %).
+
+2. Toggle off/on via __demo.looks.setFx('reflect', false|true) changes the floor pixels
+   node blender/art/z03/alive/check_reflect.mjs /tmp/z03alive_T-006/chk -> PASS (exit 0), see evidence/T-006_toggle.txt
+   v1: 338458 of 1440000 px changed (23.5 %), all in the lower half; control on vs on-again 0
+   v2: 450041 px changed (31.25 %; lower half 448485); control 0
+   picture: evidence/T-006_toggle_diff.jpg (off | on | changed mask)
+
+3. fps >= 50 (profile floor: uncapped >= 60 in v1/v2, hall, 1600x900), 0 console errors, npm run build ok
+   node blender/art/z03/alive/shoot_alive.mjs <out> --only v1,v2,g_gates --uncapped (evidence/T-006_shoot.txt, alive/shots/T-006/shoot.json):
+     v1 119.1 fps (p95 9.8 ms), v2 136.4 fps (p95 8.2 ms), g_gates 130.8 fps; b_island 120.2
+     before (same session, reflections code absent): v1 158.9, v2 182.7, g_gates 160.2
+     pageerrors 0 · console errors 0 · warnings 0
+   other looks, v1 shots: pbr / airport / original / toon: 0 pageerrors, 0 console errors (reflect on in pbr/airport, off in original/toon)
+   npm run build (walkable-demo): built in 206 ms, evidence/T-006_build.txt
+   Crowd (T-008, unfinished) loaded without errors during every run; no "&crowd=0" was needed.

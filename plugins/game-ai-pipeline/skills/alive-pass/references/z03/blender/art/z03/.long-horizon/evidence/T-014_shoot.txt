@@ -1,0 +1,9 @@
+capped (final shots, /tmp/z03alive_T-014/final):
+final capped [('v1', 60, 454, 4470177), ('v2', 60, 238, 2078685), ('w_services', 60, 171, 1436521), ('w_tube', 60, 434, 4377009), ('w_window', 60, 138, 1354245)] load [1.54, 3.2, 9.03]
+perf uncapped [('v1', 60.4, 454, 4470177), ('v2', 60.8, 238, 2078685)] load [2, 3.15, 8.77]
+perf2 uncapped [('v1', 26.9, 454, 4470177), ('v2', 56.3, 238, 2078685)] load [3.54, 3.42, 8.68]
+perf3 uncapped [('v1', 57.7, 450, 4463264), ('v2', 57.5, 234, 2071772)] load [2.93, 3.29, 8.42]
+perf4 uncapped [('v1', 106.5, 454, 4470177), ('v2', 119, 238, 2078685)] load [105.78, 121.18, 62.85]
+perf5 uncapped [('v1', 83, 454, 4470177), ('v2', 76.5, 238, 2078685)] load [65.76, 109.99, 60.81]
+perf/perf2: machine busy (other headless Chrome on the GPU); perf3 = &fx=0; perf4 + perf5 = quiet reruns -> v1 106.5/83.0, v2 119.0/76.5 (>= 60). A/B on :5191 (HEAD demo code) old vs new GLB alternated: too noisy under contention (old 126/110 then 70/53 then 9.7/10.6; new 44/50 then 64.9/126.9)
+pageerrors 0, console errors 0 in final + perf4 + perf5

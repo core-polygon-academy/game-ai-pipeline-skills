@@ -1,0 +1,42 @@
+look bright · ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version) · http://localhost:5178/?spawn=03:X-B&look=bright
+v1 fps 60 calls 208 tris 2073852 (scene 194 / 2073838) · p95 16.8 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 60 calls 100 tris 876186 (scene 86 / 876172) · p95 16.8 ms · cam 447.87,1.67,298.2 d 2.2
+g_gates fps 60 calls 181 tris 1772642 (scene 167 / 1772628) · p95 16.8 ms · cam 437.59,1.51,321.06 d 2.5
+b_island fps 60 calls 201 tris 2026834 (scene 187 / 2026820) · p95 16.7 ms · cam 447.63,1.23,290.71 d 2.5
+ceil fps 60 calls 106 tris 902580 (scene 92 / 902566) · p95 16.7 ms · cam 449.95,0.45,299.64 d 2
+pageerrors 0 · console errors 0 · warnings 0
+machine: load 2.81 2.79 2.87 · blender 1 (1.1% cpu) · codex 11 (0.3%) · chrome 44 (15.5%)
+wrote 5 shots + shoot.json to <central-city>/blender/art/z03/alive/baseline/bright
+look bright · ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version) · http://localhost:5178/?spawn=03:X-B&look=bright · uncapped
+v1 fps 189.2 calls 208 tris 2073852 (scene 194 / 2073838) · p95 6.1 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 213.1 calls 100 tris 876186 (scene 86 / 876172) · p95 5.9 ms · cam 447.87,1.67,298.2 d 2.2
+g_gates fps 192.8 calls 181 tris 1772642 (scene 167 / 1772628) · p95 6.3 ms · cam 437.59,1.51,321.06 d 2.5
+b_island fps 179.5 calls 201 tris 2026834 (scene 187 / 2026820) · p95 6.6 ms · cam 447.63,1.23,290.71 d 2.5
+ceil fps 230.7 calls 106 tris 902580 (scene 92 / 902566) · p95 5 ms · cam 449.95,0.45,299.64 d 2
+pageerrors 0 · console errors 0 · warnings 0
+machine: load 3.12 2.86 2.89 · blender 1 (1.2% cpu) · codex 6 (4.8%) · chrome 44 (39.5%)
+wrote 5 shots + shoot.json to /tmp/z03alive_T-002/uncapped_bright
+look airport · ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version) · http://localhost:5178/?spawn=03:X-B&look=airport
+v1 fps 60 calls 238 tris 2208364 (scene 224 / 2208350) · p95 16.8 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 60 calls 130 tris 1010698 (scene 116 / 1010684) · p95 16.7 ms · cam 447.87,1.67,298.2 d 2.2
+g_gates fps 60 calls 211 tris 1907154 (scene 197 / 1907140) · p95 16.8 ms · cam 437.59,1.51,321.06 d 2.5
+b_island fps 60 calls 231 tris 2161346 (scene 217 / 2161332) · p95 16.7 ms · cam 447.63,1.23,290.71 d 2.5
+ceil fps 60 calls 136 tris 1037092 (scene 122 / 1037078) · p95 16.7 ms · cam 449.95,0.45,299.64 d 2
+pageerrors 0 · console errors 0 · warnings 0
+machine: load 5.18 3.34 3.06 · blender 1 (2.1% cpu) · codex 5 (0%) · chrome 44 (12.1%)
+wrote 5 shots + shoot.json to <central-city>/blender/art/z03/alive/baseline/airport
+look airport · ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version) · http://localhost:5178/?spawn=03:X-B&look=airport · uncapped
+v1 fps 71.2 calls 238 tris 2208980 (scene 224 / 2208966) · p95 15 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 90.6 calls 130 tris 1011314 (scene 116 / 1011300) · p95 12.2 ms · cam 447.87,1.67,298.2 d 2.2
+g_gates fps 75.5 calls 211 tris 1907770 (scene 197 / 1907756) · p95 14.3 ms · cam 437.59,1.51,321.06 d 2.5
+b_island fps 67.9 calls 231 tris 2161962 (scene 217 / 2161948) · p95 16.3 ms · cam 447.63,1.23,290.71 d 2.5
+ceil fps 105 calls 136 tris 1037708 (scene 122 / 1037694) · p95 10.6 ms · cam 449.95,0.45,299.64 d 2
+pageerrors 0 · console errors 0 · warnings 0
+machine: load 7.09 4.06 3.34 · blender 1 (1.5% cpu) · codex 11 (45.1%) · chrome 44 (9.9%)
+wrote 5 shots + shoot.json to /tmp/z03alive_T-002/uncapped_airport
+v1 fps 69.8 calls 238 tris 2209204 (scene 224 / 2209190) · p95 15.9 ms
+v2 fps 89.1 calls 130 tris 1011538 (scene 116 / 1011524) · p95 12.3 ms
+g_gates fps 73.8 calls 211 tris 1907994 (scene 197 / 1907980) · p95 14.9 ms
+b_island fps 67.2 calls 231 tris 2162186 (scene 217 / 2162172) · p95 16.3 ms
+ceil fps 104.7 calls 136 tris 1037932 (scene 122 / 1037918) · p95 10.7 ms
+machine: load 4.96 3.93 3.33 · blender 1 (1% cpu) · codex 14 (4.9%) · chrome 44 (21.7%)

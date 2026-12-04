@@ -1,0 +1,19 @@
+T-008 crowd billboard system: acceptance (2026-10-12)
+
+1. __demo.crowd.count between 120 and 200; >= 4 queuing at the counter in v1; >= 25 people in view in v2
+   check_crowd.mjs (T-008_checks.txt): crowd count 191.
+   v1: 58 people in view (drawn, in frustum, unoccluded by a camera->chest ray); counter queues pc_q1 5 + pc_q2 6 + pc_q3 5 = 16
+       (+ 3 at the PP-4 presses, 4 waiting).
+   v2: 72 people in view.
+2. Compare sheets read as a busy hall (verifier): T-008_compare_v1.jpg, T-008_compare_v2.jpg, T-008_gates_island.jpg
+   Feet: every person vs a fresh downward floor ray and the group's level: max |dy| 0.00 cm over 191 (walkers re-ground
+   every 0.4 m; up to 3 cm seen mid-stride in other runs); 0 people off by > 5 cm or off their level.
+3. Paths: every walk path (centre, lane edges, lane edge + sidestep) and queue line as horizontal rays at 0.3 / 1.0 / 1.6 m:
+   1344 segment rays, 0 hits (T-008_checks.txt). Walkers only move along these paths (lateral offset within lane + sidestep).
+4. fps (profile floor: >= 60 uncapped, 1600x900 headless, hall look): with crowd + the T-006 reflections live in the working
+   tree: v1 117.8, v2 135.3, g_gates 118.9, b_island 109.6 (T-008_shoot.txt). Crowd cost alone (before reflections were live):
+   v1 161.5 vs 157.0 with ?crowd=0, v2 188.1 vs 185.7 (noise; the crowd is 2 draw calls).
+   Console: pageerrors 0, console errors 0 (shoot) and page errors 0 (check run); ?crowd=0 run also 0 / 0.
+   npm run build: ok (dist/assets/index-*.js 987.74 kB).
+Also: walker avoidance test (player put 1.6 m ahead of a nave walker): slows to 0.75 m/s and sidesteps from lane
+offset -0.28 to +0.76 m; queue test (pc_q2, 20 s): head served, the others moved up 0.8 m, newcomer at the tail.

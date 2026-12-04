@@ -1,0 +1,164 @@
+{
+ "what": "T-015 uncapped shoot_alive v1/v2, 1600x900, M2 Pro, air on vs ?fx=0 back to back, on the T-014 final GLB (report.json 02:15:37, unchanged during the runs). No headless Blender running; T-014 was shooting its own Chrome rounds at the same time (load avg up to 300, chrome cpu column). Pair 1 (on1 v1 21 fps) was taken while load climbed from 7 to 72 and is discarded; pairs 2-3 are the measurement.",
+ "runs": [
+  {
+   "run": "on1",
+   "fx": "on",
+   "v1": {
+    "fps": 21.1,
+    "p95_ms": 68.8,
+    "calls": 456
+   },
+   "v2": {
+    "fps": 46.7,
+    "p95_ms": 34.5,
+    "calls": 238
+   },
+   "loadavg": [
+    6.61,
+    4.22,
+    7.42
+   ],
+   "blender_cpu": 1.6,
+   "chrome_cpu": 111.4,
+   "pageerrors": 0,
+   "consoleErrors": 0
+  },
+  {
+   "run": "off1",
+   "fx": "?fx=0",
+   "v1": {
+    "fps": 101.6,
+    "p95_ms": 16.4,
+    "calls": 458
+   },
+   "v2": {
+    "fps": 59.5,
+    "p95_ms": 35.4,
+    "calls": 234
+   },
+   "loadavg": [
+    72.52,
+    22.83,
+    14.06
+   ],
+   "blender_cpu": 1.5,
+   "chrome_cpu": 226.5,
+   "pageerrors": 0,
+   "consoleErrors": 0
+  },
+  {
+   "run": "on2",
+   "fx": "on",
+   "v1": {
+    "fps": 105.2,
+    "p95_ms": 10.8,
+    "calls": 454
+   },
+   "v2": {
+    "fps": 117.2,
+    "p95_ms": 10,
+    "calls": 238
+   },
+   "loadavg": [
+    316.63,
+    149.1,
+    66.83
+   ],
+   "blender_cpu": 2.5,
+   "chrome_cpu": 184.5,
+   "pageerrors": 0,
+   "consoleErrors": 0
+  },
+  {
+   "run": "off2",
+   "fx": "?fx=0",
+   "v1": {
+    "fps": 118.9,
+    "p95_ms": 9.5,
+    "calls": 450
+   },
+   "v2": {
+    "fps": 96.4,
+    "p95_ms": 16.9,
+    "calls": 234
+   },
+   "loadavg": [
+    220.88,
+    140.38,
+    66.09
+   ],
+   "blender_cpu": 1.9,
+   "chrome_cpu": 77.9,
+   "pageerrors": 0,
+   "consoleErrors": 0
+  },
+  {
+   "run": "on3",
+   "fx": "on",
+   "v1": {
+    "fps": 99.2,
+    "p95_ms": 12.5,
+    "calls": 454
+   },
+   "v2": {
+    "fps": 117.6,
+    "p95_ms": 10,
+    "calls": 238
+   },
+   "loadavg": [
+    82.71,
+    115.33,
+    61.78
+   ],
+   "blender_cpu": 1,
+   "chrome_cpu": 180.6,
+   "pageerrors": 0,
+   "consoleErrors": 0
+  },
+  {
+   "run": "off3",
+   "fx": "?fx=0",
+   "v1": {
+    "fps": 116.6,
+    "p95_ms": 9.7,
+    "calls": 450
+   },
+   "v2": {
+    "fps": 132.5,
+    "p95_ms": 8.2,
+    "calls": 234
+   },
+   "loadavg": [
+    60.82,
+    108.23,
+    60.47
+   ],
+   "blender_cpu": 1.3,
+   "chrome_cpu": 254.8,
+   "pageerrors": 0,
+   "consoleErrors": 0
+  }
+ ],
+ "summary": {
+  "v1_on": [
+   105.2,
+   99.2
+  ],
+  "v1_off": [
+   118.9,
+   116.6
+  ],
+  "v2_on": [
+   117.2,
+   117.6
+  ],
+  "v2_off": [
+   96.4,
+   132.5
+  ],
+  "floor": 60,
+  "air_cost_v1_ms": 1.29
+ },
+ "earlier_rounds_note": "During T-014 Blender bakes (100-290 % cpu) the same pairs gave on/off v1 31.8/32.3, 29.5/32.1, 48.2/54.3 and v2 34.9/37.6, 30.3/33.8, 51.9/55.8 (all below the floor with and without air: machine-bound). In-page A/B (alternating 30-frame blocks, same page, render + readPixels sync) during a bake: v1 31.2 vs 32.8 ms, v2 31.8 vs 32.0 ms (air within noise)."
+}

@@ -1,0 +1,13 @@
+cd walkable-demo && npm run build   (2026-10-12 17:15)
+> vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 92 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.52 kB │ gzip:   0.32 kB
+dist/assets/index-aj7T4vBq.css    1.10 kB │ gzip:   0.56 kB
+dist/assets/index-BB-E8KiH.js   987.74 kB │ gzip: 268.53 kB
+
+✓ built in 206ms

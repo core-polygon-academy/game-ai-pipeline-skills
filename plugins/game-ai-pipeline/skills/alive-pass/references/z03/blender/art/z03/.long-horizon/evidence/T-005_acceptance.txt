@@ -1,0 +1,30 @@
+T-005 Floor: wet steel plate — acceptance evidence (2026-10-12)
+
+1. Albedo dark neutral steel (luma 0.08-0.20, saturation < 0.25); stud pattern in the normal map
+floor_rubber_col.png 2048x2048 mean RGB [0.1761000007390976, 0.18549999594688416, 0.1932000070810318] luma(Rec709) 0.1841 saturation (max-min)/max 0.089
+floor_vest_col.png 1024x1024 mean RGB [0.1679999977350235, 0.1784999966621399, 0.1882999986410141] luma(Rec709) 0.1770 saturation (max-min)/max 0.108
+   normal-map crop (20 x 20 round studs per 1.2 m plate, 14 mm joints): evidence/T-005_floor_tex.jpg (panel 2)
+   the four panels: col crop | nrm crop | floor_wet.png R | ORM G roughness
+
+2. GLB floor materials carry the wetness map: python3 blender/scripts/art_z03/check_floor_wet.py (exit 0)
+   glb blender/export/art/zone_03.glb  materials 33  textures 84
+   material[22] Z03A_floor_rubber: extras.wet_tex={"index": 53, "texCoord": 0, "channel": 0, "tile_m": 4.8, "range": [0, 1]}  metallicRoughnessTexture.index=53 (same=True)  image 'floor_rubber_orm' image/webp 1024x1024  wet mean 0.250  wet>0.8 0.075  rough mean 0.555  |GLB R - floor_wet.png[R]| mean 0.0103  corr(wet, rough) -0.94
+   material[24] Z03A_floor_vest: extras.wet_tex={"index": 60, "texCoord": 0, "channel": 0, "tile_m": 4.8, "range": [0, 1]}  metallicRoughnessTexture.index=60 (same=True)  image 'floor_vest_orm' image/webp 512x512  wet mean 0.416  wet>0.8 0.183  rough mean 0.467  |GLB R - floor_wet.png[G]| mean 0.0130  corr(wet, rough) -0.98
+   missing: none
+   zone_03.report.json: result FINISHED, floor_wet_tex {"Z03A_floor_rubber": 53, "Z03A_floor_vest": 60}, triangles 320216 (unchanged), 18.1 MB (was 20.0 MB)
+
+3. Compare sheets (demo hall look | concept): alive/shots/T-005/compare_v1.jpg, compare_v2.jpg (copies evidence/T-005_compare_v*.jpg)
+   floor close-ups: alive/shots/T-005/v1_floor.jpg, v2_floor.jpg
+   Mean luma (PIL L) demo vs concept, band 0.85..1.15:
+   v1 demo 70.5 concept 75.5 ratio 0.934 floor-third 74.7
+   v2 demo 69.1 concept 79.5 ratio 0.870 floor-third 39.8
+   (T-004 round5 was v1 0.938 / v2 0.894; v2 fell to 0.845 with the darker floor, LOOKS.hall hemi 1.6 -> 2.1, D T-005.3)
+   Wet patches show as smooth, darker sheen patches and boot-trail streaks without stud sparkle; real mirror reflections come with T-006.
+   Shots also show T-007's work-in-progress crowd (walkable-demo main.js/crowd.js, not part of this ticket).
+
+4. Build log clean, walk test passes
+   evidence/T-005_build.txt: final run_all.sh (textures on, AO 256): EXIT 0, 0 lines matching Traceback|Error:
+   evidence/T-005_walk.json (node walk.mjs "&npcs=0"): crossings B/C/L pass, gate results identical to walk_result.json
+   (G-7W pass, G-7-1..6 fail as recorded), routes B-gates-Board-C 13/13, Board-Long Steps-L 8/8, C-Ram Court 6/6, errors []
+   fps (uncapped, hall, 1600x900): v1 158.5, v2 184.0 (floor 60); pageerrors 0, console errors 0
+   npm run build (walkable-demo): ok

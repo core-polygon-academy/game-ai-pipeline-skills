@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--></title>
+<!-- Built by alive-pass scripts/picker/build_picker.py from a picker.json; data is inlined below (works from file://). -->
+<style>
+  :root {
+    --bg: #0f141d; --panel: #171e2b; --line: #263043; --ink: #e8ecf2; --dim: #8e9aae;
+    --accent: #f2a03d; --blue: #4d7bd8; --ok: #3fbf8a; --warn: #e0656b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(15,20,29,.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line); padding: 12px 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .count { color: var(--dim); font-size: 14px; }
+  .count b { color: var(--ok); }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  nav a { color: var(--dim); text-decoration: none; font-size: 12px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 12px; }
+  nav a.has { border-color: var(--ok); color: var(--ok); }
+  nav a.cmt { border-color: var(--blue); color: #9fb8ec; }
+  button { background: var(--accent); color: #111; border: 0; border-radius: 6px; padding: 7px 14px; font-weight: 650; cursor: pointer; font-size: 13px; }
+  button.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+  main { max-width: 1560px; margin: 0 auto; padding: 24px 28px 80px; }
+  .intro { color: var(--dim); max-width: 980px; margin-bottom: 18px; }
+  .intro b { color: var(--ink); }
+  .general { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 10px 0 20px; }
+  .general h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); letter-spacing: .04em; }
+  .q { margin: 10px 0 14px; }
+  .q .qt { font-weight: 600; margin-bottom: 6px; }
+  .q label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: #c9d1de; margin: 4px 0; cursor: pointer; }
+  .q label input { margin-top: 4px; accent-color: var(--ok); }
+  h2.group { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 40px 0 6px; }
+  section.area { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 18px 0 26px; scroll-margin-top: 80px; }
+  .area-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .area-head h3 { margin: 0; font-size: 21px; }
+  .area-head .frame { color: var(--dim); font-size: 13px; max-width: 900px; text-align: right; }
+  .car { margin-top: 14px; }
+  .stage { position: relative; margin: 0 auto; width: min(100%, calc(62vh * 16 / 9)); aspect-ratio: 16 / 9; background: #0a0e15;
+    border-radius: 10px; overflow: hidden; border: 2px solid var(--line); }
+  .stage.picked { border-color: var(--ok); box-shadow: 0 0 0 3px rgba(63,191,138,.18); }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .stage img.over { opacity: 0; pointer-events: none; transition: opacity .12s; }
+  .stage .missing { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); }
+  .stage .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 64px; border: 0; border-radius: 8px;
+    background: rgba(10,14,21,.55); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; padding: 0; }
+  .stage .arrow:hover { background: rgba(10,14,21,.85); }
+  .stage .arrow.l { left: 10px; } .stage .arrow.r { right: 10px; }
+  .stage .tag { position: absolute; left: 12px; top: 10px; background: rgba(10,14,21,.7); padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 650; }
+  .stage .pos { position: absolute; right: 12px; top: 10px; background: rgba(10,14,21,.7); padding: 3px 10px; border-radius: 6px; font-size: 12px; color: var(--dim); }
+  .cap { width: min(100%, calc(62vh * 16 / 9)); margin: 10px auto 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start; }
+  .cap .t { font-weight: 650; font-size: 16px; }
+  .cap .t small { color: var(--dim); font-weight: 400; margin-left: 8px; font-size: 12px; }
+  .cap p { margin: 0; color: #b9c3d3; font-size: 14px; grid-column: 1 / -1; }
+  .cap .tools { display: flex; gap: 8px; align-items: center; }
+  .cap .tools button { padding: 4px 10px; font-size: 12px; }
+  .cap .tools button.on { border-color: var(--blue); color: #9fb8ec; }
+  .cap textarea { grid-column: 1 / -1; }
+  .thumbs { width: min(100%, calc(62vh * 16 / 9)); margin: 12px auto 0; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .th { flex: 0 0 auto; width: 132px; border: 2px solid var(--line); border-radius: 7px; overflow: hidden; cursor: pointer; background: #111824; position: relative; }
+  .th img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .th span { display: block; font-size: 11px; padding: 2px 6px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .th.cur { border-color: var(--accent); }
+  .th.picked { border-color: var(--ok); }
+  .th.cur.picked { box-shadow: 0 0 0 2px var(--accent); }
+  .th.shot { border-style: dashed; }
+  .th.flagged img { opacity: .6; }
+  .th i { position: absolute; right: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; }
+  .th i.flag { background: var(--warn); } .th i.rec { background: var(--ok); right: 18px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 6px; letter-spacing: .03em; }
+  .badge.rec { background: rgba(63,191,138,.16); color: var(--ok); border: 1px solid rgba(63,191,138,.5); }
+  .badge.flag { background: rgba(224,101,107,.14); color: var(--warn); border: 1px solid rgba(224,101,107,.5); }
+  section.area.act { border-color: #3a4760; }
+  label.pick { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; user-select: none; font-weight: 600; }
+  label.pick input { width: 18px; height: 18px; accent-color: var(--ok); }
+  textarea { width: 100%; background: #0c1119; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px;
+    font: 13px/1.4 inherit; resize: vertical; min-height: 38px; }
+  textarea:focus { outline: none; border-color: var(--blue); }
+  .area-foot { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .area-foot label.pick { color: #9fb8ec; white-space: nowrap; padding-top: 8px; }
+  .area-foot label.pick input { accent-color: var(--blue); }
+  kbd { background: #222b3b; border-radius: 4px; padding: 1px 6px; font-size: 12px; color: var(--ink); }
+  #out { position: fixed; inset: 6vh 10vw; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; z-index: 60; display: none; flex-direction: column; padding: 16px; gap: 10px; }
+  #out.on { display: flex; }
+  #out textarea { flex: 1; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl"></h1>
+  <div class="count"><b id="nPick">0</b> picked · <span id="nArea">0</span>/<span id="nTot">0</span> views · <span id="nCmt">0</span> notes</div>
+  <nav id="nav"></nav>
+  <button class="ghost" onclick="resetAll()">Reset</button>
+  <button onclick="exportFb()">Export feedback</button>
+</header>
+<main>
+  <div class="intro" id="intro"></div>
+  <div class="intro">
+    Each view is a <b>carousel</b>: the current demo shot first (dashed thumbnail), then the paint-over concepts, each shown whole.
+    Step with the <b>‹ ›</b> arrows, the thumbnails, or <kbd>←</kbd> <kbd>→</kbd> (the view under the mouse). <b>Tick</b> the concept you want built.
+    Ticking more than one means a hybrid, so say in a note what to take from each. <b>Another round</b> asks for new variants of that view.
+    <span class="badge rec">suggested</span> marks my suggestion and <span class="badge flag">drift</span> marks an image whose camera or architecture moved; you can still pick it.
+    <b>Demo</b> (<kbd>Space</kbd>) flips the stage to the demo shot and <b>Overlay</b> (<kbd>O</kbd>) lays the demo over the concept at 50 % to check alignment.
+    Your choices save in this browser. When you are done, press <b>Export feedback</b> and paste the text back into Claude Code.
+  </div>
+  <div class="general" id="general"></div>
+  <div id="root"></div>
+</main>
+<div id="out">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b>Feedback: copy it and paste it back to Claude</b>
+    <span><button onclick="copyOut(event)">Copy</button> <button class="ghost" onclick="dlOut()">Download .md</button> <button class="ghost" onclick="out.classList.remove('on')">Close</button></span></div>
+  <textarea id="outTxt" readonly></textarea>
+</div>
+<script>
+const D = /*DATA*/null;
+const AREAS = D.areas, KEY = D.key;
+let S = JSON.parse(localStorage.getItem(KEY) || '{}');   // {pick:{k:true}, note:{k:''}, more:{area:true}, q:{qid:'opt'}}
+S.pick ||= {}; S.note ||= {}; S.more ||= {}; S.q ||= {};
+const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); stats(); };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const flat = [];
+document.title = D.title; ttl.textContent = D.title; intro.innerHTML = D.intro || '';
+
+function renderGeneral() {
+  let h = '<h3>General</h3>';
+  for (const q of (D.questions || [])) {
+    h += `<div class="q"><div class="qt">${esc(q.text)}</div>` + q.options.map((o) =>
+      `<label><input type="radio" name="q_${q.id}" value="${esc(o)}" data-q="${q.id}"> <span>${esc(o)}</span></label>`).join('') + '</div>';
+  }
+  h += '<textarea data-note="_general" placeholder="Notes for every view: rules, things to avoid, style changes…"></textarea>';
+  general.innerHTML = h;
+}
+const CUR = {};   // area id -> slide index (0 = demo shot when present)
+let ACT = null, flip = false, over = false;
+function slides(a) { return (a.shot ? [{ shot: true, key: 'shot_' + a.id, title: 'Current demo' }] : []).concat(a.concepts); }
+function render() {
+  renderGeneral();
+  let html = '', nav = '', group = '';
+  for (const a of AREAS) {
+    if (a.group !== group) { group = a.group; html += `<h2 class="group">${esc(group)}</h2>`; }
+    nav += `<a href="#${a.id}" id="nav_${a.id}">${esc(a.id)}</a>`;
+    const sl = slides(a);
+    CUR[a.id] = a.shot && sl.length > 1 ? 1 : 0;
+    const thumbs = sl.map((c, i) => `<div class="th${c.shot ? ' shot' : ''}${c.flag ? ' flagged' : ''}" id="th_${a.id}_${i}" onclick="go('${a.id}', ${i})">
+        ${c.shot || c.ok ? `<img src="web/${c.key}.jpg" loading="lazy">` : '<div style="aspect-ratio:16/9"></div>'}
+        ${c.rec ? '<i class="rec"></i>' : ''}${c.flag ? '<i class="flag"></i>' : ''}<span>${esc(c.shot ? 'demo (now)' : c.title)}</span></div>`).join('');
+    html += `<section class="area" id="${a.id}" onmouseenter="ACT='${a.id}';markAct()"><div class="area-head"><h3>${esc(a.name)}</h3><span class="frame">${esc(a.frame)}</span></div>
+      <div class="car">
+        <div class="stage" id="st_${a.id}">
+          <img id="im_${a.id}" alt=""><img class="over" id="ov_${a.id}" alt="" ${a.shot ? `src="web/shot_${a.id}.jpg"` : ''}>
+          <div class="missing" id="ms_${a.id}" style="display:none">image not generated</div>
+          <span class="tag" id="tg_${a.id}"></span><span class="pos" id="ps_${a.id}"></span>
+          <button class="arrow l" onclick="step('${a.id}', -1)">‹</button><button class="arrow r" onclick="step('${a.id}', 1)">›</button>
+        </div>
+        <div class="cap" id="cp_${a.id}"></div>
+        <div class="thumbs">${thumbs}</div>
+      </div>
+      <div class="area-foot"><label class="pick"><input type="checkbox" data-more="${a.id}"> Another round</label>
+      <textarea data-note="${a.id}" placeholder="View notes: hybrid (e.g. 3 + 4's lighting), a new direction, what to avoid…"></textarea></div></section>`;
+  }
+  root.innerHTML = html; document.getElementById('nav').innerHTML = nav;
+  bind(document);
+  document.querySelectorAll('[data-q]').forEach((el) => { el.checked = S.q[el.dataset.q] === el.value;
+    el.onchange = () => { S.q[el.dataset.q] = el.value; save(); }; });
+  for (const a of AREAS) draw(a.id);
+  stats();
+}
+function bind(scope) {
+  scope.querySelectorAll('[data-pick]').forEach((el) => { const k = el.dataset.pick; el.checked = !!S.pick[k];
+    el.onchange = () => { if (el.checked) S.pick[k] = true; else delete S.pick[k]; save(); }; });
+  scope.querySelectorAll('[data-more]').forEach((el) => { const k = el.dataset.more; el.checked = !!S.more[k];
+    el.onchange = () => { if (el.checked) S.more[k] = true; else delete S.more[k]; save(); }; });
+  scope.querySelectorAll('[data-note]').forEach((el) => { const k = el.dataset.note; el.value = S.note[k] || '';
+    el.oninput = () => { if (el.value.trim()) S.note[k] = el.value; else delete S.note[k]; save(); }; });
+}
+const byId = (id) => AREAS.find((a) => a.id === id);
+function go(id, i) { const n = slides(byId(id)).length; CUR[id] = (i + n) % n; ACT = id; flip = false; over = false; draw(id); markAct(); }
+function step(id, d) { go(id, CUR[id] + d); }
+function markAct() { document.querySelectorAll('section.area').forEach((s) => s.classList.toggle('act', s.id === ACT)); }
+function draw(id) {
+  const a = byId(id), sl = slides(a), i = CUR[id], c = sl[i];
+  const showShot = flip && a.shot && !c.shot;
+  const im = document.getElementById('im_' + id), ms = document.getElementById('ms_' + id);
+  const ok = c.shot || c.ok;
+  im.style.display = ok ? '' : 'none'; ms.style.display = ok ? 'none' : '';
+  if (ok) im.src = `web/${showShot ? 'shot_' + id : c.key}.jpg`;
+  document.getElementById('ov_' + id).style.opacity = over && a.shot && !c.shot && !showShot ? .5 : 0;
+  document.getElementById('tg_' + id).textContent = showShot ? 'Current demo (flipped)' : over && !c.shot ? c.title + ' + demo overlay' : (c.shot ? 'Current demo' : c.title);
+  document.getElementById('ps_' + id).textContent = `${i + 1} / ${sl.length}`;
+  document.getElementById('st_' + id).classList.toggle('picked', !c.shot && !!S.pick[c.key]);
+  sl.forEach((s, j) => { const t = document.getElementById(`th_${id}_${j}`); t.classList.toggle('cur', j === i); t.classList.toggle('picked', !s.shot && !!S.pick[s.key]); });
+  const cp = document.getElementById('cp_' + id);
+  if (c.shot) {
+    cp.innerHTML = `<div class="t">Current demo <small>baseline</small></div><div></div><p>${esc(a.frame)}</p>`;
+  } else {
+    cp.innerHTML = `<div class="t">${esc(c.title)}${c.rec ? '<span class="badge rec">suggested</span>' : ''}${c.flag ? `<span class="badge flag">${esc(c.flag)}</span>` : ''}<small>${esc(c.key)}</small></div>
+      <div class="tools">${a.shot ? `<button class="ghost${flip ? ' on' : ''}" onclick="tg('${id}','flip')">Demo</button><button class="ghost${over ? ' on' : ''}" onclick="tg('${id}','over')">Overlay</button>` : ''}
+        <label class="pick"><input type="checkbox" data-pick="${c.key}"> Pick this one</label></div>
+      <p>${esc(c.pitch)}</p>
+      <textarea data-note="${c.key}" placeholder="Comment on ${esc(c.key)}: keep / change / combine with…"></textarea>`;
+    bind(cp);
+  }
+}
+function tg(id, what) { ACT = id; if (what === 'flip') { flip = !flip; over = false; } else { over = !over; flip = false; } draw(id); }
+function stats() {
+  let picked = 0, areas = 0;
+  for (const a of AREAS) {
+    const p = a.concepts.filter((c) => S.pick[c.key]).length; picked += p; if (p) areas++;
+    const n = document.getElementById('nav_' + a.id);
+    n.className = p ? 'has' : (S.more[a.id] || S.note[a.id] || a.concepts.some((c) => S.note[c.key])) ? 'cmt' : '';
+    if (document.getElementById('st_' + a.id)) {
+      const c = slides(a)[CUR[a.id]];
+      document.getElementById('st_' + a.id).classList.toggle('picked', !c.shot && !!S.pick[c.key]);
+      slides(a).forEach((s, j) => document.getElementById(`th_${a.id}_${j}`).classList.toggle('picked', !s.shot && !!S.pick[s.key]));
+    }
+  }
+  nPick.textContent = picked; nArea.textContent = areas; nTot.textContent = AREAS.length; nCmt.textContent = Object.keys(S.note).length;
+}
+function resetAll() { if (confirm('Clear all picks and notes?')) { S = { pick: {}, note: {}, more: {}, q: {} }; save(); render(); } }
+document.addEventListener('keydown', (e) => {
+  if (!ACT || /TEXTAREA|INPUT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'checkbox' && document.activeElement.type !== 'radio') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(ACT, 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); step(ACT, -1); }
+  else if (e.key === ' ') { e.preventDefault(); tg(ACT, 'flip'); }
+  else if (e.key === 'o' || e.key === 'O') tg(ACT, 'over');
+});
+
+function feedback() {
+  const L = [`# ${D.title}: feedback`, ''];
+  const qs = (D.questions || []).filter((q) => S.q[q.id]);
+  if (qs.length || S.note._general) {
+    L.push('## General');
+    for (const q of qs) L.push(`- ${q.text} -> ${S.q[q.id]}`);
+    if (S.note._general) L.push(`- note: ${S.note._general.trim()}`);
+    L.push('');
+  }
+  for (const a of AREAS) {
+    const picks = a.concepts.filter((c) => S.pick[c.key]);
+    const notes = a.concepts.filter((c) => S.note[c.key]);
+    if (!picks.length && !notes.length && !S.more[a.id] && !S.note[a.id]) continue;
+    L.push(`## ${a.id} · ${a.name}`);
+    L.push(`- picked: ${picks.length ? picks.map((c) => `${c.key} "${c.title}"`).join(', ') : 'none'}`);
+    for (const c of notes) L.push(`- note on ${c.key}: ${S.note[c.key].trim()}`);
+    if (S.note[a.id]) L.push(`- view note: ${S.note[a.id].trim()}`);
+    if (S.more[a.id]) L.push('- ANOTHER ROUND: yes');
+    L.push('');
+  }
+  const none = AREAS.filter((a) => !a.concepts.some((c) => S.pick[c.key] || S.note[c.key]) && !S.more[a.id] && !S.note[a.id]).map((a) => a.id);
+  if (none.length) L.push(`No feedback on: ${none.join(', ')}`);
+  return L.join('\n');
+}
+function exportFb() { outTxt.value = feedback(); out.classList.add('on'); outTxt.select(); }
+function copyOut(e) { navigator.clipboard.writeText(outTxt.value).then(() => { e.target.textContent = 'Copied'; }); }
+function dlOut() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([outTxt.value], { type: 'text/markdown' }));
+  a.download = D.fname; a.click(); }
+render();
+</script>
+</body>
+</html>

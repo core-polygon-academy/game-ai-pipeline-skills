@@ -1,0 +1,1315 @@
+{
+ "id": "03",
+ "slug": "ticket-hall",
+ "name": "Ticket Hall & Gate Line",
+ "code": "NW-3",
+ "role": "Transit concourse and city checkpoint: the people's front door from the West Garage Hall, with the gate line, permit office, the Great Board, and the links up to the Rim Market (C) and down to the Garden Pit (L).",
+ "story": "The Ticket Hall is the city's front door for people: everyone who reaches Borealis by crawler leaves the West Garage Hall through Pressure Door W-3 and has to pay or show a permit at the paddle gates before the city lets them in. It is a single 16 m-tall hall in the north-west sector of the drum (bearing 295-330, r 120-240), roofed by bare ribbed steel frames, floored in black studded rubber with matte yellow tactile strips, and dominated by The Great Board, a two-storey split-flap departure board on four off-white moulded legs with hazard bands, whose clatter is the city's timekeeper. Morning (06:00): the shift chime sounds, the Board runs its 40-second reset cascade top-left to bottom-right, and the overnight crawler crews from the West Gate queue at the gates with frost still on their parkas; Station Office clerks roll up the shutters on the three permit windows and the presses start thumping. Noon: the hall is a crossroads, not a destination: market shoppers ride the escalators up to the Rim Market, Elevator Company passengers with luggage carts take Radial Avenue W down to the Garden Pit and the climber station, and miners read the permit wall to see who has claimed what. Night: the gates still clap for late crawler crews, the Board dims to one lamp rail and updates every 10 minutes instead of every minute, a few miners sleep on the Board Island bench under the telescoped heat canopy, and at 23:00 W-3 rolls shut for curfew and the hall goes quiet except for the Level Bob ticking over its LED floor target. Timeline traces: Y-21, the Founders' Rivet Wall, the first drum panel ever bolted, re-erected on the outer wall with one domed steel rivet and stamped aluminium name tag per builder (1,312 of them, one tag left blank); Y-14, the Long Whiteout, when the hall sheltered 600 people for 41 days, left the Whiteout Tally Column (41 painted strokes and children's height marks under acrylic) and scratch arcs on the +8 gallery storm shutters; Y-7, the Badge War, left crew stickers layered on the gate cabinets and one paddle replaced in a bluer white; Y-4, the Screen, is answered here: the Great Board still lists climber times and locals say 'the Board is never wrong'; Y-2, the layoffs, left a column of permits on the permit wall over-stamped REVOKED and one Permit Press bagged and out of service; Sol 1, Fah's permit slip (Frostfire Camp, claim grid K-17) is clipped to the paper permit wall at eye height. What a first-time visitor notices: the sound first (the gate claps and the Board's rain-on-tin clatter), then the Board itself framed by the gate line, then the way every machine shows its movement while hiding its works: ticket slot lids flipping under smoked hoods, a clamshell hood slamming down to stamp permits, a pendulum showing the whole city's tilt.",
+ "levels": {
+  "0": "hall floor, vestibule, concourse, Station Office, Escalator Court",
+  "+4": "Gate Control Room, Station Office records loft",
+  "+8": "Window Gallery and escalator top landing (link C)",
+  "+9": "Great Board catwalk and Flapman's Catwalk",
+  "+16.4": "roof frame and clerestory",
+  "-6": "foot of the Long Steps at link L",
+  "-10": "Ram Well W-304 bottom (drum underside)"
+ },
+ "features": [
+  {
+   "name": "Pressure Door W-3 (link B)",
+   "pos": [
+    436.9,
+    323.9
+   ],
+   "landmark": false,
+   "description": "Level 0. SPD-4P sector door in the 02/03 radial wall (bearing 295), 4.0 x 3.6 m opening, yellow-black diagonal stripes on both faces, held open 05:30-23:00 with its leaves parked in the lintel and wall pockets. On the 03 face: RB-12S slotted beacon drums on the top corners, call bollard 1.5 m in front on the right, WF-2 'B' plate, a split-flap time unit and a CB-3E above. Snow-melt boot mats start here."
+  },
+  {
+   "name": "Arrival Vestibule (unpaid side)",
+   "pos": [
+    440.2,
+    317.2
+   ],
+   "landmark": false,
+   "description": "Level 0. 12 m wide (r 174-186), 15 m long hall between W-3 and the gate line; tiled with slotted drainage grates for slush. Outer wall: two WS-1 perches, an HD-1 and three TM-7 fare machines; inner wall: three TM-7 machines and the Lost Glove Line. WF-7 'you are here' totem just inside the door, WF-1 blade and WF-3 small board."
+  },
+  {
+   "name": "Fare & Token Machines TM-7 (x6)",
+   "pos": [
+    441.4,
+    314.9
+   ],
+   "landmark": false,
+   "description": "Level 0, both vestibule walls within 6 m of the gate line. Zone-specific ticket machines: rounded off-white moulded cabinet with a black composite face, a coin slot over a slide-out change tray (the coin travels inside, out of sight), push-button destination keys, turquoise 7-segment fare readout, and a card day-ticket printed inside the cabinet that drops behind a smoked flip-up flap with a 'clack'; orange pull tab on the flap."
+  },
+  {
+   "name": "Gate Line (G-7 x6 + G-7W)",
+   "pos": [
+    443.2,
+    310.2
+   ],
+   "landmark": false,
+   "description": "Level 0. One line across the vestibule at bearing 299.8 (15 m inside W-3): booth at the inner (south) end, the G-7W luggage aisle next to it, six G-7 aisles, then a 2 m matte hazard-yellow handrail fence to the outer wall (no bypass). Rounded off-white gate cabinets with black top decks, smoked hoods over the ticket path and padded paddle doors that fold flat into the cabinet sides; noses face the unpaid (W-3) side; WF-4 dot-matrix tickers over both faces at 3.0 m. The Great Board is in clear view 39 m ahead from every queue lane."
+  },
+  {
+   "name": "Gate Booth",
+   "pos": [
+    447.8,
+    312.1
+   ],
+   "landmark": false,
+   "description": "Level 0. Glazed Station Office attendant booth at the south end of the gate line: a fold-down override flap with an orange T-handle that opens the whole line (turquoise countdown, then every paddle folds flat at once), UR-PS pneumatic tube station, two HS-1 hanging light pods, UR-CV clad wall, a ledger and a rubber-stamp carousel. The attendant pushes day-passes through a slide-through pass drawer."
+  },
+  {
+   "name": "Station Office NW-3 (inner block)",
+   "pos": [
+    476.4,
+    334.3
+   ],
+   "landmark": false,
+   "description": "Levels 0 and +4. Back-of-house block behind the booth and permit counter: clerk hall, the pneumatic post hub where every permit carbon arrives by capsule, the permit archive of steel drawers, and a +4 records loft. UR-W racks along the garage-side corridor, CB-3 work lamps, WF-8 plates."
+  },
+  {
+   "name": "Gate Control Room and staff block (outer block)",
+   "pos": [
+    412.8,
+    300.5
+   ],
+   "landmark": false,
+   "description": "Levels 0 and +4. Staff lockers, boot-dryer room and an LC-1 lighting cabinet at 0; at +4 the Gate Control Room with a raked window over the gate line (gate status shown on a wall of mechanical flip counters, one per aisle, with orange flag windows for any aisle on HOLD)."
+  },
+  {
+   "name": "Main Concourse (paid side)",
+   "pos": [
+    458.4,
+    297.1
+   ],
+   "landmark": false,
+   "description": "Level 0, roof frame +16.4. The nave between frame-column lines at r 155 and r 195, from the gate line (bearing 300) to the 04 wall (330). UR-O utility bridges (pipes inside rounded off-white ducts) run along both flanks at +7.5, never in front of the Board; CT-2 flat fluorescent tube battens on the trays; CB-3C bulkheads on the walls. A north-light clerestory in the roof frame admits late-afternoon sun shafts."
+  },
+  {
+   "name": "The Great Board (L4)",
+   "pos": [
+    469.9,
+    282.9
+   ],
+   "landmark": true,
+   "description": "Levels 0 to +16. Freestanding two-storey split-flap board, 26 m wide (r 162-188 along bearing 312) on four off-white moulded columns with yellow-black hazard bands at their feet; face (+5 to +16) turned south-west toward the gate line, so arrivals read it from the queue. 40 rows x 32 flap modules: crawler arrivals, climber departures, VTOL shuttles, balloon releases, shift chime and wind. Behind the face a 2.4 m-deep sealed machine wall clad in off-white gull-wing service panels with stacked grating catwalks at +6, +9, +12, +15: each row is one sealed cartridge of flap modules that slides out on a rail for repair; lifted panels show neat rows of black cartridges and turquoise status LEDs, never a drive. People walk under it."
+  },
+  {
+   "name": "Board Island (logged WS-3D + ND-2)",
+   "pos": [
+    456.9,
+    289.8
+   ],
+   "landmark": false,
+   "description": "Level 0. The zone's single logged warming station (save point, 39 m from B), free-standing on the paid concourse 14 m in front of the Board with the seats facing it and its nested canopy shells telescoped forward on cold nights; an ND-2 noodle unit with its zigzag lid and an I-HT heat tap stand on a UR-R riser pillar 5 m away. Main NPC gossip hub of the zone."
+  },
+  {
+   "name": "Permit Counter",
+   "pos": [
+    470.3,
+    315.8
+   ],
+   "landmark": false,
+   "description": "Level 0. Three Station Office clerk windows in the inner block's concourse face, each behind a slatted off-white roll-up shutter, with a WF-5 7-segment queue-number counter, five HS-1 hanging light pods, a UR-PS tube station and a UR-CV clad fascia above. Mining claims, crew registrations and fines are handled here."
+  },
+  {
+   "name": "Permit Presses PP-4 (x4)",
+   "pos": [
+    476.4,
+    307.7
+   ],
+   "landmark": false,
+   "description": "Level 0, along the inner block face next to the counter. Self-service permit renewal kiosks in rounded off-white and black moulded housings with a clamshell stamping hood (one bagged out of service since Y-2). Signature mechanism: see oneoffs."
+  },
+  {
+   "name": "Paper Permit Wall (Fah's permit)",
+   "pos": [
+    484.5,
+    305.1
+   ],
+   "landmark": false,
+   "description": "Level 0. 11 m long, 3 m tall black panelled wall on the west side of Radial Avenue W (r 144-155): 14 rows of matte hazard-yellow clip rails holding every active permit slip in the city, sorted by claim grid; a mechanical roller counter on top reads the number of active permits and rolls up one when a clerk clips a new slip. Fah's slip (Frostfire Camp, K-17, Sol 1) is at eye height; a column of Y-2 slips is over-stamped REVOKED."
+  },
+  {
+   "name": "Radial Avenue W (level section)",
+   "pos": [
+    487.0,
+    298.3
+   ],
+   "landmark": false,
+   "description": "Level 0. 14 m wide covered avenue on bearing 312, from the Board (r 162) to the step head (r 144). WF-2 'L' plate in a black header bar over the step head, WF-3 small board and WF-1 blade 15 m before it."
+  },
+  {
+   "name": "The Long Steps and the Bucket",
+   "pos": [
+    501.9,
+    311.7
+   ],
+   "landmark": false,
+   "description": "Levels 0 to -6. 40 shallow steps (0.15 m risers, 0.6 m treads) from r 144 down to the pit edge at r 120, ES-1 turquoise nosing strips and matte hazard-yellow handrails. On the east side, 'the Bucket': a counterweighted rack funicular platform for carts, wheelchairs and freight dollies (accessible route): an off-white frame cage with clear polycarbonate panels and grey zigzag scissor gates at both ends; its counterweight runs hidden inside a slotted housing beside the rail."
+  },
+  {
+   "name": "Link L portal (pit edge, -6)",
+   "pos": [
+    510.8,
+    319.7
+   ],
+   "landmark": false,
+   "description": "Level -6. Opening in the glazed pit wall at the foot of the Long Steps; WF-2 'L' plate, WF-6 dashed route strip continues into the Garden Pit (zone 06)."
+  },
+  {
+   "name": "Pit Window Hall",
+   "pos": [
+    517.8,
+    292.9
+   ],
+   "landmark": false,
+   "description": "Level 0. Quiet lounge in the inner band east of the avenue (r 120-155, bearing 315-330) behind a 16 m-tall hex-glass wall overlooking the Garden Pit and the Tether; one WS-3 bench backed to a frame bay facing the glass, one HD-1. Residents' potted plants on the sill."
+  },
+  {
+   "name": "Ram Court",
+   "pos": [
+    427.2,
+    272.1
+   ],
+   "landmark": false,
+   "description": "Level 0. Side bay of the concourse on the outer band (r 195-240, bearing 301-312) around Ram Well W-304: the LK-4 claim bank, the Level Bob, luggage cart corral, Whiteout Tally Column at its corner."
+  },
+  {
+   "name": "Ram Well W-304",
+   "pos": [
+    425.4,
+    283.3
+   ],
+   "landmark": false,
+   "description": "Levels 0 to -10. 6 m diameter floor well with a matte hazard-yellow railing over the head of the jack-leg at bearing 304: you look down at the off-white ram head, the levelling valve block sealed in a grey housing and a teal-grey load column rising from it to the roof. Turquoise LED bar meters and a mechanical roller counter of ram stroke on the rail; a RB-12S slotted beacon drum turns while the leg re-levels."
+  },
+  {
+   "name": "The Level Bob",
+   "pos": [
+    444.2,
+    273.0
+   ],
+   "landmark": false,
+   "description": "Level 0, hung from the roof frame at +16.4. An 18 kg off-white moulded plumb bob with a black tip on a 15 m wire over a 5 m black floor target plate inlaid in the floor, ringed with concentric turquoise LED tilt rings and a 7-segment tilt readout; beside it a chart recorder behind a smoked window rolls out a paper chart and inks the drum's tilt. See mechanical elements."
+  },
+  {
+   "name": "Escalator Court",
+   "pos": [
+    471.0,
+    240.7
+   ],
+   "landmark": false,
+   "description": "Level 0. Outer band from bearing 312 to 330 under the +8 gallery: the escalator foot, Founders' Rivet Wall, PT-3 vending on a frame column, washrooms and boot room."
+  },
+  {
+   "name": "Promenade Escalators (link C)",
+   "pos": [
+    492.5,
+    213.8
+   ],
+   "landmark": false,
+   "description": "Levels 0 to +8. Three reversible escalators plus a fixed stair, 7 m wide, climbing 17 m along the tangent from the foot at [477.3, 221.4] (0 m) to the top landing at link C (492.5, 213.8, +8 m) on the 03/04 boundary, where they join zone 04's rim promenade. Glass balustrades, matte hazard-yellow handrails, ES-1 on every nosing; at the foot a flush off-white floor housing with a gull-wing service lid over the drive and a mechanical roller counter of riders. WF-2 'C' at foot and top, WF-3 at the foot, RB-12S at the comb plate."
+  },
+  {
+   "name": "Jack-leg 326 ram casing",
+   "pos": [
+    483.3,
+    225.4
+   ],
+   "landmark": false,
+   "description": "Levels -10 to +16.4. The second jack-leg in the zone rises as a 2.4 m teal-grey ribbed casing right beside the escalators (1 m clearance), with stencilled serial plate (WF-8), a turquoise LED pressure bar meter, a roller counter and a stroke scale with a yellow slider block."
+  },
+  {
+   "name": "Founders' Rivet Wall",
+   "pos": [
+    452.9,
+    213.4
+   ],
+   "landmark": false,
+   "description": "Level 0 to +7.5, on the outer drum wall under the gallery soffit, 27 m long (bearing 318.5-325). Panel Zero, the first drum panel bolted in Y-21, kept as a memorial: 1,312 domed steel rivet heads in rows on old off-white panels, each with a tiny stamped aluminium name tag; hand-rubbed bright at shoulder height, paper charms and dried flowers tucked behind some, one tag blank. No racks or signs may be mounted on it."
+  },
+  {
+   "name": "Washrooms and Boot Room",
+   "pos": [
+    476.0,
+    201.6
+   ],
+   "landmark": false,
+   "description": "Level 0, under the gallery by the 04 wall. Washrooms plus a boot room with coin-op rotary boot brushes in off-white housings and hot-air boot dryers behind louvred grilles (warm steam smell)."
+  },
+  {
+   "name": "+8 Window Gallery",
+   "pos": [
+    454.3,
+    216.9
+   ],
+   "landmark": false,
+   "description": "Level +8. 12 m deep mezzanine along the outer rim (r 228-240, bearing 313-330) with 12 window bays of the rim window band, each with an SPD-S storm shutter parked in its head housing (Y-14 scratch arcs on three). Joins the escalator top landing and zone 04's promenade; overlooks the Escalator Court and the Board's service-panel side. WF-1 blade, ES-1 on the rail."
+  },
+  {
+   "name": "Flapman's Catwalk",
+   "pos": [
+    448.2,
+    257.7
+   ],
+   "landmark": false,
+   "description": "Level +9. Locked grating service catwalk from the west end of the +8 gallery to the Great Board's +9 maintenance deck; used by the Board's two mechanics ('flapmen'). Secret route for the player."
+  },
+  {
+   "name": "Whiteout Tally Column",
+   "pos": [
+    436.5,
+    293.8
+   ],
+   "landmark": false,
+   "description": "Level 0. The frame column at the corner of Ram Court where refugees of the Long Whiteout (Y-14) painted 41 day-strokes and children's height marks; preserved under scratched acrylic with a small stamped aluminium plate."
+  }
+ ],
+ "props": [
+  {
+   "id": "tm-7",
+   "type": "TM-7 fare & token machine (zone-specific)",
+   "count": 6,
+   "placement": "3 on each vestibule wall, backs to the wall, within 6 m of the gate line, 0 m",
+   "material": "off-white moulded cabinet, black composite face, slide-out change tray, smoked flip-up ticket flap with orange tab, turquoise 7-segment readout",
+   "size_m": [
+    0.8,
+    0.6,
+    1.8
+   ]
+  },
+  {
+   "id": "pp-4",
+   "type": "PP-4 Permit Press (zone-specific)",
+   "count": 4,
+   "placement": "row on the inner block concourse face beside the permit counter, 0 m; one bagged out of service",
+   "material": "off-white and black moulded kiosk, clamshell stamping hood with yellow-black hazard edges and an orange pull handle, two thumbwheel roller selectors, slide-out card tray, steel die inside",
+   "size_m": [
+    1.22,
+    0.8,
+    3.2
+   ],
+   "placed_as": "oneoff:permit-press"
+  },
+  {
+   "id": "handrail-fence",
+   "type": "Hazard-yellow handrail fence 1.0 m",
+   "count": 3,
+   "placement": "gate line outer gap (2 m), Ram Well rail (19 m circumference), Long Steps head and edges",
+   "material": "matte hazard-yellow painted tube on black posts",
+   "size_m": [
+    0.06,
+    0.06,
+    1.0
+   ]
+  },
+  {
+   "id": "queue-stanchion",
+   "type": "Queue stanchions with retractable belts",
+   "count": 8,
+   "placement": "two rows forming queue lanes on the unpaid side, 1.2-4 m before the gate noses",
+   "material": "black moulded posts, yellow-and-black retractable belts",
+   "size_m": [
+    0.35,
+    0.35,
+    1.0
+   ]
+  },
+  {
+   "id": "kago-cart",
+   "type": "Kago luggage carts",
+   "count": 12,
+   "placement": "corrals of 3 at the paid side of the gate line and by the escalator foot; 6 loose",
+   "material": "steel wire basket, orange handle, rubber wheels",
+   "size_m": [
+    0.6,
+    0.95,
+    1.0
+   ]
+  },
+  {
+   "id": "escalators-stair",
+   "type": "Escalators and fixed stair",
+   "count": 4,
+   "placement": "link C band, 0 to +8",
+   "material": "teal-grey steel truss, glass balustrade, matte hazard-yellow handrail, ribbed aluminium steps, off-white foot housing with gull-wing service lid",
+   "size_m": [
+    1.6,
+    17.0,
+    9.2
+   ]
+  },
+  {
+   "id": "bucket",
+   "type": "The Bucket funicular platform",
+   "count": 1,
+   "placement": "east side of the Long Steps on an inclined rack rail, 0 to -6",
+   "material": "off-white frame cage with clear polycarbonate panels, steel grating deck, grey zigzag scissor gates, counterweight inside a slotted off-white housing, two-tone horn",
+   "size_m": [
+    3.0,
+    3.6,
+    2.6
+   ]
+  },
+  {
+   "id": "level-bob",
+   "type": "Level Bob, floor target and chart recorder",
+   "count": 1,
+   "placement": "Ram Court, wire from the roof frame at +16.4 to 0.3 m above the floor target",
+   "material": "off-white moulded bob with black tip, steel wire, black floor target plate with turquoise LED tilt rings and 7-segment readout, paper chart roll behind a smoked window",
+   "size_m": [
+    5.0,
+    5.0,
+    1.4
+   ]
+  },
+  {
+   "id": "boot-brush",
+   "type": "Rotary boot brushes and boot dryers",
+   "count": 4,
+   "placement": "2 in the vestibule beside W-3 (free), 2 in the boot room (coin-op)",
+   "material": "off-white housing with black bezel, bristle drums, slide-out coin tray, louvred dryer grilles",
+   "size_m": [
+    0.9,
+    0.7,
+    1.2
+   ]
+  },
+  {
+   "id": "boot-mat",
+   "type": "Snow-melt boot mats",
+   "count": 3,
+   "placement": "vestibule floor from W-3 to the gate line",
+   "material": "black ribbed rubber over drain grates",
+   "size_m": [
+    3.0,
+    4.0,
+    0.03
+   ]
+  },
+  {
+   "id": "lost-glove-line",
+   "type": "Lost Glove Line",
+   "count": 1,
+   "placement": "inner vestibule wall by W-3 at 1.8 m",
+   "material": "steel cable with clothes pegs and lost mittens",
+   "size_m": [
+    1.2,
+    0.02,
+    0.3
+   ]
+  },
+  {
+   "id": "litter-bin",
+   "type": "Litter and recycling bins",
+   "count": 6,
+   "placement": "by frame columns on the concourse, never in queue lanes",
+   "material": "off-white fibreglass drum with matte yellow lid band and fold-up flap",
+   "size_m": [
+    0.6,
+    0.6,
+    1.0
+   ]
+  },
+  {
+   "id": "hose-reel",
+   "type": "Fire hose reels",
+   "count": 4,
+   "placement": "on frame columns every 25 m",
+   "material": "red-painted reel (alarm-red exception) in a black cabinet with a fold-up front panel",
+   "size_m": [
+    0.7,
+    0.3,
+    0.9
+   ]
+  },
+  {
+   "id": "split-flap-time",
+   "type": "Split-flap time units",
+   "count": 2,
+   "placement": "over W-3 (03 face), on the Board header, at the escalator foot",
+   "material": "black housing, white flap cards",
+   "size_m": [
+    1.2,
+    0.25,
+    0.6
+   ]
+  },
+  {
+   "id": "potted-plant",
+   "type": "Potted plants",
+   "count": 6,
+   "placement": "on the +8 gallery window sills and the Pit Window Hall sill (residents' pots)",
+   "material": "ceramic pots, small conifers and herbs",
+   "size_m": [
+    0.4,
+    0.4,
+    0.8
+   ]
+  },
+  {
+   "id": "capsule-rack",
+   "type": "Pneumatic capsule racks",
+   "count": 2,
+   "placement": "booth and permit counter",
+   "material": "white and orange plastic capsules in a black moulded rack, clear tubes",
+   "size_m": [
+    0.5,
+    0.2,
+    0.6
+   ]
+  },
+  {
+   "id": "crew-sticker",
+   "type": "Crew sticker clusters",
+   "count": 20,
+   "placement": "at hand height on gate cabinets, columns, TM-7 sides (HOW, Norrland Deep, KRASNY, Indigo Weavers)",
+   "material": "vinyl stickers, layered",
+   "size_m": [
+    0.3,
+    0.01,
+    0.3
+   ]
+  },
+  {
+   "id": "permit-wall",
+   "type": "Paper Permit Wall PW-1 (Fah's permit; spec permit-press variant PW-1)",
+   "count": 1,
+   "size_m": [
+    11.0,
+    1.0,
+    3.45
+   ],
+   "placement": "west flank of Radial Avenue W, r 155 to r 144, face toward the avenue; placed by line (frame centre line) per spec permit-press bank.permit_wall",
+   "material": "black steel frame, 14 hazard-yellow clip rails, paper slips, 5-digit flip counter on the rim end, rolling ladder"
+  },
+  {
+   "id": "clerk-desk",
+   "type": "Clerk desk",
+   "count": 13,
+   "size_m": [
+    1.6,
+    0.8,
+    0.75
+   ],
+   "placement": "clerk hall, records loft, Gate Control Room",
+   "material": "off-white moulded shell top with rounded edges, black composite legs and modesty panel, orange drawer pulls"
+  },
+  {
+   "id": "counter-desk",
+   "type": "Permit Counter clerk position",
+   "count": 3,
+   "size_m": [
+    1.8,
+    0.7,
+    1.0
+   ],
+   "placement": "behind each counter window",
+   "material": "off-white shell counter at standing-stool height, black composite top, hazard-yellow edge band at the window, orange stamp drawer pull"
+  },
+  {
+   "id": "desk-chair",
+   "type": "Swivel desk chair / stool",
+   "count": 32,
+   "size_m": [
+    0.55,
+    0.55,
+    0.95
+   ],
+   "placement": "at every desk, table and console",
+   "material": "black composite shell seat on a teal-grey five-star base, orange height lever"
+  },
+  {
+   "id": "filing-cabinet",
+   "type": "Steel filing cabinet (4 drawers)",
+   "count": 7,
+   "size_m": [
+    0.9,
+    0.6,
+    1.35
+   ],
+   "placement": "counter back-of-house, clerk hall",
+   "material": "off-white powder-coated steel, black composite drawer fronts, orange pull handles"
+  },
+  {
+   "id": "drawer-cabinet",
+   "type": "Permit archive drawer cabinet",
+   "count": 10,
+   "size_m": [
+    1.2,
+    0.6,
+    2.2
+   ],
+   "placement": "permit archive",
+   "material": "off-white steel carcass with 24 shallow black composite drawers, stencilled claim-grid labels, orange pulls"
+  },
+  {
+   "id": "card-rack",
+   "type": "Records card rack",
+   "count": 6,
+   "size_m": [
+    2.4,
+    0.5,
+    2.2
+   ],
+   "placement": "records stacks (+4)",
+   "material": "teal-grey steel uprights, black composite card trays, hazard-yellow row tabs"
+  },
+  {
+   "id": "shelving",
+   "type": "Store shelving bay",
+   "count": 15,
+   "size_m": [
+    2.0,
+    0.5,
+    2.2
+   ],
+   "placement": "stores, LC-1 room",
+   "material": "teal-grey steel shelving, black composite shelf liners, stencilled bay numbers"
+  },
+  {
+   "id": "sorting-table",
+   "type": "Capsule sorting table",
+   "count": 1,
+   "size_m": [
+    2.4,
+    1.0,
+    0.9
+   ],
+   "placement": "pneumatic post hub",
+   "material": "off-white shell table with black composite top, capsule trays, orange rim lips"
+  },
+  {
+   "id": "locker-bank",
+   "type": "Locker bank (3 columns)",
+   "count": 14,
+   "size_m": [
+    1.8,
+    0.5,
+    2.0
+   ],
+   "placement": "staff lockers, clerks' lobby",
+   "material": "off-white moulded locker doors with black composite frames, orange latch handles, turquoise number plates"
+  },
+  {
+   "id": "locker-bench",
+   "type": "Staff bench",
+   "count": 7,
+   "size_m": [
+    2.0,
+    0.4,
+    0.45
+   ],
+   "placement": "locker rooms, boot rooms, rest room, staff lobby",
+   "material": "black composite slatted seat on teal-grey steel legs, hazard-yellow end caps"
+  },
+  {
+   "id": "boot-dryer",
+   "type": "Hot-air boot dryer",
+   "count": 8,
+   "size_m": [
+    1.2,
+    0.5,
+    1.5
+   ],
+   "placement": "boot-dryer room, boot room",
+   "material": "off-white housing with louvred black grilles, four boot pegs, orange timer knob"
+  },
+  {
+   "id": "parka-rack",
+   "type": "Heated parka rack",
+   "count": 5,
+   "size_m": [
+    2.0,
+    0.6,
+    1.8
+   ],
+   "placement": "parka drying room",
+   "material": "teal-grey steel rail frame with heated off-white panel back, orange hook tips"
+  },
+  {
+   "id": "gate-console",
+   "type": "Gate Control console",
+   "count": 1,
+   "size_m": [
+    4.0,
+    1.0,
+    1.1
+   ],
+   "placement": "Gate Control Room at the raked window",
+   "material": "black composite desk with off-white moulded end pods, rows of push-button aisle keys, orange override guard, turquoise 7-segment readouts"
+  },
+  {
+   "id": "flip-counter-wall",
+   "type": "Aisle flip-counter wall",
+   "count": 1,
+   "size_m": [
+    6.0,
+    0.3,
+    1.8
+   ],
+   "placement": "Gate Control Room back wall",
+   "material": "black composite panel with one mechanical flip counter per aisle, orange HOLD flag windows, hazard-yellow frame"
+  },
+  {
+   "id": "kitchenette",
+   "type": "Staff kitchenette",
+   "count": 1,
+   "size_m": [
+    2.4,
+    0.6,
+    0.9
+   ],
+   "placement": "staff rest room",
+   "material": "off-white shell base units with orange handles, black composite worktop, steel sink and hot-water urn"
+  },
+  {
+   "id": "rest-table",
+   "type": "Rest room table",
+   "count": 1,
+   "size_m": [
+    1.8,
+    0.9,
+    0.75
+   ],
+   "placement": "staff rest room",
+   "material": "off-white moulded table top, black composite pedestal"
+  },
+  {
+   "id": "briefing-table",
+   "type": "Briefing table",
+   "count": 1,
+   "size_m": [
+    3.0,
+    1.2,
+    0.75
+   ],
+   "placement": "briefing room",
+   "material": "black composite top with hazard-yellow edge band, off-white moulded legs"
+  },
+  {
+   "id": "booth-desk",
+   "type": "Gate Booth attendant desk",
+   "count": 1,
+   "size_m": [
+    2.4,
+    0.6,
+    0.95
+   ],
+   "placement": "Gate Booth, under the gate-side glazing",
+   "material": "off-white shell desk, black composite top with the ledger and rubber-stamp carousel, orange override T-handle in the dado"
+  },
+  {
+   "id": "setting-desk",
+   "type": "Setting Cabin desk",
+   "count": 1,
+   "size_m": [
+    1.0,
+    0.45,
+    0.9
+   ],
+   "placement": "Great Board Setting Cabin (+6)",
+   "material": "black composite fold-down desk with off-white card pigeonholes over it"
+  },
+  {
+   "id": "wc-cubicle",
+   "type": "WC cubicle",
+   "count": 8,
+   "size_m": [
+    1.0,
+    1.6,
+    2.1
+   ],
+   "placement": "WC 1, WC 2",
+   "material": "black composite partitions and sliding door on hazard-yellow rails, off-white wall-hung pan"
+  },
+  {
+   "id": "wc-accessible",
+   "type": "Accessible WC cubicle",
+   "count": 1,
+   "size_m": [
+    2.2,
+    2.2,
+    2.1
+   ],
+   "placement": "WC 1",
+   "material": "black composite partitions, wide sliding door, off-white pan and basin, hazard-yellow grab rails"
+  },
+  {
+   "id": "urinal",
+   "type": "Urinal",
+   "count": 4,
+   "size_m": [
+    0.4,
+    0.35,
+    0.65
+   ],
+   "placement": "WC 2",
+   "material": "off-white moulded bowl, black composite privacy screen"
+  },
+  {
+   "id": "wash-sink",
+   "type": "Wash basin",
+   "count": 8,
+   "size_m": [
+    0.6,
+    0.45,
+    0.85
+   ],
+   "placement": "WC 1, WC 2",
+   "material": "off-white moulded basin on a black composite vanity, push taps with orange caps"
+  },
+  {
+   "id": "mirror",
+   "type": "Washroom mirror",
+   "count": 3,
+   "size_m": [
+    1.2,
+    0.03,
+    0.9
+   ],
+   "placement": "over the basins",
+   "material": "plain mirror in a black composite frame (placements give their length)"
+  }
+ ],
+ "materials": [
+  {
+   "name": "Studded rubber flooring",
+   "where": "whole hall floor at 0 m and the +8 gallery",
+   "texture_notes": "black with matte yellow tactile strips leading to gates, escalators and the step head; patched squares in a bluer black",
+   "condition": "wet boot prints and salt rings in the vestibule, dry and scuffed on the concourse"
+  },
+  {
+   "name": "Ribbed structural steel (teal-grey)",
+   "where": "roof frames at +16.4, frame columns, Board legs' footings, jack-leg casings, catwalks",
+   "texture_notes": "painted teal-grey, stencilled serials",
+   "condition": "worn to bare metal at hand height on columns; tally marks on one column"
+  },
+  {
+   "name": "Off-white fibreglass shell",
+   "where": "Station Office blocks, booth, gate cabinets, TM-7 and PP-4 kiosks, Board legs and service panels, washroom block",
+   "texture_notes": "rounded moulded panels with clean seams and slotted vent grilles, newer panels a cooler white",
+   "condition": "yellowed near the door, grime below vents, sticker residue"
+  },
+  {
+   "name": "Black composite panel",
+   "where": "TM-7 faces, gate top decks, the Board face and frame, door surrounds",
+   "texture_notes": "matte black with hazard-yellow edge bands",
+   "condition": "scuffed grey around buttons and handles"
+  },
+  {
+   "name": "Matte hazard-yellow paint and safety-orange touch points",
+   "where": "gate noses and fences, handrails, Board leg bands, booth frame, permit clip rails; orange T-handle, pull tabs and press handles",
+   "texture_notes": "flat yellow paint and yellow-black diagonal stripes, small orange moulded handles",
+   "condition": "chipped to grey primer at hand and boot height front-of-house; never metallic"
+  },
+  {
+   "name": "Steel rivets and aluminium name tags",
+   "where": "Founders' Rivet Wall (memorial panel, the zone's one exposed fixing)",
+   "texture_notes": "domed steel rivet heads, 20 x 8 mm stamped aluminium tags on old off-white panels",
+   "condition": "dull grey oxide on high rows, rubbed bright at shoulder height"
+  },
+  {
+   "name": "Paper and card",
+   "where": "permit wall slips, day tickets, notices",
+   "texture_notes": "cream and white slips, red and blue rubber stamps",
+   "condition": "curling, layered, sun-faded on the top rows"
+  },
+  {
+   "name": "Hex laminated glass",
+   "where": "glazed pit wall (r 120) and the Long Steps opening",
+   "texture_notes": "hexagonal panes in black mullions",
+   "condition": "condensation drips at dawn"
+  },
+  {
+   "name": "Steel bar grating",
+   "where": "Board catwalks, Ram Well rim, Flapman's Catwalk, vestibule drains",
+   "texture_notes": "galvanised bars",
+   "condition": "polished where walked, slush in the vestibule grates"
+  },
+  {
+   "name": "Quilted insulation blanket",
+   "where": "pipes on the UR-O utility bridges, inside the off-white duct runs",
+   "texture_notes": "silver-white quilting with banded labels",
+   "condition": "intact front-of-house, taped in back-of-house"
+  }
+ ],
+ "lighting": {
+  "day": "Late afternoon default: pale low sun shafts slant in through the north-light clerestory in the roof frame and the +8 gallery windows, striping the floor and the Board's face; cool green daylight from the Garden Pit through the hex-glass wall; inside, cool white CT-2 fluorescent tube battens on the utility-bridge trays and CB-3C bulkheads, turquoise ES-1 strips on every step, escalator nosing and drop edge, the Board's own white LED lamp rail.",
+  "night": "The hall drops to pools: the Board lamp rail, the gate noses' turquoise arrow lamps and the WF-4 tickers, the booth's HS-1 light pods, vending glows, the WF-6 route strip on the floor; the gallery windows go black with the valley's beacons beyond. W-3 closes at 23:00: its turquoise countdown runs, its RB-12S slotted beacon drums turn during the 6 s cycle.",
+  "sources": "CB-3C x10 (front-of-house walls), CT-2 flat tube runs on UR-O trays and soffits, CB-3 work lamps in back-of-house, CB-3E x8 (above W-3 inner side, escalator top and foot, Long Steps head, every 20 m of evacuation route), HS-1 x7 hanging light pods (booth 2, permit counter 5), ES-1 on escalators, Long Steps, gallery rail and Ram Well, RB-12S x5 slotted beacon drums, Great Board LED lamp rail (one-off), clerestory daylight; LC-1 x2 cabinets (circuits NW-3 A-D)."
+ },
+ "sound": "Every minute the Great Board updates: a rolling clatter like rain on a tin roof that starts at row 1 and runs down; at 06:00 and 18:00 the 40-second full reset cascade ends in a two-tone chime from the Board header and the hall goes briefly quiet. Under it: gate paddles clapping open (sharp 'tak') and shut, ticket slot lids ticking, the two-tone reject buzzer; TM-7 change rattling into the slide-out tray and the clack of the ticket flap; the Permit Presses' wind-up whirr, the clamshell hood's deep 'ka-CHUNK' and an air hiss; pneumatic capsules thumping into the booth; the escalators' low rumble and comb-plate tick; the Bucket's two-tone horn (two blasts to descend), rack hum and the rattle of its scissor gates; every 20 minutes a long hydraulic hiss from Ram Well W-304, a valve clack, and the Level Bob creaking on its wire; boot brushes, noodle steam, murmured crew talk and the pressure door's 6-second roll at curfew.",
+ "gameplay": {
+  "player_flow": "Main loop: enter from zone 02 through Pressure Door W-3 (link B, 0 m) into the unpaid vestibule, buy a day ticket at a TM-7 or show a permit, pass the gate line (bearing 299.8), walk the paid concourse under the Great Board, follow the WF-6 strip to the escalator foot and ride the Promenade Escalators to link C (+8) into zone 04. Shortcut: from under the Board turn into Radial Avenue W, descend the Long Steps (or ride the Bucket) to link L (-6) into zone 06. Return trips pass the gates in the exit direction. All three links B, C, L are connected by the continuous WF-6 strip; C and L are on the paid side.",
+  "points_of_interest": [
+   "The Great Board (L4) and its 06:00 reset cascade",
+   "Gate line and the Gate Booth override flap",
+   "Paper Permit Wall with Fah's permit (K-17)",
+   "Permit Presses (story: register Frostfire Camp's claim)",
+   "Founders' Rivet Wall (the blank tag)",
+   "Level Bob and Ram Well W-304",
+   "Board Island logged warming station (save point)",
+   "Pit Window Hall view of the Garden Pit and the Tether",
+   "Whiteout Tally Column",
+   "+8 Window Gallery view of the valley"
+  ],
+  "choke_points": [
+   "Gate line: 7 aisles, the only way from B to the paid side (the booth's override flap opens all)",
+   "Pressure Door W-3: 4 m wide, closed 23:00-05:30 and in Whiteout",
+   "Promenade Escalators: 7 m band squeezed past the jack-leg 326 casing",
+   "Long Steps head: 14 m avenue narrowing to the pit-wall opening"
+  ],
+  "cover": "Low and scattered: TM-7 and vending blocks, gate cabinets (waist high), the Board's four legs, frame columns every 12-14 m, cart corrals and the Ram Well rail. Not a combat zone by default; Station Office attendants intervene at the gates.",
+  "secrets": [
+   "Flapman's Catwalk (+9): a locked gate at the west end of the +8 gallery leads along a service catwalk behind the Board's gull-wing service panels; a flapman NPC trades a key for a favour; from inside you can see the reserve flap cartridges on their rails, including one row that has never been shown.",
+   "The blank rivet tag on the Founders' Rivet Wall: rubbing it reveals a scratched name, the start of a Space Xplorer side story.",
+   "Behind the out-of-service Permit Press is a forgotten tube capsule with a revoked Y-2 permit and a Hope Alliance contact.",
+   "The Level Bob's chart roll shows a tilt spike on Sol 1, the night Fah arrived."
+  ],
+  "mechanical_signatures": [
+   {
+    "name": "The Great Board",
+    "motion": "flip",
+    "movement": "40 rows of split-flap modules, each row one sealed cartridge; on an update each row's flaps fall through their cards and stop on the new character, and the 06:00 cascade runs diagonally across the board in 40 s. The drive never shows: behind the face the off-white gull-wing service panels (fold) lift on struts for the flapmen, and a row cartridge slides out on its rail (slide) for a card swap; turquoise status LEDs mark a jammed row.",
+    "sound": "rain on a tin roof, finished by a two-tone chime; service panels hiss open, cartridges click-slide"
+   },
+   {
+    "name": "Permit Presses PP-4",
+    "motion": "fold",
+    "movement": "player rolls the claim grid on two thumbwheel roller selectors (letters A-T, numbers 1-40) that click through detents (rotate), inserts a crew card on the slide-out tray (slide), and hauls the orange pull handle down: a turquoise countdown runs, then the clamshell stamping hood with yellow-black hazard edges swings down 40 degrees onto the die and embosses the permit card; the eject flap kicks the card out (flip), the carbon copy drops into a white-and-orange capsule that shoots up the clear tube to the Station Office; the 7-segment fee readout rolls.",
+    "sound": "whirr, 'ka-CHUNK', air hiss, tube thump"
+   },
+   {
+    "name": "The Level Bob and Ram Well W-304",
+    "motion": "lift",
+    "movement": "every 20 minutes the jack-legs re-level: a hydraulic hiss from the well, the off-white ram head lifts or sinks a few millimetres as one block, the rail's LED bar meters step and the stroke roller counter rolls, the 18 kg bob swings a hand's width over the floor target (its turquoise rings chase outward and settle); the chart roll behind its smoked window advances once a day and inks the tilt.",
+    "sound": "long hiss, valve clack, creak of the wire"
+   },
+   {
+    "name": "The Bucket funicular",
+    "motion": "lift",
+    "movement": "an off-white frame platform with clear panels on a rack rail beside the Long Steps, counterweighted inside a slotted housing at the top station (nothing exposed); the grey scissor gates at each end fold aside in a zigzag (zigzag); started from a covered push-button with a flip-up guard; a turquoise 7-segment level readout counts down and the platform descends 6 m in 30 s, landing on its lock-blocks with a clunk.",
+    "sound": "two-tone horn twice, rack hum, scissor-gate rattle, lock clunk"
+   },
+   {
+    "name": "Promenade Escalators",
+    "motion": "slide",
+    "movement": "the step band slides up or down as one moving stair; the drive sits under a flush gull-wing service lid at each foot (fold, opened only for service) and a mechanical roller counter beside it rolls one digit per rider; reversing is announced by a turquoise arrow flip and a buzzer.",
+    "sound": "low rumble and comb-plate tick"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "neighbor": "02",
+   "kind": "path",
+   "at": [
+    [
+     436.9,
+     323.9
+    ]
+   ],
+   "note": "Link B Pressure Door W-3, SPD-4P, level 0, across the bearing-295 radial wall; walk loop main route (02 -> 03). Ticket-gate line 15 m inside on the 03 side."
+  },
+  {
+   "neighbor": "02",
+   "kind": "wall",
+   "at": [
+    [
+     491.2,
+     349.3
+    ],
+    [
+     438.7,
+     324.8
+    ]
+   ],
+   "note": "Level 0 to +16.4 sector wall (W-2/NW-3) south of W-3; UR-W rack on the 03 side in the Station Office corridor."
+  },
+  {
+   "neighbor": "02",
+   "kind": "wall",
+   "at": [
+    [
+     435.1,
+     323.1
+    ],
+    [
+     382.5,
+     298.6
+    ]
+   ],
+   "note": "Level 0 to +16.4 sector wall north of W-3; at +8 the 02 gallery and the 03 staff block are separated (no connection)."
+  },
+  {
+   "neighbor": "04",
+   "kind": "path",
+   "at": [
+    [
+     492.5,
+     213.8
+    ]
+   ],
+   "note": "Link C Promenade Escalators: foot at [477.3, 221.4] level 0 inside 03, top landing at (492.5, 213.8) level +8 on the 03/04 boundary, joining zone 04's rim promenade."
+  },
+  {
+   "neighbor": "04",
+   "kind": "open",
+   "at": [
+    [
+     486.0,
+     202.5
+    ],
+    [
+     480.0,
+     192.2
+    ]
+   ],
+   "note": "Level +8: the 03 Window Gallery runs straight on into zone 04's rim promenade (window band continuous)."
+  },
+  {
+   "neighbor": "04",
+   "kind": "wall",
+   "at": [
+    [
+     540.0,
+     296.1
+    ],
+    [
+     494.5,
+     217.3
+    ]
+   ],
+   "note": "Level 0 to +16.4 sector wall on the bearing-330 radial (04's 0 m level is its back-of-house)."
+  },
+  {
+   "neighbor": "06",
+   "kind": "path",
+   "at": [
+    [
+     510.8,
+     319.7
+    ]
+   ],
+   "note": "Link L Radial Avenue W: level 0 at the step head (r 144), the Long Steps and the Bucket descend inside 03 to -6 at the pit edge (510.8, 319.7), continuing into the Garden Pit (shortcut, dashed WF-6)."
+  },
+  {
+   "neighbor": "06",
+   "kind": "wall",
+   "at": [
+    [
+     491.2,
+     349.3
+    ],
+    [
+     506.2,
+     325.1
+    ]
+   ],
+   "note": "Glazed hex-glass pit wall, level 0 to +16.4 (west of the avenue, behind the Station Office)."
+  },
+  {
+   "neighbor": "06",
+   "kind": "wall",
+   "at": [
+    [
+     514.6,
+     315.7
+    ],
+    [
+     540.0,
+     296.1
+    ]
+   ],
+   "note": "Glazed hex-glass pit wall of the Pit Window Hall, level 0 to +16.4; the pit floor beyond drops to -6."
+  },
+  {
+   "neighbor": "01",
+   "kind": "wall",
+   "at": [
+    [
+     382.5,
+     298.6
+    ],
+    [
+     480.0,
+     192.2
+    ]
+   ],
+   "note": "Outer drum shell over the valley airspace: solid fibreglass from 0 to +8, rim window band at +8 with 12 SPD-S storm shutter bays (bearing 313-330) and closed shell bays (295-313)."
+  }
+ ],
+ "kit_used": [
+  {
+   "kit": "ticket-gate",
+   "count": 6,
+   "variant": "Ticket Hall standard (G-7) - six aisles, 7 cabinets, at bearing 299.8"
+  },
+  {
+   "kit": "ticket-gate",
+   "count": 1,
+   "variant": "Luggage aisle (G-7W) - inner end beside the booth"
+  },
+  {
+   "kit": "pressure-door",
+   "count": 1,
+   "variant": "Sector door SPD-4P (link B, Pressure Door W-3, shared with zone 02)"
+  },
+  {
+   "kit": "pressure-door",
+   "count": 12,
+   "variant": "Storm shutter SPD-S (rim window band at +8, bearing 313-330)"
+  },
+  {
+   "kit": "vending",
+   "count": 3,
+   "variant": "HD-1 Hot Drinks (unpaid vestibule, paid side of the gate line, Pit Window Hall)"
+  },
+  {
+   "kit": "vending",
+   "count": 1,
+   "variant": "ND-2 Hot Noodle (Board Island riser pillar)"
+  },
+  {
+   "kit": "vending",
+   "count": 1,
+   "variant": "PT-3 Parts & Consumables (frame column by the escalator foot, under the UR-O tube trunk)"
+  },
+  {
+   "kit": "vending",
+   "count": 1,
+   "variant": "LK-4 Coin Locker / Claim Bank (one bank of 3 bays in Ram Court, 30 m from the gate line)"
+  },
+  {
+   "kit": "warming-bench",
+   "count": 2,
+   "variant": "WS-1 Wall perch (unpaid vestibule outer wall, 6 m from the queue lanes)"
+  },
+  {
+   "kit": "warming-bench",
+   "count": 1,
+   "variant": "WS-3D Promenade double ('the island'), logged - Board Island save point"
+  },
+  {
+   "kit": "warming-bench",
+   "count": 1,
+   "variant": "WS-3 Promenade single (Pit Window Hall)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 7,
+   "variant": "WF-1 Zone blade (NW-3, every 20 m; vestibule, both nave flanks, L and C announcements, NE end, +8 gallery)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 5,
+   "variant": "WF-2 Link portal header + hex plate (B; C foot 0 and top +8; L step head 0 and pit edge -6)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 3,
+   "variant": "WF-3 Split-flap destination board, small (inside B, C foot, L step head)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 3,
+   "variant": "WF-4 Turquoise dot-matrix ticker (both faces of the gate line, permit counter)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 3,
+   "variant": "WF-5 7/16-segment counter (permit queue number, Bucket top and bottom level readouts)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 3,
+   "variant": "WF-6 Route light strip (continuous B -> gates -> under the Board -> C; dashed branch to L; +8 gallery)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 1,
+   "variant": "WF-7 'You are here' totem (just inside link B)"
+  },
+  {
+   "kit": "wayfinding",
+   "count": 6,
+   "variant": "WF-8 Wall zone plate (back-of-house corners, both jack-legs with serials)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 3,
+   "variant": "RB-12S Rotating yellow beacon, small (W-3 pair, escalator foot, Bucket top station, Ram Well)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 10,
+   "variant": "CB-3C Civic bulkhead (front-of-house walls)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 12,
+   "variant": "CB-3 Caged bulkhead work lamp (Station Office corridors, staff block, boot room)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 8,
+   "variant": "CB-3E Emergency bulkhead"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 24,
+   "variant": "CT-2 Caged tube batten (UR-O trays, gallery and block soffits)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 7,
+   "variant": "HS-1 Enamel pendant (booth 2, permit counter 5)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 6,
+   "variant": "ES-1 Turquoise LED edge strip runs (escalators, Long Steps, gallery rail, Ram Well, avenue edges, pit wall sill)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 2,
+   "variant": "LC-1 Lighting circuit cabinet (staff block, Station Office)"
+  },
+  {
+   "kit": "utility-rack",
+   "count": 2,
+   "variant": "UR-O Overhead pipe bridge (both nave flanks at +7.5, ~75 m each, never in front of the Board)"
+  },
+  {
+   "kit": "utility-rack",
+   "count": 2,
+   "variant": "UR-W Standard wall spine (garage-side flank corridors along bearing 295, ~50 m each)"
+  },
+  {
+   "kit": "utility-rack",
+   "count": 2,
+   "variant": "UR-CV Civic clad rack (permit counter fascia, booth wall)"
+  },
+  {
+   "kit": "utility-rack",
+   "count": 2,
+   "variant": "UR-PS Pneumatic Post station (Gate Booth, Permit Counter)"
+  },
+  {
+   "kit": "ticket-gate",
+   "count": 1,
+   "variant": "Line end cabinet (G-7L) - outer end of the gate line (spec line assembly)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 4,
+   "variant": "RB-12S Rotating yellow beacon, small - Great Board leg caps (spec great-board kit_inside)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 32,
+   "variant": "CB-3 Caged bulkhead work lamp - Great Board deck rail posts (spec great-board light)"
+  },
+  {
+   "kit": "beacon-lamp",
+   "count": 6,
+   "variant": "ES-1 Turquoise LED edge strip - Great Board deck kick plates, one per rail GB-R6/R9a/R9b/R9L/R12a/R15"
+  },
+  {
+   "kit": "utility-rack",
+   "count": 4,
+   "variant": "UR-PS Pneumatic Post station - post hub sorting bank in the Station Office (interior retrofit)"
+  }
+ ],
+ "oneoffs": [
+  {
+   "name": "The Great Board (L4)",
+   "why": "The city's clock and the zone's landmark: a 26 x 11 m split-flap board on four legs with a walkable mechanism (catwalks, governor flywheel, reserve card racks) that needs its own build sheet; built from the WF-3 module but not part of the kit.",
+   "pos": [
+    469.9,
+    282.9
+   ]
+  },
+  {
+   "name": "Permit Press bank and Paper Permit Wall",
+   "why": "The story interaction where Fah registers Frostfire Camp: a unique self-service machine (thumbwheel claim selectors, clamshell stamping hood, embossing die, pneumatic carbon capsule) and the clip-rail wall that shows every claim in the city, with its flip counter.",
+   "pos": [
+    479.4,
+    307.5
+   ]
+  }
+ ],
+ "images": [
+  {
+   "file": "images/z03-drone.png",
+   "camera": "D",
+   "prompt": "Wide 16:9 landscape image. High-oblique drone concept art: camera about 60 m up, hovering above the south-west corner of the zone, looking north-north-east and down at about 40 degrees, 28mm lens. The first reference image is a TOP-DOWN LAYOUT PLAN of this zone to match (north up; the zone is one wedge-shaped sector of a round drum city: the curved outer rim wall runs along the left side, the sunken garden pit is off to the right). The second reference image is ONLY for the architecture and rendering style of the city; do NOT copy its composition, camera angle, framing or any people. Subject: an ARCHITECTURAL CUTAWAY of the Ticket Hall sector of Borealis, a flat off-white fibreglass drum city spanning a snowy mountain valley. The roof of this one wedge-shaped sector is cut away to reveal the interior; the neighbouring roof (smooth off-white fibreglass with panel seams, slotted vent grilles and matte yellow-black hazard bands at the edges) stays on around the edges of the frame, and the cut edge shows the roof's thick ribbed steel section. Inside: one huge 16 m tall hall with ribbed teal-grey steel roof frames, overhead utility bridges along both flanks where the pipes run inside long rounded off-white ducts under black cable trays, black studded rubber floor with matte yellow tactile strips. Bottom-left foreground: in the side wall a sectional pressure door with diagonal yellow-and-black hazard stripes stands open, its leaves parked in the lintel and wall pockets, into a narrow arrival vestibule with a single row of seven rounded off-white Japanese-subway ticket gates with black top decks, smoked hoods and turquoise arrow lamps, and a small glazed attendant booth; beyond the gates the concourse opens wide. Centre of the image: THE GREAT BOARD, a freestanding two-storey black split-flap departure board 26 m wide on four tall off-white moulded columns with yellow-black hazard bands at their feet, standing on the floor (not hung from the roof), its bottom edge 5 m above the floor so people walk underneath; its 40 rows of flaps show only small abstract white glyph blocks and numerals at this distance (no readable words); its back is a sealed off-white machine wall of gull-wing service panels with stacked black grating catwalks, one panel lifted to show neat rows of black flap cartridges and turquoise status LEDs. Along the curved outer rim on the left: a mezzanine gallery at +8 m with a band of panoramic windows (snowy peaks outside) and storm shutters parked in their head housings above the window bays; below the gallery a long wall of old off-white panels studded with rows of small domed steel rivet heads (a founders' memorial). At the far end three escalators climb to that gallery, squeezing past a huge teal-grey hydraulic jack-leg column in a ribbed casing. Left-middle: a round floor well with a matte yellow railing around another jack-leg ram head, and a big off-white plumb-bob pendulum hanging on a wire from the roof frame over a black floor target plate ringed with turquoise LED circles. Right side: a 14 m wide radial avenue drops away from the concourse down a broad flight of shallow steps, with a small open funicular platform (off-white frame cage, clear panels, grey zigzag scissor gates) on an inclined rail along one side, toward a tall glazed wall at the right edge of frame that overlooks a sunken green garden under a flat hexagonal glass skylight. No space-elevator tower in frame (it is off to the right, out of view). Small figures throughout: miners in off-white parkas with crew stickers, Station Office clerks in white uniforms with yellow piping, a queue at the gates, people under the board. Late afternoon: pale low sun over the ridge casting long cold shadows and sun shafts into the cut-away hall; inside, cool white fluorescent tubes and turquoise LED strips along floor edges and handrails. All live displays are split-flap, turquoise 7-segment LED and dot-matrix, no flat screens. No text, no watermark. Japanese mecha anime concept art, flat cel colour with clean ink linework, 1990s anime military-base and Ghost in the Shell production-art feel, 1990s Sony / Apple / Muji industrial design and NASA-inspired practical hardware, smooth moulded off-white and light-grey fibreglass shells with big rounded corners, black composite trim, panel seams, slotted vent grilles and smoked polycarbonate windows, accents only of turquoise LED, matte yellow-and-black hazard stripes and small safety-orange handles, moving parts are whole panels, lids, blocks and floor sections that slide, fold, zigzag, rotate, telescope or roll with the mechanism hidden behind seams, turquoise 7-segment LEDs, split-flap boards and roller counters instead of screens, stickers and stencil decals on worn surfaces, cool fluorescent light; no brass, no gold metal, no exposed gears, no clock faces, no needle gauges, no handwheels, no bells, no chains, no lanterns, no steampunk, no NERV logos",
+   "refs": [
+    "zones/03-ticket-hall/plan.png",
+    "images/master-aerial.png"
+   ],
+   "flaws": "Second attempt (the first had legible, misspelled board text). The Long Steps read as rising rather than descending; the board face is turned slightly toward camera-left instead of square to the gate line; the gate line shows about 8 aisles."
+  },
+  {
+   "file": "images/z03-street-1.png",
+   "camera": "1",
+   "prompt": "Wide 16:9 landscape image. Eye-level concept art inside a vast station hall, camera at 1.6 m standing height, 28mm lens, looking north-east along the curved outer wall toward a bank of escalators. The first reference image is a drone view of this same hall (use it for the layout, materials and lighting of the hall); the second reference image is ONLY for the architecture and rendering style of the city. Do NOT copy the composition, camera, framing or people of either reference image; no traveller seen from behind in the foreground. Scene: the Escalator Court of the Ticket Hall in Borealis, a city inside an off-white fibreglass drum. LEFT side of the frame: the curved outer wall under the soffit of a mezzanine gallery, a 7 m tall wall of old slightly yellowed off-white panels with taped seams, the Founders' Rivet Wall: about a thousand small domed steel rivet heads in neat rows, each with a tiny stamped aluminium name tag, a few rubbed bright by hands, small paper charms and a dried flower tucked behind some; in the left foreground an elderly Station Office engineer in a white uniform with yellow piping, seen in side profile, kneels and polishes one rivet with a cloth. CENTRE-RIGHT: three wide escalators and a fixed stair climb 8 m up to the gallery level; glass balustrades with matte hazard-yellow handrails, turquoise LED strips along every step nosing, and at the foot a flush rounded off-white floor housing with a closed gull-wing service lid, a yellow-black hazard edge and a small mechanical roller counter; a white hexagon plate with a black letter C in a black header bar with turquoise light strips hangs over the escalator foot. Right beside the escalators rises a huge 2.4 m thick teal-grey hydraulic jack-leg ram casing from floor to roof, ribbed, with a stencilled serial plate, a turquoise LED bar meter, a stroke scale with a yellow slider block and a small slotted rotating beacon drum. Riders on the escalators: miners in off-white parkas with crew stickers on their jackets, a three-person corp crew with matching badges, a mother holding a child's hand. UPPER LEFT: the +8 m window gallery with a band of tall panoramic windows showing snowy mountain peaks, storm shutters with yellow-black hazard stripes parked in their housings between bays, people leaning on the rail. Exposed ribbed steel roof frames and an overhead utility bridge with pipes inside rounded off-white ducts and black cable trays above at 16 m. Floor: black studded rubber with matte yellow tactile strips, wet boot prints. A rounded off-white parts vending machine with a black front bezel, a smoked window onto a rotating compartment carousel and a turquoise 7-segment readout stands against a steel column. A turquoise dot-matrix ticker and a black hanging blade sign with a stencil pictogram. Late afternoon: low pale sunlight pours through the gallery windows in long shafts across the hall; cool white fluorescent tubes, turquoise LED strips. No flat screens anywhere, no space-elevator tower visible. No text, no watermark (the single letter C on the hex plate is allowed). Japanese mecha anime concept art, flat cel colour with clean ink linework, 1990s anime military-base and Ghost in the Shell production-art feel, 1990s Sony / Apple / Muji industrial design and NASA-inspired practical hardware, smooth moulded off-white and light-grey fibreglass shells with big rounded corners, black composite trim, panel seams, slotted vent grilles and smoked polycarbonate windows, accents only of turquoise LED, matte yellow-and-black hazard stripes and small safety-orange handles, moving parts are whole panels, lids, blocks and floor sections that slide, fold, zigzag, rotate, telescope or roll with the mechanism hidden behind seams, turquoise 7-segment LEDs, split-flap boards and roller counters instead of screens, stickers and stencil decals on worn surfaces, cool fluorescent light; no brass, no gold metal, no exposed gears, no clock faces, no needle gauges, no handwheels, no bells, no chains, no lanterns, no steampunk, no NERV logos",
+   "refs": [
+    "images/z03-drone.png",
+    "images/ref-city-7-shot-promenade.png"
+   ],
+   "flaws": "A backpack traveller appears in the mid-ground (not the foreground); the jack-leg casing carries two large clock-like gauges."
+  },
+  {
+   "file": "images/z03-street-2.png",
+   "camera": "2",
+   "prompt": "Wide 16:9 landscape image. Eye-level concept art, camera at 1.6 m standing height tilted a few degrees downward, 28mm lens, standing at the head of a broad covered avenue inside a station hall and looking straight down it toward a sunken indoor garden. The first reference image is a drone view of this same hall (use it for layout, materials and lighting); the second reference image is ONLY for the architecture and rendering style of the garden and tower beyond. Do NOT copy the composition, camera, framing or people of either reference image; no traveller seen from behind in the foreground. Scene: the head of Radial Avenue W in the Ticket Hall of Borealis. RIGHT side of the frame, receding into depth: the Paper Permit Wall, a 3 m tall wall of black panels with horizontal matte hazard-yellow clip rails holding hundreds of paper permit slips (cream and white paper, rubber-stamped, some curling, a few with crew stickers), a mechanical roller counter on top; a young Station Office clerk in a white uniform with yellow piping stands on a small rolling ladder, clipping a fresh slip she has just taken from a white-and-orange plastic pneumatic capsule. RIGHT FOREGROUND, seen side-on: two Permit Press kiosks, rounded off-white and black moulded machines with two big thumbwheel roller selectors, a turquoise 7-segment fee readout, a slide-out card tray and a large top hood that clamshells down to stamp, with yellow-black hazard edges and an orange pull handle; a stocky woman miner in an orange-lined off-white parka pulls the orange handle and the clamshell hood swings down onto a permit card with a puff of air, while a capsule shoots up a clear tube to the ceiling. CENTRE: IMPORTANT, the steps go DOWNWARD away from the camera: the avenue floor runs level for a few metres to a matte yellow railing edge and then DESCENDS 6 m down a very broad flight of shallow steps, so we look slightly DOWN onto the step treads from above; the people walking down the steps are lower in the frame, the farther ones only visible from the waist up as they sink below the step edge, and the landing at the bottom is well below the camera's eye level. Turquoise LED strips on every step nosing, matte hazard-yellow handrails. LEFT side: an inclined steel rack-rail sloping DOWN along the steps carrying a small open funicular platform, an off-white frame cage with clear polycarbonate panels and grey zigzag scissor gates at both ends, luggage carts aboard, partway down; at the top station in the left foreground a rounded off-white housing with a slotted vent grille that hides the counterweight, a turquoise 7-segment level readout and a small slotted rotating beacon drum. FAR END, at the bottom of the steps and lower than the camera: a tall glazed hexagon-pane wall with a wide opening, and through it a bright sunken garden seen slightly from above: conifers, ferns, moss terraces, a small waterfall, under a flat hexagonal glass skylight; in the far distance, framed by the opening, ONE slender off-white space-elevator tower with a hazard-yellow banded collar rises from the garden floor up out of frame (only one tower). Overhead: ribbed teal-grey steel roof frames, a utility bridge with pipes inside rounded off-white ducts, a black hanging blade sign and a white hexagon plate with a black letter L in a black header bar with turquoise light strips over the step head. Late afternoon: cool white fluorescent light in the hall, cool green daylight from the garden beyond, long soft shadows. No flat screens anywhere. No text, no watermark (the single letter L on the hex plate is allowed). Japanese mecha anime concept art, flat cel colour with clean ink linework, 1990s anime military-base and Ghost in the Shell production-art feel, 1990s Sony / Apple / Muji industrial design and NASA-inspired practical hardware, smooth moulded off-white and light-grey fibreglass shells with big rounded corners, black composite trim, panel seams, slotted vent grilles and smoked polycarbonate windows, accents only of turquoise LED, matte yellow-and-black hazard stripes and small safety-orange handles, moving parts are whole panels, lids, blocks and floor sections that slide, fold, zigzag, rotate, telescope or roll with the mechanism hidden behind seams, turquoise 7-segment LEDs, split-flap boards and roller counters instead of screens, stickers and stencil decals on worn surfaces, cool fluorescent light; no brass, no gold metal, no exposed gears, no clock faces, no needle gauges, no handwheels, no bells, no chains, no lanterns, no steampunk, no NERV logos",
+   "refs": [
+    "images/z03-drone.png",
+    "images/ref-city-7-avenue.png"
+   ],
+   "flaws": "Second attempt (the first showed the steps rising). Open mountains and sky are visible beyond the far side of the pit, where the far drum ring should mostly block them; the 6 m drop reads shallower than planned."
+  }
+ ],
+ "cameras": {
+  "D": {
+   "eye": [
+    438.0,
+    343.0
+   ],
+   "target": [
+    467.3,
+    278.4
+   ],
+   "height_m": 60
+  },
+  "1": {
+   "eye": [
+    448.6,
+    240.4
+   ],
+   "target": [
+    474.2,
+    209.7
+   ],
+   "height_m": 1.6,
+   "level": 0
+  },
+  "2": {
+   "eye": [
+    481.2,
+    287.7
+   ],
+   "target": [
+    512.7,
+    323.6
+   ],
+   "height_m": 1.6,
+   "level": 0
+  }
+ }
+}

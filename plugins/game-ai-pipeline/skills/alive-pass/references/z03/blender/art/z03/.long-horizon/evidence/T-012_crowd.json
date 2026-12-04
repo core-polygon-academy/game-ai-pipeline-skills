@@ -1,0 +1,53 @@
+{
+ "check": {
+  "count": 196,
+  "people": 196,
+  "feetMaxAbsDy": 0.003,
+  "feetBad": [],
+  "segments": 1344,
+  "segmentHits": 0,
+  "hits": []
+ },
+ "inView": {
+  "v1": {
+   "inView": 57,
+   "byGroup": {
+    "pc_q2": 10,
+    "pc_q3": 5,
+    "pc_staff": 2,
+    "pc_press": 3,
+    "pc_wait": 4,
+    "gate_walk_ave": 4,
+    "nave_r166": 8,
+    "nave_r176.5": 1,
+    "ave_cross": 8,
+    "v1_family": 3,
+    "board_a": 4,
+    "board_c": 3,
+    "board_d": 2
+   }
+  },
+  "v2": {
+   "inView": 71,
+   "byGroup": {
+    "gate_walk_nave": 2,
+    "nave_r176.5": 6,
+    "nave_r191.5": 7,
+    "nave_r203": 7,
+    "north_esc": 7,
+    "ram_esc": 6,
+    "ram_loop": 3,
+    "board_b": 2,
+    "far_back_a": 2,
+    "far_back_b": 3,
+    "far_cross": 6,
+    "far_bin": 3,
+    "chat_w": 4,
+    "chat_col": 3,
+    "pod_bench": 4,
+    "gal_rail": 6
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,6 @@
+atlas file 4096x4096 (json says 4096x4096), max 4096x4096: OK
+identities 21 ({'walker': 11, 'standing': 7, 'seated': 3}), rects 112, px_per_m 350.0
+adult heights 1.62-1.82 m, kid heights [1.1]
+JSON rect validation: OK, every rect inside the atlas, no overlaps
+silhouette texels 616360; green-halo texels 2 (0.000 %); white-halo texels 2464 (0.400 %)
+premultiplied-safe padding: 49.9% texels transparent; mean RGB of transparent texels [115.6, 102.8, 101.8] (bled from sprite edges, not black/green); corner alpha 0

@@ -1,0 +1,19 @@
+capped (shoot_alive.mjs, final round):
+{"date": "2026-10-12T17:01:15.740Z", "url": "http://localhost:5178/?spawn=03:X-B", "look": "hall", "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)", "viewport": [1600, 900], "pixelRatio": 1, "perfSeconds": 3, "uncapped": false, "zone03": [{"id": "zone_03", "lod": "near", "fetchMs": 408, "meshNodes": 4547, "drawCalls": 63, "renderTris": 428092, "colliderTris": 421948, "openableMeshes": 49, "mergeMs": 104, "bvhMs": 115, "totalMs": 627}, {"id": "zone_03", "lod": "far", "fetchMs": 4686, "meshNodes": 2735, "drawCalls": 17, "renderTris": 75108, "colliderTris": 74388, "
+v1 fps 60 calls 444 tris 4360594
+v1_counter fps 60 calls 431 tris 4269018
+v2 fps 60 calls 226 tris 1969426
+g_gates fps 60 calls 392 tris 3762334
+b_island fps 60 calls 437 tris 4420094
+b_stall fps 60 calls 216 tris 1974432
+
+uncapped v1/v2 (3 runs; run 1 at load 4.3 right after the 21-min bake, runs 2-3 at idle):
+v1 fps 44.2 / v2 55.0 (run 1, machine busy; discarded per profile 'rerun once')
+v1 fps 119.6 calls 444 tris 4360594 (scene 213 / 2180288) · p95 9.4 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 137.7 calls 226 tris 1969426 (scene 104 / 984704) · p95 7.8 ms · cam 447.87,1.67,298.2 d 2.2
+machine: load 3.81 4.67 3.59 · blender 1 (1.2% cpu) · codex 7 (0%) · chrome 49 (5.2%)
+v1 fps 120.7 calls 447 tris 4406030 (scene 215 / 2203270) · p95 9.5 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 138.4 calls 226 tris 1969426 (scene 104 / 984704) · p95 8.1 ms · cam 447.87,1.67,298.2 d 2.2
+machine: load 3.39 4.5 3.56 · blender 1 (0.9% cpu) · codex 7 (0%) · chrome 49 (0.3%)
+
+[exited with code 0]

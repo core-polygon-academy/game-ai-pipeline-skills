@@ -1,0 +1,11 @@
+$ node blender/art/z03/alive/shoot_alive.mjs /tmp/z03alive_T-002/verify  (default look, from C)
+look bright · ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version) · http://localhost:5178/?spawn=03:X-B
+v1 fps 60 calls 208 tris 2073852 (scene 194 / 2073838) · p95 16.8 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 60 calls 100 tris 876186 (scene 86 / 876172) · p95 16.7 ms · cam 447.87,1.67,298.2 d 2.2
+g_gates fps 60 calls 181 tris 1772642 (scene 167 / 1772628) · p95 16.8 ms · cam 437.59,1.51,321.06 d 2.5
+b_island fps 60 calls 201 tris 2026834 (scene 187 / 2026820) · p95 16.7 ms · cam 447.63,1.23,290.71 d 2.5
+ceil fps 60 calls 106 tris 902580 (scene 92 / 902566) · p95 16.7 ms · cam 449.95,0.45,299.64 d 2
+pageerrors 0 · console errors 0 · warnings 0
+machine: load 2.03 3.21 3.14 · blender 1 (1% cpu) · codex 12 (0.5%) · chrome 44 (12.5%)
+wrote 5 shots + shoot.json to /tmp/z03alive_T-002/verify
+exit 0

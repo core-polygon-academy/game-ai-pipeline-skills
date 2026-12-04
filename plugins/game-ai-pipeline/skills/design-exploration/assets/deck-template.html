@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design exploration</title>
+<style>
+:root {
+  --bg: #15130f; --panel: #1e1b16; --panel2: #26221c; --line: #3a342b;
+  --ink: #f2ece2; --mute: #a89e8f; --faint: #6e665a;
+  --accent: #d9a441; --good: #93c283; --bad: #e08d72;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif Thai", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans Thai", Thonburi, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #0a0907; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; font-family: var(--sans); color: var(--ink); }
+.stage { width: 1920px; height: 1080px; flex: none; position: relative; background: var(--bg); transform-origin: center center; overflow: hidden; }
+.slide { position: absolute; inset: 0; display: none; padding: 80px 104px; }
+.slide.active { display: flex; }
+
+.eyebrow { font: 600 18px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.eyebrow .dim { color: var(--faint); }
+h1 { font: 500 112px/1.02 var(--serif); letter-spacing: -.02em; }
+h2 { font: 500 72px/1.05 var(--serif); letter-spacing: -.015em; }
+h3 { font: 600 16px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+p, li { font-size: 24px; line-height: 1.45; }
+.lede { font: italic 400 32px/1.35 var(--serif); color: var(--mute); }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font: 500 18px/1 var(--mono); color: var(--mute); }
+.chip b { color: var(--ink); font-weight: 600; }
+.tag { display: inline-block; padding: 6px 12px; border-radius: 6px; font: 700 15px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.tag.subtle { background: #2b3a2c; color: #a9d39b; }
+.tag.moderate { background: #3d3420; color: #e8c372; }
+.tag.wild { background: #43261f; color: #f0a184; }
+.tag.claude { background: var(--accent); color: #1a150c; }
+.tag.user { background: var(--ink); color: var(--bg); }
+.muted { color: var(--mute); }
+
+/* intro */
+.intro { flex-direction: column; justify-content: space-between; }
+.intro-top { display: grid; grid-template-columns: 1fr 560px; gap: 80px; }
+.intro .seed { margin-top: 28px; max-width: 1000px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.side-box { border-left: 1px solid var(--line); padding-left: 40px; display: flex; flex-direction: column; gap: 36px; }
+.parent { display: flex; gap: 20px; align-items: center; }
+.parent img, .parent .ph { width: 128px; height: 128px; object-fit: cover; border-radius: 10px; background: var(--panel); flex: none; }
+.parent .ph { display: flex; align-items: center; justify-content: center; font: 600 20px var(--mono); color: var(--faint); }
+.parent p { font-size: 20px; }
+.crit { display: flex; justify-content: space-between; font-size: 22px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.crit span:last-child { font-family: var(--mono); color: var(--accent); }
+.strip { display: flex; gap: 16px; }
+.strip .cell { flex: 1; min-width: 0; max-width: 360px; }
+.strip .thumb { height: 180px; border-radius: 10px; background: var(--panel); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.strip .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.strip .thumb .num { font: 500 56px var(--serif); color: var(--faint); }
+.strip .cap { margin-top: 10px; font: 500 17px/1.3 var(--sans); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* option */
+.option { gap: 64px; padding: 64px 80px; }
+.visual { width: 880px; flex: none; position: relative; border-radius: 16px; background: var(--panel); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.visual img { width: 100%; height: 100%; object-fit: contain; }
+.visual.svg img { padding: 40px; }
+.visual .mermaid-box { width: 100%; height: 100%; padding: 40px; display: flex; align-items: center; justify-content: center; }
+.visual .mermaid-box svg { width: 100%; max-width: 100% !important; max-height: 100%; height: auto; }
+.stamp { position: absolute; top: 28px; left: 28px; display: flex; gap: 10px; }
+.stamp .tag { font-size: 20px; padding: 10px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+.fitbox { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+.text { display: flex; flex-direction: column; gap: 26px; transform-origin: top left; }
+.option.novisual .text { display: grid; align-items: start; grid-template-columns: 1fr 1fr; column-gap: 72px; row-gap: 26px; align-content: start; }
+.option.novisual .head { grid-column: 1 / -1; }
+.head .eyebrow { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.head h2 { margin-bottom: 14px; }
+.traits { display: flex; flex-wrap: wrap; gap: 10px; }
+.traits .chip { font-family: var(--sans); font-size: 19px; color: var(--ink); }
+.delta { border-left: 3px solid var(--accent); padding-left: 20px; }
+.pc { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.pc ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pc li { font-size: 21px; padding-left: 28px; position: relative; }
+.pc .pros li::before { content: "+"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
+.pc .cons li::before { content: "−"; position: absolute; left: 0; color: var(--bad); font-weight: 700; }
+.question { background: var(--panel); border-radius: 12px; padding: 18px 24px; }
+.question p { font: italic 22px/1.4 var(--serif); }
+
+/* scores */
+.scores { flex-direction: column; gap: 40px; }
+table { width: 100%; border-collapse: collapse; }
+th { font: 600 16px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); text-align: center; padding: 0 12px 16px; vertical-align: bottom; }
+th:first-child { text-align: left; }
+th .w { display: block; color: var(--accent); margin-top: 6px; }
+td { border-top: 1px solid var(--line); padding: 10px 12px; text-align: center; font: 500 26px var(--mono); }
+td.name { text-align: left; font: 500 24px var(--sans); }
+td.name div { display: flex; align-items: center; gap: 18px; }
+td.name img, td.name .ph { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: var(--panel); flex: none; }
+td .dots { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 2px; color: var(--accent); }
+td.total { font-size: 32px; color: var(--ink); font-weight: 700; }
+tr.top td { background: rgba(217,164,65,.08); }
+tr.top td.total { color: var(--accent); }
+.legend { display: flex; gap: 28px; color: var(--mute); font-size: 18px; }
+
+/* head to head */
+.h2h { flex-direction: column; gap: 36px; }
+.h2h-grid { display: grid; gap: 0 32px; align-items: start; }
+.h2h-col { display: flex; flex-direction: column; gap: 14px; }
+.h2h-col .pic { height: 280px; border-radius: 12px; background: var(--panel); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.h2h-col .pic img { width: 100%; height: 100%; object-fit: cover; }
+.h2h-col .pic .num { font: 500 72px var(--serif); color: var(--faint); }
+.h2h-col h4 { font: 500 34px/1.1 var(--serif); }
+.h2h-col .tot { font: 600 20px var(--mono); color: var(--accent); }
+.h2h-row { display: contents; }
+.h2h-row > div { border-top: 1px solid var(--line); padding: 14px 0; font-size: 21px; line-height: 1.4; }
+.h2h-row > .aspect { font: 600 16px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding-top: 18px; }
+
+/* pick */
+.pick { gap: 72px; }
+.pick .visual { width: 760px; }
+.pick .text { gap: 28px; }
+.pick ul.reasons { display: flex; flex-direction: column; gap: 10px; padding-left: 28px; }
+.overrule { border: 1px solid var(--bad); border-radius: 12px; padding: 16px 22px; }
+.overrule p { font-size: 21px; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.mini > div { background: var(--panel); border-radius: 12px; padding: 20px 24px; }
+.mini p { font-size: 21px; }
+.next { background: var(--panel2); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 22px 28px; }
+.userpick { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 18px 24px; }
+.userpick h3 { color: var(--bg); opacity: .7; }
+
+/* chrome */
+.controls { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; opacity: .35; transition: opacity .2s; }
+.controls:hover { opacity: 1; }
+.controls button { padding: 8px 16px; border: 0; border-radius: 6px; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; font: 14px var(--sans); }
+.counter { position: fixed; bottom: 22px; right: 22px; color: rgba(255,255,255,.5); font: 13px var(--mono); z-index: 10; }
+.overview { position: fixed; inset: 0; z-index: 20; background: rgba(10,9,7,.96); display: none; overflow: auto; padding: 48px; }
+.overview.on { display: block; }
+.overview .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.overview .card { background: var(--panel); border-radius: 10px; overflow: hidden; cursor: pointer; border: 2px solid transparent; }
+.overview .card.cur { border-color: var(--accent); }
+.overview .card .pic { height: 150px; display: flex; align-items: center; justify-content: center; background: var(--panel2); font: 500 40px var(--serif); color: var(--faint); }
+.overview .card .pic img { width: 100%; height: 100%; object-fit: cover; }
+.overview .card p { font-size: 15px; padding: 10px 14px; color: var(--mute); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="controls"><button id="prev">←</button><button id="ov">Overview (O)</button><button id="next">→</button></div>
+<div class="counter" id="counter"></div>
+<div class="overview" id="overview"><div class="grid" id="ovgrid"></div></div>
+
+<script id="deck-data" type="application/json">/*__DECK_DATA__*/</script>
+<script>
+const D = JSON.parse(document.getElementById('deck-data').textContent);
+const { idea, round, parents, totals } = D;
+const best = D.top;
+const LABELS = {
+  en: { round: 'Round', options: 'options', variance: 'variance', type: 'type', from: 'From', take: 'take', criteria: 'Criteria', option: 'Option',
+        idea: 'Idea behind it', traits: 'Key traits', delta: 'Changed from parent', pros: 'Pros', cons: 'Cons', question: 'Open question',
+        scores: 'Scored comparison', total: 'Weighted', h2h: 'Head to head', pickTitle: "Claude's pick", why: 'Why', overrule: 'Overrules the top score',
+        runner: 'Runner-up', hybrid: 'Suggested hybrid', next: 'Next round brief', userPick: 'Your pick', claude: "Claude's pick", picked: 'Picked',
+        seedFrom: 'Seeded from', firstRound: 'First round', scale: 'Scores 1–5, weighted average', none: '—' },
+  th: { round: 'รอบ', options: 'ตัวเลือก', variance: 'ระดับความต่าง', type: 'ประเภท', from: 'จาก', take: 'ใช้', criteria: 'เกณฑ์', option: 'ตัวเลือก',
+        idea: 'แนวคิด', traits: 'ลักษณะเด่น', delta: 'ต่างจากต้นแบบ', pros: 'ข้อดี', cons: 'ข้อเสีย', question: 'คำถามที่ยังเปิดอยู่',
+        scores: 'ตารางคะแนน', total: 'ถ่วงน้ำหนัก', h2h: 'เทียบตัวต่อตัว', pickTitle: 'Claude เลือก', why: 'เหตุผล', overrule: 'ไม่ได้เลือกตัวที่คะแนนสูงสุด',
+        runner: 'อันดับรอง', hybrid: 'ข้อเสนอผสม', next: 'โจทย์รอบถัดไป', userPick: 'คุณเลือก', claude: 'Claude เลือก', picked: 'เลือกแล้ว',
+        seedFrom: 'ต่อยอดจาก', firstRound: 'รอบแรก', scale: 'คะแนน 1–5 เฉลี่ยถ่วงน้ำหนัก', none: '—' }
+};
+const L = LABELS[idea.language] || LABELS.en;
+document.documentElement.lang = idea.language || 'en';
+if (idea.accent) document.documentElement.style.setProperty('--accent', idea.accent);
+document.title = `${idea.title} · ${round.id}`;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const byId = Object.fromEntries(round.options.map(o => [o.id, o]));
+const num = id => String(parseInt(id.replace(/\D/g, ''), 10)).padStart(2, '0');
+const imgOf = o => o && o.visual && (o.visual.kind === 'image' || o.visual.kind === 'svg') ? o.visual.src : null;
+const thumb = (o, cls = 'ph') => imgOf(o) ? `<img src="${esc(imgOf(o))}" alt="">` : `<div class="${cls}">${num(o.id)}</div>`;
+const fmt = n => n.toFixed(1);
+const cp = round.claude_pick || {};
+const up = round.user_pick && round.user_pick.options || [];
+const vtag = v => v ? `<span class="tag ${esc(v)}">${esc(v)}</span>` : '';
+
+const slides = [];
+const add = (label, cls, html) => slides.push({ label, cls, html });
+
+// 1. intro
+add(`01 ${L.round} ${round.id}`, 'intro', `
+  <div class="intro-top">
+    <div>
+      <div class="eyebrow">${esc(idea.title)} <span class="dim">/</span> ${L.round} ${esc(round.id)}</div>
+      <h1 style="margin-top:32px">${esc(round.title)}</h1>
+      <p class="lede seed">${esc(round.seed)}</p>
+      <div class="chips">
+        <span class="chip">${L.type} <b>${esc(idea.type)}</b></span>
+        <span class="chip"><b>${round.options.length}</b> ${L.options}</span>
+        <span class="chip">${L.variance} <b>${esc(round.variance)}</b></span>
+      </div>
+    </div>
+    <div class="side-box">
+      <div><h3>${parents.length ? L.seedFrom : L.firstRound}</h3>
+        ${parents.map(p => `<div class="parent" style="margin-top:14px">${p.image ? `<img src="${esc(p.image)}" alt="">` : `<div class="ph">${esc(p.option)}</div>`}
+          <div><p><b>${esc(p.round)} · ${esc(p.option)}</b> ${esc(p.title)}</p>${p.take ? `<p class="muted">${L.take}: ${esc(p.take)}</p>` : ''}</div></div>`).join('')}
+      </div>
+      <div><h3>${L.criteria}</h3>${idea.criteria.map(c => `<div class="crit"><span>${esc(c.label)}</span><span>×${c.weight}</span></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="strip">${round.options.map(o => `<div class="cell"><div class="thumb">${imgOf(o) ? `<img src="${esc(imgOf(o))}" alt="">` : `<span class="num">${num(o.id)}</span>`}</div><div class="cap">${num(o.id)} ${esc(o.title)}</div></div>`).join('')}</div>`);
+
+// 2. options
+round.options.forEach(o => {
+  const v = o.visual || { kind: 'none' };
+  const stamps = [cp.option === o.id ? `<span class="tag claude">${L.claude}</span>` : '', up.includes(o.id) ? `<span class="tag user">${L.picked}</span>` : ''].join('');
+  let visual = '';
+  if (v.kind === 'image') visual = `<div class="visual"><img src="${esc(v.src)}" alt="">${stamps ? `<div class="stamp">${stamps}</div>` : ''}</div>`;
+  else if (v.kind === 'svg') visual = `<div class="visual svg"><img src="${esc(v.src)}" alt="">${stamps ? `<div class="stamp">${stamps}</div>` : ''}</div>`;
+  else if (v.kind === 'mermaid') visual = `<div class="visual"><div class="mermaid-box" data-mermaid="${esc(o.id)}"></div>${stamps ? `<div class="stamp">${stamps}</div>` : ''}</div>`;
+  const novis = !visual;
+  add(`${String(slides.length + 1).padStart(2, '0')} ${o.id} ${o.title}`, `option${novis ? ' novisual' : ''}`, `${visual}
+    <div class="fitbox"><div class="text">
+      <div class="head">
+        <div class="eyebrow">${L.option} ${num(o.id)} ${vtag(o.variance)} ${novis ? stamps : ''} <span class="dim">${fmt(totals[o.id])} / 5</span></div>
+        <h2>${esc(o.title)}</h2>
+        <p class="lede">${esc(o.oneliner)}</p>
+      </div>
+      <div><h3>${L.idea}</h3><p>${esc(o.idea)}</p></div>
+      <div><h3>${L.traits}</h3><div class="traits">${(o.traits || []).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>
+      ${o.delta ? `<div class="delta"><h3>${L.delta}</h3><p>${esc(o.delta)}</p></div>` : ''}
+      <div class="pc"><div class="pros"><h3>${L.pros}</h3><ul>${(o.pros || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="cons"><h3>${L.cons}</h3><ul>${(o.cons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      ${o.open_question ? `<div class="question"><h3>${L.question}</h3><p>${esc(o.open_question)}</p></div>` : ''}
+    </div></div>`);
+});
+
+// 3. scores
+const dots = n => '●'.repeat(n) + '<span style="opacity:.25">' + '●'.repeat(5 - n) + '</span>';
+add(`${String(slides.length + 1).padStart(2, '0')} ${L.scores}`, 'scores', `
+  <div><div class="eyebrow">${esc(idea.title)} <span class="dim">/</span> ${esc(round.id)}</div><h2 style="margin-top:20px">${L.scores}</h2></div>
+  <div class="fitbox"><div class="text"><table>
+    <thead><tr><th>${L.option}</th>${idea.criteria.map(c => `<th>${esc(c.label)}<span class="w">×${c.weight}</span></th>`).join('')}<th>${L.total}</th></tr></thead>
+    <tbody>${round.options.map(o => `<tr class="${o.id === best ? 'top' : ''}">
+      <td class="name"><div>${thumb(o)}<span>${num(o.id)} ${esc(o.title)}</span>${cp.option === o.id ? '<span class="tag claude">◆</span>' : ''}${up.includes(o.id) ? `<span class="tag user">${L.picked}</span>` : ''}</div></td>
+      ${idea.criteria.map(c => `<td>${o.scores[c.key]}<span class="dots">${dots(o.scores[c.key])}</span></td>`).join('')}
+      <td class="total">${fmt(totals[o.id])}</td></tr>`).join('')}</tbody>
+  </table></div></div>
+  <div class="legend"><span>${L.scale}</span><span><span class="tag claude">◆</span> ${L.claude}</span></div>`);
+
+// 4. head to head
+const h = round.head_to_head;
+if (h && h.options && h.options.length) {
+  const cols = h.options.map(id => byId[id]);
+  add(`${String(slides.length + 1).padStart(2, '0')} ${L.h2h}`, 'h2h', `
+    <div><div class="eyebrow">${esc(idea.title)} <span class="dim">/</span> ${esc(round.id)}</div><h2 style="margin-top:20px">${L.h2h}</h2></div>
+    <div class="fitbox"><div class="text"><div class="h2h-grid" style="grid-template-columns: 220px repeat(${cols.length}, 1fr)">
+      <div></div>${cols.map(o => `<div class="h2h-col"><div class="pic">${imgOf(o) ? `<img src="${esc(imgOf(o))}" alt="">` : `<span class="num">${num(o.id)}</span>`}</div>
+        <h4>${num(o.id)} ${esc(o.title)}</h4><div class="tot">${fmt(totals[o.id])} / 5 ${cp.option === o.id ? '<span class="tag claude">◆</span>' : ''}</div></div>`).join('')}
+      ${(h.rows || []).map(r => `<div class="h2h-row"><div class="aspect">${esc(r.aspect)}</div>${cols.map(o => `<div>${esc(r[o.id])}</div>`).join('')}</div>`).join('')}
+    </div></div></div>`);
+}
+
+// 5. pick
+const po = byId[cp.option];
+if (po) {
+  const pv = imgOf(po) ? `<div class="visual${po.visual.kind === 'svg' ? ' svg' : ''}"><img src="${esc(imgOf(po))}" alt=""></div>`
+    : po.visual && po.visual.kind === 'mermaid' ? `<div class="visual"><div class="mermaid-box" data-mermaid="${esc(po.id)}"></div></div>` : '';
+  const userLine = up.length ? `<div class="userpick"><h3>${L.userPick}</h3><p><b>${up.map(id => `${id} ${esc(byId[id] ? byId[id].title : '')}`).join(' + ')}</b>${round.user_pick.note ? ` — ${esc(round.user_pick.note)}` : ''}</p></div>` : '';
+  add(`${String(slides.length + 1).padStart(2, '0')} ${L.pickTitle}`, 'pick', `${pv}
+    <div class="fitbox"><div class="text">
+      <div class="head"><div class="eyebrow">${L.pickTitle} <span class="dim">${fmt(totals[po.id])} / 5</span></div><h2>${num(po.id)} ${esc(po.title)}</h2><p class="lede">${esc(po.oneliner)}</p></div>
+      ${userLine}
+      <div><h3>${L.why}</h3><ul class="reasons">${(cp.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+      ${po.id !== best ? `<div class="overrule"><h3>${L.overrule} (${esc(best)} · ${fmt(totals[best])})</h3><p>${esc(cp.overrule)}</p></div>` : ''}
+      <div class="mini">
+        ${cp.runner_up ? `<div><h3>${L.runner}</h3><p><b>${esc(cp.runner_up)} ${esc(byId[cp.runner_up] ? byId[cp.runner_up].title : '')}</b>${cp.runner_up_note ? ` — ${esc(cp.runner_up_note)}` : ''}</p></div>` : ''}
+        ${cp.hybrid ? `<div><h3>${L.hybrid}</h3><p>${esc(cp.hybrid)}</p></div>` : ''}
+      </div>
+      ${cp.next_brief ? `<div class="next"><h3>${L.next}</h3><p>${esc(cp.next_brief)}</p></div>` : ''}
+    </div></div>`);
+}
+
+// mount
+const stage = document.getElementById('stage');
+stage.innerHTML = slides.map((s, i) => `<section class="slide ${s.cls}" data-screen-label="${esc(s.label)}">${s.html}</section>`).join('');
+const els = [...stage.querySelectorAll('.slide')];
+
+// scale each .fitbox's content down (never below 60%) until it fits the box
+function fit(box) {
+  const inner = box.firstElementChild;
+  inner.style.transform = ''; inner.style.width = '';
+  const s = Math.max(0.6, Math.min(1, box.clientHeight / inner.offsetHeight));
+  if (s < 1) { inner.style.transform = `scale(${s})`; inner.style.width = `${100 / s}%`; }
+}
+function fitAll() { els.forEach(s => { const was = s.style.display; s.style.display = 'flex'; s.querySelectorAll('.fitbox').forEach(fit); s.style.display = was; }); }
+
+// mermaid diagrams, loaded only when a slide needs one
+const diagrams = round.options.filter(o => o.visual && o.visual.kind === 'mermaid');
+async function renderMermaid() {
+  if (!diagrams.length) return;
+  await new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js'; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+  const css = getComputedStyle(document.documentElement);
+  const v = k => css.getPropertyValue(k).trim();
+  mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'loose', fontFamily: v('--sans'),
+    themeVariables: { darkMode: true, background: v('--panel'), primaryColor: v('--panel2'), primaryTextColor: v('--ink'), primaryBorderColor: v('--accent'),
+      secondaryColor: '#2f2a22', tertiaryColor: '#24201a', lineColor: v('--mute'), textColor: v('--ink'), fontSize: '20px', clusterBkg: '#1a1813', clusterBorder: v('--line') } });
+  let n = 0;
+  for (const box of stage.querySelectorAll('[data-mermaid]')) {
+    const o = byId[box.dataset.mermaid];
+    try { box.innerHTML = (await mermaid.render(`mmd${n++}`, o.visual.code)).svg; }
+    catch (e) { box.innerHTML = `<pre style="color:var(--bad);font:16px var(--mono);white-space:pre-wrap">${esc(e.message || e)}</pre>`; }
+  }
+}
+
+// navigation
+const key = 'de-slide:' + location.pathname;
+let cur = 0;
+function show(n) {
+  cur = Math.max(0, Math.min(n, els.length - 1));
+  els.forEach((s, i) => s.classList.toggle('active', i === cur));
+  document.getElementById('counter').textContent = `${cur + 1} / ${els.length}`;
+  try { localStorage.setItem(key, cur); } catch (e) {}
+  history.replaceState(null, '', '#' + (cur + 1));
+  document.querySelectorAll('.overview .card').forEach((c, i) => c.classList.toggle('cur', i === cur));
+}
+function scale() { stage.style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+const ov = document.getElementById('overview');
+document.getElementById('ovgrid').innerHTML = slides.map((s, i) => {
+  const o = round.options[i - 1];
+  const pic = o && i <= round.options.length ? (imgOf(o) ? `<img src="${esc(imgOf(o))}" alt="">` : num(o.id)) : String(i + 1).padStart(2, '0');
+  return `<div class="card" data-i="${i}"><div class="pic">${pic}</div><p>${esc(s.label)}</p></div>`;
+}).join('');
+ov.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { show(+c.dataset.i); ov.classList.remove('on'); } });
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+document.getElementById('ov').onclick = () => ov.classList.toggle('on');
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(cur + 1);
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(els.length - 1);
+  else if (e.key === 'o' || e.key === 'O') ov.classList.toggle('on');
+  else if (e.key === 'Escape') ov.classList.remove('on');
+});
+addEventListener('resize', scale);
+scale();
+const fromHash = parseInt(location.hash.slice(1), 10);
+show(fromHash > 0 ? fromHash - 1 : parseInt((() => { try { return localStorage.getItem(key); } catch (e) { return 0; } })() || '0', 10));
+renderMermaid().catch(e => console.error(e)).finally(() => { fitAll(); document.body.dataset.ready = '1'; });
+window.addEventListener('load', fitAll);
+</script>
+</body>
+</html>

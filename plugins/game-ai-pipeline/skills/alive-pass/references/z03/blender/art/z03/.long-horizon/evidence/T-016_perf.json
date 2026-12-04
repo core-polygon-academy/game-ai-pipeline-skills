@@ -1,0 +1,149 @@
+{
+ "what": "T-016 uncapped shoot_alive.mjs (1600x900 headless Chrome, M2 Pro, ANGLE Metal), hall look, crowd + reflections + fx (air) on, final full-build GLB (zone_03.glb 31.2 MB, report 473,797 tris). Runs A and B back to back with the display awake (caffeinate -u). Runs 1-3 (perf1/perf2/perf3, 16-49 fps everywhere incl. the 'original' look's scene) were taken while the display had gone to sleep after 60 min idle, which throttles the GPU: an in-page probe went 45 -> 147 fps at view ceil only by waking the display; they are discarded.",
+ "glb_mb": 31.2,
+ "report_triangles": 473797,
+ "runs": {
+  "perfA": {
+   "loadavg": [
+    3,
+    3.29,
+    3.13
+   ],
+   "pageerrors": 0,
+   "consoleErrors": 0,
+   "zone03_load": [
+    {
+     "lod": "near",
+     "fetchMs": 469,
+     "mergeMs": 112,
+     "bvhMs": 138,
+     "totalMs": 718,
+     "drawCalls": 69,
+     "renderTris": 473797
+    },
+    {
+     "lod": "far",
+     "fetchMs": 5108,
+     "mergeMs": 23,
+     "bvhMs": 23,
+     "totalMs": 5154,
+     "drawCalls": 17,
+     "renderTris": 75108
+    }
+   ],
+   "views": {
+    "v1": {
+     "fps": 104.1,
+     "p95_ms": 10.8,
+     "calls": 508,
+     "tris": 4717713,
+     "scene_calls": 243,
+     "scene_tris": 2355391
+    },
+    "v2": {
+     "fps": 116.3,
+     "p95_ms": 9.4,
+     "calls": 294,
+     "tris": 2326317,
+     "scene_calls": 136,
+     "scene_tris": 1159693
+    },
+    "g_gates": {
+     "fps": 108.9,
+     "p95_ms": 10.4,
+     "calls": 449,
+     "tris": 4105529,
+     "scene_calls": 217,
+     "scene_tris": 2050585
+    },
+    "b_island": {
+     "fps": 101.1,
+     "p95_ms": 11.1,
+     "calls": 503,
+     "tris": 4775929,
+     "scene_calls": 242,
+     "scene_tris": 2355825
+    },
+    "ceil": {
+     "fps": 146.3,
+     "p95_ms": 8,
+     "calls": 292,
+     "tris": 2293971,
+     "scene_calls": 143,
+     "scene_tris": 1186615
+    }
+   }
+  },
+  "perfB": {
+   "loadavg": [
+    3.24,
+    3.27,
+    3.13
+   ],
+   "pageerrors": 0,
+   "consoleErrors": 0,
+   "zone03_load": [
+    {
+     "lod": "near",
+     "fetchMs": 312,
+     "mergeMs": 108,
+     "bvhMs": 128,
+     "totalMs": 547,
+     "drawCalls": 69,
+     "renderTris": 473797
+    },
+    {
+     "lod": "far",
+     "fetchMs": 4942,
+     "mergeMs": 24,
+     "bvhMs": 19,
+     "totalMs": 4985,
+     "drawCalls": 17,
+     "renderTris": 75108
+    }
+   ],
+   "views": {
+    "v1": {
+     "fps": 104.7,
+     "p95_ms": 10.7,
+     "calls": 508,
+     "tris": 4717713,
+     "scene_calls": 243,
+     "scene_tris": 2355391
+    },
+    "v2": {
+     "fps": 117,
+     "p95_ms": 9.4,
+     "calls": 294,
+     "tris": 2326317,
+     "scene_calls": 136,
+     "scene_tris": 1159693
+    },
+    "g_gates": {
+     "fps": 109,
+     "p95_ms": 10.4,
+     "calls": 449,
+     "tris": 4105529,
+     "scene_calls": 217,
+     "scene_tris": 2050585
+    },
+    "b_island": {
+     "fps": 100.8,
+     "p95_ms": 11.1,
+     "calls": 503,
+     "tris": 4775929,
+     "scene_calls": 242,
+     "scene_tris": 2355825
+    },
+    "ceil": {
+     "fps": 146.2,
+     "p95_ms": 8,
+     "calls": 292,
+     "tris": 2293971,
+     "scene_calls": 143,
+     "scene_tris": 1186615
+    }
+   }
+  }
+ }
+}

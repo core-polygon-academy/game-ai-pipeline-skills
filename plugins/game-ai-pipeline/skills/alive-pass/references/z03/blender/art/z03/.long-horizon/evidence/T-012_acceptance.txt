@@ -1,0 +1,48 @@
+T-012 Signage, columns and floor markings - acceptance evidence (2026-10-12)
+
+Builder: blender/scripts/art_z03/z03_alive_signs.py run(B), hooked in ART-Z03_build.run() after z03_alive_props.
+Also: tex_gen.signs (atlas 2048x1024, named cells), tex_ai.floor_paint (new set), z03_glyphs.py (shared stroke glyphs),
+z03_materials signs_print / floor_paint (+ nrm_tex), z03_model (cell_uv by name, WF-2/WF-8 -> signs_print, guard 1.6 m),
+ART-Z03_build KIT_RULES (plates -> signs_print), ART-Z03_bake NO_AO (+signs_print, floor_paint), ART-Z03_export WET_MATS
+(+Z03A_floor_paint). alive/views.json: s_sign, s_column, s_floor added. Decisions D T-012.1-4.
+
+Built (build log, final run AO 256):
+- 10 hanging signs (>= 8): 4.2 x 0.84 m black housings, emissive cyan glyph face (6 faces, atlas cells face0-5) on one
+  side only, off-white end caps with vents + orange tags, rail, 2 rods with orange collars. Clearance (BVH of the zone above
+  +1 m incl. ceiling kit, Board, catwalk, decks, counter, props): housing >= 0.8 m from anything, pool-light point (face +
+  0.6 m) >= 3 m from anything, rods cast straight up meet roof structure first (all: roof deck S-RF-IN / S-RF-OUT at
+  +17.6, rods 12.24-12.39 m) with >= 0.12 m free air along their length; rejected spots logged (AC unit a03_ceil_ac_29,
+  Board deck GB-S6, bucket station, BL-CT2 pool proximity) and shifted.
+- NW-3 blade (WF-1, 7 instances) lit: plate cell emissive at 80/255 (letters stay readable under bloom: g_gates, v2).
+- Column wraps: ID boxes on all 12 frame columns (C-303 at +8.6 above the Station Office block, others +2.5) + S-36 on
+  the UR-R riser pillar (+4.0): label (signs_print, unlit), vent, tag, hazard band, cyan LED bar; 96 dashed teal LED
+  segments up the shafts; hazard guards raised to 1.6 m.
+- Floor paint: 5 chevron groups + 4 zone stencils (frame + hall glyphs), top faces only, lifted 3 mm on floor_rubber
+  (checked by downward rays, nothing standing on them); wet paint (ORM.R = hall wetness, GLB extras.wet_tex present).
+- Triangles: +11,704 (signs 8820, wraps 2754, paint 130); GLB 415310 -> 427014; materials 43 -> 45; _tmp nodes 0.
+
+1. v1/v2 compare: hanging signs, lit NW-3, wrapped columns with LED strips, floor arrows (verifier vs V1/V2_2)
+   evidence/T-012_compare_v1.jpg     v1 | view1_1: row of hanging signs over the avenue head + HS-10 left-centre under the
+                                     Board's edge (concept's left-centre row), NW-3 blade (lit) by C155-307, chevrons on the
+                                     foreground floor, C-307 box + LED on the counter column
+   evidence/T-012_compare_v2.jpg     v2 | view2_1: C195-307 / -311 with dashed LED strips and D-307 box, S-36 box on the
+                                     UR-R pillar, NW-3 lit, hanging signs right (C, "3 > ...") and left, foreground chevrons
+   evidence/T-012_compare_v2_2.jpg   v2 | view2_2 (floor chevrons + stencils)
+   evidence/T-012_compare_details.jpg close crops: hanging sign HS-10 | alive/concept/hanging_signs.png; column D-307 and
+                                     S-36 boxes | concept S-36 + V2_1 column; floor chevrons/stencil (v2 fg, v1 fg) | V2_2
+   (alive/shots/T-012: v1, v2, c_sign, c_column, c_s36, c_floor, 4 compare sheets, shoot.json; 4.8 MB)
+   Pool lights: no wall / Board blow-out in v1, v2, v1_counter, g_gates, b_island; mean luma v1 67.0 (T-011 67.3),
+   v2 76.0 (75.0), 0.887 / 0.956 of the concept.
+2. No z-fighting on floor markings at 3-30 m (README still-camera near test, <= 100 changed px)
+   evidence/T-012_zfight.json, T-012_zfight_heat.jpg: 12 frames, near x (1 + k*0.013), RGB-sum change > 40, 1280x720,
+   grain/ink off, crowd/npcs off, player out of frame. Changed px on/around the paint: chevC 3/10/20/30 m 0/0/0/0,
+   stenL 3/10/20/30 m 0/0/0/0, chevV1 3/10/20 m 1/0/0. Whole frame: 5/11/10/14, 0/1/3/2, 2/0/10 (all <= 100; the
+   raycast shows them on pre-existing tactile_yellow / wall / shell edges, none on floor_paint). Repeat render diff 0.
+3. Build log clean; walk test passes
+   - evidence/T-012_build.txt (run_all.sh --no-tex, AO 256): EXIT 0, 0 Traceback / Error:, export ["FINISHED"]
+   - walk (evidence/T-012_walk.json, walk.mjs "&npcs=0" from a /tmp copy): crossings B/C/L pass; gate pass/fail
+     identical to walk_result.json; routes 13/13 86.6 s (rec. 86.7), 8/8 42.2 s (42.2), 6/6 57.9 s (T-011 57.9); errors []
+   - check_crowd.mjs (evidence/T-012_crowd.json): 196 people, feet 0 off (max 0.30 cm: people on 3 mm paint),
+     1344 path rays 0 hits, page errors 0
+4. fps / demo: uncapped v1 118.7 (p95 9.8 ms) / v2 133.8 (floor >= 60; T-011 120.6 / 138.3); capped v1, v1_counter,
+   v2, g_gates, b_island 60 fps; pageerrors 0, console errors 0; npm run build ok.

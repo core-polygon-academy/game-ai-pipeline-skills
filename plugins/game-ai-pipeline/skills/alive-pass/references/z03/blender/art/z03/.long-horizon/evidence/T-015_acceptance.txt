@@ -1,0 +1,19 @@
+T-015 Atmosphere: steam, haze, dust (walkable-demo/src/fx.js; LOOKS.hall.fx.air)
+GLB: T-014 final export (zone_03.report.json 2026-10-13 02:15:37, unchanged during the final rounds), 7 fx:steam anchors
+(3 stall pots + 4 T-014 wall vents, picked up generically by extras.fx / extras.kind / radius_m / dir).
+
+1. v2 / b_island steam at the stall; v1 cones under pendants
+   T-015_compare_v2.jpg, T-015_compare_b_island.jpg, T-015_compare_b_stall.jpg, T-015_compare_f_steam.jpg:
+   pot steam rises from under the stall roof and spills past the fascia beside the UR-R pillar (rows: air on / ?fx=0).
+   T-015_compare_v1.jpg, T-015_compare_v1_counter.jpg: warm cones under the 5 Permit Counter pendants; faint narrow
+   shafts under the roof downlights; T-015_compare_f_dust.jpg: Board soffit spot cones with dust motes.
+   Mean luma vs concept (band +-15 %): v1 0.888 / v2 0.965 with air (?fx=0: 0.831 / 0.914).
+2. No hard intersection lines: T-015_soft_particles.jpg (view f_steam, steam time frozen at 20 s, 2x crop at the
+   pillar: ?fx=0 | soft | ?fxsoft=0 hard depth test), T-015_soft_vs_hard_full.jpg (full frames soft | hard).
+   Half-res fx target composited with a joint-bilateral (depth-aware) upsample, no halo over nearer silhouettes.
+3. fps (T-015_perf.json; uncapped shoot_alive 1600x900, back to back, no Blender running, T-014 Chrome shoots
+   running): v1 air 105.2 / 99.2 vs ?fx=0 118.9 / 116.6; v2 air 117.2 / 117.6 vs ?fx=0 96.4 / 132.5 (floor >= 60).
+   Shoot runs: pageerrors 0, console errors 0 (final_on, final_off, perf rounds). npm run build ok.
+   Crowd: check_crowd.mjs 203 people, feet 0 off, paths 0 hits, page errors 0.
+   Other looks (bright, brightToon, airport, indoor, pbr, toon, original): air off, toggle stays off, 0 errors;
+   zones 01 / 05 visited with air on: 0 errors, haze does not touch the sky.

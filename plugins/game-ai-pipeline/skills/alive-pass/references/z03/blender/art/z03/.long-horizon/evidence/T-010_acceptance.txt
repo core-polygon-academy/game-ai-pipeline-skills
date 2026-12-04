@@ -1,0 +1,27 @@
+T-010 Permit Counter hero - acceptance evidence (2026-10-12)
+
+1. v1 compare sheet, elements vs view1_2:
+   evidence/T-010_compare_v1_counter.jpg  new close view v1_counter (alive/views.json, ~13 m, view1_2 framing) | view1_2
+   evidence/T-010_compare_details.jpg     row 1: v1_counter crop | view1_2 crop; row 2: booth close-up, fire cabinet, notice board
+   evidence/T-010_compare_v1.jpg          v1 after (row 1) | before (row 2), demo | view1_1
+   (copies + v1/v1_counter/d_* JPGs in alive/shots/T-010, 4.9 MB)
+   - fascia sign: teal ribbed sign box s -0.15..9.85, +2.6..+3.75, 0.55 proud, cyan glyph band (counter_atlas fascia cell, emissive)
+   - shutters: roll-up slats in the 3 openings; window 1 down (17 slats), windows 2/3 raised to +2.0 (25 slats total), guide channels, bottom bars
+   - red number boxes: LED 01/02/03 over each window (+2.33..+2.55, red 7-segment, emissive)
+   - pendants: HS-1 PC-01..05 rebuilt as teal shades on rods + wall arms over the fascia (s 1.9/4.2/6.5/8.5/10.8), warm emissive mouths
+   - warm windows with staff: clerk booths 1.7 m deep behind each opening (office back wall from counter_interior.png, emissive),
+     stainless counter tops through the openings + acrylic dividers; crowd.json pc_staff enabled (s03/s04 waist-up, 2 in view in v1_counter)
+   - notice board: framed board with notices.png on W-SO-B301 (concept right wall), 3.3 x 2.2 m, 3 readers (pc_notice)  [D T-010.1]
+   - fire cabinet: red cabinet (fire_cabinet.png front, beacon) at s 18.7-19.5 beside PP-4/4, visible in v1 and d_fire
+   Replaced (parked): UR-CV-PC x4, BL-HS1-PC-01..05, WF4-PC, WF5-PC, BL-CB3E-07; FN-PCB desks/chairs (36 faces) removed.
+2. Walkable in front: evidence/T-010_counter_walk.json (walk.mjs harness, "&npcs=0"): route along the counter front at 1.0 m from the
+   wall line, window 1 -> past the press bank -> fire cabinet: 11/11 waypoints, 12.4 s, not stuck; probes walking at each window stop at
+   0.79-0.80 m from the wall centre line (counter ledge); errors [].
+   Walk regression: evidence/T-010_walk.json: crossings B/C/L pass, gates identical to walk_result.json, 3 routes 13/13, 8/8, 6/6 with the
+   recorded times (86.7 / 42.2 / 59.0 s; positions within 1 cm); errors [].
+   Crowd: check_crowd.mjs 192 people, feet 0 off (max 0.00 cm), paths 1326 rays 0 hits, page errors 0.
+3. Build: evidence/T-010_build.txt (run_all.sh --no-tex, AO 256): exit 0, 0 Traceback / Error:, export ['FINISHED'].
+   GLB: triangles 393112 (T-009) -> 389806 (counter +2062, board +62; parked kit instances removed more), materials 33 -> 39
+   (counter_atlas, counter_print, led_red, lamp_warm, stainless, acrylic_dim), images 65, 21.17 MB.
+4. fps (uncapped, 1600x900, hall look): v1 120.2 (p95 9.6 ms), v1_counter 132.8, v2 138.2   [floor >= 60; T-009 v1 122.5 / v2 137.3]
+   capped: all 6 views 60 fps; pageerrors 0, console errors 0; npm run build ok.  evidence/T-010_shoot.txt

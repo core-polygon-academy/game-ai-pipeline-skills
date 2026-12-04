@@ -1,0 +1,40 @@
+T-011 Queue belts, trolleys and luggage - acceptance evidence (2026-10-12)
+
+Builder: blender/scripts/art_z03/z03_alive_props.py run(B), hooked in ART-Z03_build.run() after z03_alive_counter.
+z03_model.build_props no longer builds PR-STAN / PR-CART (handed to the new module). New materials (z03_materials):
+case_grey (shell_white texture, tint 0.38), case_logo, chrome, belt_orange; case_logo is excluded from the AO bake
+(ART-Z03_bake.py NO_AO: the 3 mm logo bars baked black). No emissive material added (pool-light rule D T-010.3 not touched).
+
+1. v1 compare: queue belts at counter + gates, trolleys and case stacks visible (verifier vs view1_1)
+   evidence/T-011_compare_v1.jpg       v1 | view1_1: counter zig-zag belts (right), case pile 3 high + suitcase in front of
+                                       the counter (centre right), loaded trolley PR-CART-8 (left), people-pushed trolleys
+   evidence/T-011_compare_queues.jpg   row 1: q_counter | q_gates (new close views in alive/views.json);
+                                       row 2: v1 crop | view1_1 crop of the counter queue; row 3: belt zooms counter | gates
+   evidence/T-011_compare_details.jpg  trolley PR-CART-8, corral PR-CART-1..3, counter-front pile, Board Island stack |
+                                       alive/concept/trolley_cases.png
+   (JPG copies + v1 / v1_counter / q_counter / q_gates / v2 / b_island in alive/shots/T-011, 4.2 MB)
+   - stanchions: black weighted base + post, chrome belt head and cap, orange belt with end clip, belt centre +0.9
+   - counter zig-zag (D T-011.1): 14 posts / 10 belts in the W-SO-FACE frame; lanes A s 5.9 (window 2) / B s 4.83 /
+     C s 3.78 with U-turns, entrance at d 4.6; straight belted lane for window 3 (s 8.5); window 1 shut (pc_q1 off)
+   - crowd.json: pc_q2 follows the zig-zag lane centres (count 6 -> 10), pc_q3 straight down its lane; queue people vs
+     belts (person centre to nearest belt, incl. jitter): pc_q2 0.33 m, pc_q3 0.43 m, gate_q1 0.61 m, gate_q2 0.76 m
+   - gate line: PR-STAN-1..8 restyled in place with the same 4 lane belts (rows 1-4 to 5-8)
+   - 12 luggage trolleys at PR-CART-1..12 (orange tube frame, black push bar, wire basket, castors; 6 load variants of
+     2-4 cases: ribbed upright suitcases, grey hard cases, duffel or backpack on top); PR-CART-11 moved 1.9 m off walk
+     route C (D T-011.2)
+   - 6 hard-case stacks (2-3 cases, black corner guards, latches, orange tab, white triangle logo front + top):
+     counter wall, B301 wall, vestibule wall by TM-7 1, paid side of the gate line, Board Island (west of the UR-R
+     pillar), free pile in front of the counter for v1 (D T-011.3); 10 loose cases (8 upright, 2 flat) beside them
+2. No new prop on a walk route; walk test passes; build log clean; added tris <= 40k
+   - walk (evidence/T-011_walk.json, walk.mjs "&npcs=0"): crossings B/C/L pass; gate pass/fail identical to
+     walk_result.json; routes 13/13 86.6 s (rec. 86.7), 8/8 42.2 s (42.2), 6/6 57.9 s (59.0: PR-CART-11 no longer on
+     route C); errors []
+   - check_crowd.mjs: 196 people, feet 0 off (max 0.00 cm), paths 1344 rays 0 hits, page errors 0
+   - footprint clearance (scratch check over the blend): every new item clear of all walk routes, crowd walk paths
+     (lane/2 + sidestep), queue lines and stand groups; downward rays found no overlap with existing geometry
+   - build: evidence/T-011_build.txt (run_all.sh --no-tex, AO 256): exit 0, 0 Traceback / Error:, export ['FINISHED']
+   - triangles: builder log "added triangles: belts 6144, trolleys 17636, luggage 6212, total 29992" (<= 40k);
+     GLB 389806 (T-010) -> 415310 (+25504 net: the old stanchions / carts are gone); materials 39 -> 43
+3. fps / demo (evidence/T-011_shoot.txt): uncapped v1 120.6 (p95 9.7 ms), v1_counter 134.6, q_counter 142.7,
+   v2 138.3 [floor >= 60; T-010 v1 120.2 / v2 138.2]; capped all 8 views 60 fps; pageerrors 0, console errors 0;
+   npm run build ok

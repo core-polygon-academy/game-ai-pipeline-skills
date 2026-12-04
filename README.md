@@ -1,0 +1,84 @@
+# Game AI Pipeline Skills
+
+The Claude Code skills used in the Core Polygon Academy course **AI Pipeline for Game Production**: ideation, 2D, 3D, audio, asset bible and trailer.
+
+## Install
+
+Inside Claude Code:
+
+```
+/plugin marketplace add core-polygon-academy/game-ai-pipeline-skills
+/plugin install game-ai-pipeline@core-polygon-academy
+```
+
+Restart Claude Code and the skills are ready. Ask in plain words ("give me five variations of this character") or call one by name, e.g. `/game-ai-pipeline:design-exploration`.
+
+Update to the latest version with `/plugin marketplace update core-polygon-academy`.
+
+The course also uses Matt Pocock's **grill-me** skill, from his own plugin:
+
+```
+/plugin install mattpocock-skills@claude-plugins-official
+```
+
+### Install for a whole project
+
+Add this to a project's `.claude/settings.json`. Anyone who opens and trusts the folder in Claude Code is offered the plugin:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "core-polygon-academy": {
+      "source": { "source": "github", "repo": "core-polygon-academy/game-ai-pipeline-skills" }
+    }
+  },
+  "enabledPlugins": { "game-ai-pipeline@core-polygon-academy": true }
+}
+```
+
+## Skills by course section
+
+| Section | Skill | What it does |
+|---|---|---|
+| 05 Ideation and Concept | `graphic-design-prompt` | Art-directed image prompt brief for any visual |
+| 05 Ideation and Concept | `character-from-photo` | Original character, profile and character sheets from a reference photo |
+| 05 Ideation and Concept | `design-exploration` | 3–10 scored design variations as a slide deck, iterated round by round |
+| 07 Pre-production: 2D | `codex-image-gen` | Image files through the Codex CLI |
+| 08 Pre-production: 3D | `image-to-3d-model` | Game-ready 3D model from an image or brief, packaged for Unity or three.js |
+| 08 Pre-production: 3D | `long-horizon-task` | Hours-to-days tasks as tickets worked by subagents, with crash-safe resume |
+| 08 Pre-production: 3D | `landscape-architect-team` | City, zone or level design: master plan, zones, concept art and build pack |
+| 08 Pre-production: 3D | `alive-pass` | Design doc to greybox walkable to a lived-in, polished 3D scene |
+| 09 Audio and VFX | `browser-audio-production` | BGM and SFX from Pixabay, voiceover from Google AI Studio |
+| 10 Asset Bible | `asset-preproduction` | Asset list, bible sheets, gathering, review and a one-page asset board |
+| 13 Shipping and Marketing | `motion-graphics-video` | Code-built motion-graphics trailer or explainer as an MP4 |
+
+Several skills call each other: `design-exploration`, `landscape-architect-team` and `alive-pass` make images through `codex-image-gen`, and `alive-pass` runs its polish pass with `long-horizon-task`. Install the whole plugin rather than copying single folders.
+
+## What you need
+
+| Tool | Needed by |
+|---|---|
+| [Claude Code](https://claude.com/claude-code) | all |
+| [Codex CLI](https://github.com/openai/codex), signed in | `codex-image-gen` and every skill that makes images: `character-from-photo`, `design-exploration`, `landscape-architect-team`, `alive-pass`, `asset-preproduction`, `motion-graphics-video`, `image-to-3d-model` |
+| [Blender](https://www.blender.org/download/) 4.2+ | `image-to-3d-model`, `alive-pass`, `asset-preproduction`, `long-horizon-task` (for Blender work) |
+| Python 3 | `design-exploration`, `landscape-architect-team`, `long-horizon-task`, `alive-pass`, `motion-graphics-video` |
+| Node.js 20+ (npm, Playwright) and Google Chrome | `alive-pass`, `motion-graphics-video` |
+| ffmpeg | `motion-graphics-video`, `asset-preproduction` |
+| Claude in Chrome extension | `image-to-3d-model` (Hunyuan 3D, Mixamo), `browser-audio-production` (Pixabay, Google AI Studio) |
+| Unity 2022.3 LTS (URP) | optional: `image-to-3d-model` Unity export |
+
+On macOS: `brew install python node ffmpeg librsvg` and `npm install -g @openai/codex`.
+
+## Example project
+
+`alive-pass` bundles a worked example: zone 03 ("Ticket Hall & Gate Line") of Central City, from the experimental project Hybrid Core. Paths written as `<central-city>` in its logs refer to that project's root, which is not included.
+
+## For maintainers
+
+The skills are kept in a separate working folder and copied in with:
+
+```
+scripts/sync-skills.sh [source_dir]   # default ~/.claude/skills
+```
+
+The script refuses to finish if a copied file contains a home-directory path or `~/.claude/skills`. Skills refer to their own files through `${CLAUDE_SKILL_DIR}` (in `SKILL.md`) and `$SKILL_DIR` (in reference files). Bump `version` in both `plugin.json` and `marketplace.json` for each release so installed copies update.

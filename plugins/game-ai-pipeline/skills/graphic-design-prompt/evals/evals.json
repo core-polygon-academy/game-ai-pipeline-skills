@@ -1,0 +1,26 @@
+{
+  "skill_name": "graphic-design-prompt",
+  "evals": [
+    {
+      "id": 0,
+      "name": "launch-poster",
+      "prompt": "I'm launching an artisanal cold-brew coffee brand called Driftwood. I need a poster concept for our launch night at a small warehouse venue — it should feel premium but warm and handcrafted, not corporate. Write me the image-generation prompt(s) I can paste into an image generator.",
+      "expected_output": "A Markdown brief file: creative brief, composition, render style, inspired aesthetic+era, color design, component breakdown (product/environment/props, optional character), ~5 brand-safe prompts + style suffix, usage notes. 'Driftwood' treated as an original brand; no real IP.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "fintech-hero-illustration",
+      "prompt": "can you make me a midjourney prompt for a hero illustration on the landing page of my fintech app? it automatically moves spare change into savings. needs to feel friendly and trustworthy, modern startup vibe. wide format for the top of the page.",
+      "expected_output": "A Markdown brief with the full art-direction breakdown and ~5 prompts. Should land on a friendly modern illustration style (e.g. flat vector / soft 3D / corporate-memphis), 16:9 or 3:2 with text space reserved, cool-trust palette, brand-safe generic characters/objects.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "synthwave-album-cover",
+      "prompt": "I need an album cover concept for my synth EP — going for that retro 80s neon synthwave look. It's a square cover. Give me prompts.",
+      "expected_output": "A Markdown brief that pulls authentic synthwave/retrowave era detail (neon grid, retro sun, magenta/cyan, chrome type), 1:1 thumbnail-legible composition, ~5 brand-safe prompts. No real bands, films, or games named.",
+      "files": []
+    }
+  ]
+}

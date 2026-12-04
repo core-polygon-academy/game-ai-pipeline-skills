@@ -1,0 +1,255 @@
+{
+ "method": "README still-camera near test: 12 frames near x (1 + k*0.013), base 0.05, RGB-sum change > 40; 1280x720; grain/ink off; ?npcs=0&crowd=0",
+ "rows": [
+  {
+   "id": "chevC_3m",
+   "d_m": 3,
+   "cam": [
+    474.8,
+    1.6,
+    280.51
+   ],
+   "mark": [
+    474.5,
+    283.5
+   ],
+   "n": 5,
+   "nPaint": 0,
+   "paintPx": 20108,
+   "repDiff": 0,
+   "who": {
+    "Z03A_tactile_yellow | Z03A_floor_rubber gap 0.0333": 1,
+    "Z03A_floor_rubber | Z03A_composite_black gap 3.3365": 1,
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0336": 1,
+    "Z03A_tactile_yellow | Z03A_floor_rubber gap 0.0336": 1,
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0292": 1
+   }
+  },
+  {
+   "id": "chevC_10m",
+   "d_m": 10,
+   "cam": [
+    475.5,
+    1.6,
+    273.55
+   ],
+   "mark": [
+    474.5,
+    283.5
+   ],
+   "n": 11,
+   "nPaint": 0,
+   "paintPx": 1027,
+   "repDiff": 0,
+   "who": {
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0072": 1,
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0000": 9,
+    "Z03A_floor_rubber | Z03A_composite_black gap 1.6290": 1
+   }
+  },
+  {
+   "id": "chevC_20m",
+   "d_m": 20,
+   "cam": [
+    476.5,
+    1.6,
+    263.6
+   ],
+   "mark": [
+    474.5,
+    283.5
+   ],
+   "n": 10,
+   "nPaint": 0,
+   "paintPx": 550,
+   "repDiff": 0,
+   "who": {
+    "Z03A_tactile_yellow | Z03A_floor_rubber gap 0.0179": 1,
+    "Z03A_tactile_yellow | Z03A_floor_rubber gap 0.0228": 1,
+    "Z03A_floor_rubber | Z03A_composite_black gap 10.8278": 1,
+    "Z03A_shell_white | Z03A_shell_white gap 1.7669": 1,
+    "Z03A_frp_wall | Z03A_frp_wall gap 0.3113": 1,
+    "Z03A_paint_yellow | Z03A_paint_yellow gap 0.0646": 1,
+    "Z03A_composite_black | Z03A_lamp_white gap 0.1188": 1,
+    "Z03A_composite_black | Z03A_lamp_white gap 0.1176": 1,
+    "Z03A_shell_white | Z03A_shell_white gap 0.1027": 1,
+    "Z03A_shell_white | Z03A_paint_yellow gap 0.0957": 1
+   }
+  },
+  {
+   "id": "chevC_30m",
+   "d_m": 30,
+   "cam": [
+    477.5,
+    1.6,
+    253.65
+   ],
+   "mark": [
+    474.5,
+    283.5
+   ],
+   "n": 14,
+   "nPaint": 0,
+   "paintPx": 198,
+   "repDiff": 0,
+   "who": {
+    "Z03A_tactile_yellow | Z03A_floor_rubber gap 0.0089": 1,
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0097": 1,
+    "Z03A_floor_rubber | Z03A_composite_black gap 4.9084": 1,
+    "Z03A_paint_yellow | Z03A_paint_yellow gap 0.0556": 1,
+    "Z03A_shell_white | Z03A_shell_white gap 0.0882": 1,
+    "Z03A_steel_teal | Z03A_steel_teal gap 0.0709": 1,
+    "Z03A_composite_black | Z03A_composite_black gap 0.0245": 1,
+    "Z03A_shell_white | Z03A_steel_teal gap 0.0359": 1,
+    "Z03A_shell_white | Z03A_steel_teal gap 0.0360": 3,
+    "Z03A_shell_white | Z03A_steel_teal gap 0.0361": 3
+   }
+  },
+  {
+   "id": "stenL_3m",
+   "d_m": 3,
+   "cam": [
+    442.51,
+    1.6,
+    281.05
+   ],
+   "mark": [
+    442,
+    284
+   ],
+   "n": 0,
+   "nPaint": 0,
+   "paintPx": 20520,
+   "repDiff": 0,
+   "who": {}
+  },
+  {
+   "id": "stenL_10m",
+   "d_m": 10,
+   "cam": [
+    443.7,
+    1.6,
+    274.15
+   ],
+   "mark": [
+    442,
+    284
+   ],
+   "n": 1,
+   "nPaint": 0,
+   "paintPx": 885,
+   "repDiff": 0,
+   "who": {
+    "Z03A_shell_white | Z03A_shell_white gap 0.0559": 1
+   }
+  },
+  {
+   "id": "stenL_20m",
+   "d_m": 20,
+   "cam": [
+    445.4,
+    1.6,
+    264.3
+   ],
+   "mark": [
+    442,
+    284
+   ],
+   "n": 3,
+   "nPaint": 0,
+   "paintPx": 624,
+   "repDiff": 0,
+   "who": {
+    "Z03A_floor_target | Z03A_floor_target gap 0.0288": 1,
+    "Z03A_shell_white | Z03A_frp_wall gap 0.3164": 1,
+    "Z03A_shell_white | Z03A_shell_white gap 0.3765": 1
+   }
+  },
+  {
+   "id": "stenL_30m",
+   "d_m": 30,
+   "cam": [
+    447.1,
+    1.6,
+    254.45
+   ],
+   "mark": [
+    442,
+    284
+   ],
+   "n": 2,
+   "nPaint": 0,
+   "paintPx": 749,
+   "repDiff": 0,
+   "who": {
+    "Z03A_shell_white | Z03A_shell_white gap 0.0520": 1,
+    "Z03A_steel_teal | Z03A_frp_wall gap 0.0045": 1
+   }
+  },
+  {
+   "id": "chevV1_3m",
+   "d_m": 3,
+   "cam": [
+    461.59,
+    1.6,
+    299.32
+   ],
+   "mark": [
+    464.5,
+    298.6
+   ],
+   "n": 2,
+   "nPaint": 1,
+   "paintPx": 29466,
+   "repDiff": 0,
+   "who": {
+    "Z03A_floor_rubber | Z03A_composite_black gap 5.7757": 1,
+    "Z03A_composite_black | Z03A_frp_wall gap 0.0205": 1
+   }
+  },
+  {
+   "id": "chevV1_10m",
+   "d_m": 10,
+   "cam": [
+    454.8,
+    1.6,
+    301
+   ],
+   "mark": [
+    464.5,
+    298.6
+   ],
+   "n": 0,
+   "nPaint": 0,
+   "paintPx": 1373,
+   "repDiff": 0,
+   "who": {}
+  },
+  {
+   "id": "chevV1_20m",
+   "d_m": 20,
+   "cam": [
+    445.1,
+    1.6,
+    303.4
+   ],
+   "mark": [
+    464.5,
+    298.6
+   ],
+   "n": 10,
+   "nPaint": 0,
+   "paintPx": 357,
+   "repDiff": 0,
+   "who": {
+    "Z03A_tactile_yellow | Z03A_floor_rubber gap 0.0191": 1,
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0000": 1,
+    "Z03A_tactile_yellow | Z03A_tactile_yellow gap 0.0093": 1,
+    "Z03A_steel_teal | Z03A_frp_wall gap 0.0008": 3,
+    "Z03A_steel_teal | Z03A_frp_wall gap 0.0012": 3,
+    "Z03A_shell_white | Z03A_shell_white gap 0.7911": 1
+   }
+  }
+ ],
+ "errors": []
+}

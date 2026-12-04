@@ -1,0 +1,12 @@
+{"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)","log":[{"id":"zone_03","lod":"near","fetchMs":376,"meshNodes":3005,"drawCalls":43,"renderTris":320216,"colliderTris":314072,"openableMeshes":49,"mergeMs":86,"bvhMs":89,"totalMs":551}]}
+01_spawn {"fps":24.71315092674316,"calls":1,"tris":1,"pos":[437.75,0.03,322.09],"ground":true}
+02_gates {"fps":30,"calls":1,"tris":1,"pos":[440.6,0.03,316.5],"ground":true}
+03_board {"fps":33.997733484434356,"calls":1,"tris":1,"pos":[452,0,296],"ground":true}
+04_escalators {"fps":30,"calls":1,"tris":1,"pos":[463,0,236],"ground":true}
+05_avenue {"fps":36,"calls":1,"tris":1,"pos":[481.2,0,287.7],"ground":true}
+06_rambob {"fps":30,"calls":1,"tris":1,"pos":[436,0,280],"ground":true}
+07_gallery {"fps":35.62499999999999,"calls":1,"tris":1,"pos":[450,8,222],"ground":true}
+08_booth_close {"fps":30,"calls":1,"tris":1,"pos":[443.5,0,314.8],"ground":true}
+09_presses {"fps":33.53335686551356,"calls":1,"tris":1,"pos":[471.5,0,302.5],"ground":true}
+10_levelbob {"fps":30,"calls":1,"tris":1,"pos":[440.5,0,276.5],"ground":true}
+

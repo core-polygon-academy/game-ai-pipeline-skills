@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "project": "Zone 03 alive pass",
+  "goal": "Make zone 03 in the walkable demo look as alive as images/z03-concept-view{1,2}_{1,2}.png: Hall look, wet reflective floor, billboard crowd, ceiling, counter, props, signage, stall, walls, atmosphere",
+  "profile": "local",
+  "max_parallel": 2,
+  "status": "done",
+  "created": "2026-10-12T14:57:40+07:00",
+  "approved_at": "2026-10-12T15:00:33+07:00",
+  "paused_until": null,
+  "pause_reason": null,
+  "tickets": [
+    {
+      "id": "T-001",
+      "title": "Pipeline without scene-detail",
+      "size": "M",
+      "depends_on": [],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T15:00:36+07:00",
+          "2026-10-12T15:22:29+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-002",
+      "title": "Compare harness, baseline and gap list",
+      "size": "S",
+      "depends_on": [
+        "T-001"
+      ],
+      "resources": [],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T15:22:52+07:00",
+          "2026-10-12T15:39:15+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-003",
+      "title": "Element concept sheets",
+      "size": "M",
+      "depends_on": [],
+      "resources": [
+        "codex"
+      ],
+      "skill": "codex-image-gen",
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T15:00:36+07:00",
+          "2026-10-12T15:10:10+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-004",
+      "title": "Hall look (new default)",
+      "size": "M",
+      "depends_on": [
+        "T-002"
+      ],
+      "resources": [
+        "demo_render"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T15:39:53+07:00",
+          "2026-10-12T16:10:10+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-005",
+      "title": "Floor: wet diamond-plate steel",
+      "size": "M",
+      "depends_on": [
+        "T-001",
+        "T-003"
+      ],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T16:10:26+07:00",
+          "2026-10-12T16:57:53+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-006",
+      "title": "Wet floor reflections",
+      "size": "L",
+      "depends_on": [
+        "T-004",
+        "T-005"
+      ],
+      "resources": [
+        "demo_render"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T16:58:06+07:00",
+          "2026-10-12T17:22:46+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-007",
+      "title": "Crowd billboard sprites",
+      "size": "L",
+      "depends_on": [
+        "T-003"
+      ],
+      "resources": [
+        "codex"
+      ],
+      "skill": "codex-image-gen",
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T15:10:23+07:00",
+          "2026-10-12T16:40:53+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-008",
+      "title": "Crowd billboard system",
+      "size": "L",
+      "depends_on": [
+        "T-004",
+        "T-007"
+      ],
+      "resources": [
+        "demo_crowd"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T16:41:04+07:00",
+          "2026-10-12T17:17:29+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-009",
+      "title": "Ceiling: trusses, ducts, AC units, lights",
+      "size": "L",
+      "depends_on": [
+        "T-001",
+        "T-003"
+      ],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T17:17:46+07:00",
+          "2026-10-12T18:42:57+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-010",
+      "title": "Permit Counter hero",
+      "size": "L",
+      "depends_on": [
+        "T-003",
+        "T-008"
+      ],
+      "resources": [
+        "z03_pipeline",
+        "demo_crowd"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T18:43:09+07:00",
+          "2026-10-12T19:58:55+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-011",
+      "title": "Queue belts, trolleys and luggage",
+      "size": "M",
+      "depends_on": [
+        "T-003"
+      ],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T19:59:00+07:00",
+          "2026-10-12T21:24:39+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-012",
+      "title": "Signage, columns and floor markings",
+      "size": "M",
+      "depends_on": [
+        "T-003"
+      ],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T21:24:45+07:00",
+          "2026-10-12T22:25:43+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-013",
+      "title": "Board Island: noodle stall and waiting pod",
+      "size": "L",
+      "depends_on": [
+        "T-003"
+      ],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-12T22:25:48+07:00",
+          "2026-10-13T00:27:46+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-014",
+      "title": "Walls: services, glazing and banners",
+      "size": "L",
+      "depends_on": [
+        "T-003"
+      ],
+      "resources": [
+        "z03_pipeline"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-13T00:28:32+07:00",
+          "2026-10-13T03:25:45+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-015",
+      "title": "Atmosphere: steam, haze, dust",
+      "size": "M",
+      "depends_on": [
+        "T-004",
+        "T-013"
+      ],
+      "resources": [
+        "demo_render"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-13T00:28:32+07:00",
+          "2026-10-13T04:05:13+07:00"
+        ]
+      ],
+      "notes": ""
+    },
+    {
+      "id": "T-016",
+      "title": "Integration, budget and final compare",
+      "size": "M",
+      "depends_on": [
+        "T-004",
+        "T-005",
+        "T-006",
+        "T-008",
+        "T-009",
+        "T-010",
+        "T-011",
+        "T-012",
+        "T-013",
+        "T-014",
+        "T-015"
+      ],
+      "resources": [
+        "z03_pipeline",
+        "demo_render",
+        "demo_crowd"
+      ],
+      "skill": null,
+      "status": "done",
+      "attempts": 1,
+      "added": false,
+      "intervals": [
+        [
+          "2026-10-13T04:05:17+07:00",
+          "2026-10-13T06:37:54+07:00"
+        ]
+      ],
+      "notes": ""
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-10-12T14:57:40+07:00",
+      "text": "plan created"
+    },
+    {
+      "at": "2026-10-12T15:00:33+07:00",
+      "text": "plan approved: 16 tickets"
+    },
+    {
+      "at": "2026-10-12T15:00:36+07:00",
+      "text": "T-001 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T15:00:36+07:00",
+      "text": "T-003 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T15:08:47+07:00",
+      "text": "T-003 verifying"
+    },
+    {
+      "at": "2026-10-12T15:10:10+07:00",
+      "text": "T-003 done"
+    },
+    {
+      "at": "2026-10-12T15:10:23+07:00",
+      "text": "T-007 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T15:15:08+07:00",
+      "text": "T-001 verifying"
+    },
+    {
+      "at": "2026-10-12T15:22:29+07:00",
+      "text": "T-001 done"
+    },
+    {
+      "at": "2026-10-12T15:22:52+07:00",
+      "text": "T-002 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T15:39:15+07:00",
+      "text": "T-002 done"
+    },
+    {
+      "at": "2026-10-12T15:39:53+07:00",
+      "text": "T-004 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T15:51:16+07:00",
+      "text": "T-007 builder died on an API timeout during step 3 (walker back sheets); no codex jobs left running; resuming the same builder with its context"
+    },
+    {
+      "at": "2026-10-12T15:53:32+07:00",
+      "text": "T-004 builder died on an API timeout before its first journal line; no side effects; resuming it"
+    },
+    {
+      "at": "2026-10-12T16:07:33+07:00",
+      "text": "T-004 verifying"
+    },
+    {
+      "at": "2026-10-12T16:10:10+07:00",
+      "text": "T-004 done"
+    },
+    {
+      "at": "2026-10-12T16:10:26+07:00",
+      "text": "T-005 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T16:38:47+07:00",
+      "text": "T-007 verifying"
+    },
+    {
+      "at": "2026-10-12T16:40:53+07:00",
+      "text": "T-007 done"
+    },
+    {
+      "at": "2026-10-12T16:41:04+07:00",
+      "text": "T-008 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T16:55:34+07:00",
+      "text": "T-005 verifying"
+    },
+    {
+      "at": "2026-10-12T16:57:53+07:00",
+      "text": "T-005 done"
+    },
+    {
+      "at": "2026-10-12T16:58:06+07:00",
+      "text": "T-006 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T17:13:07+07:00",
+      "text": "T-008 verifying"
+    },
+    {
+      "at": "2026-10-12T17:17:29+07:00",
+      "text": "T-008 done"
+    },
+    {
+      "at": "2026-10-12T17:17:46+07:00",
+      "text": "T-009 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T17:17:56+07:00",
+      "text": "T-006 verifying"
+    },
+    {
+      "at": "2026-10-12T17:22:46+07:00",
+      "text": "T-006 done"
+    },
+    {
+      "at": "2026-10-12T18:40:28+07:00",
+      "text": "T-009 verifying"
+    },
+    {
+      "at": "2026-10-12T18:42:57+07:00",
+      "text": "T-009 done"
+    },
+    {
+      "at": "2026-10-12T18:43:09+07:00",
+      "text": "T-010 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T19:55:38+07:00",
+      "text": "T-010 verifying"
+    },
+    {
+      "at": "2026-10-12T19:58:55+07:00",
+      "text": "T-010 done"
+    },
+    {
+      "at": "2026-10-12T19:59:00+07:00",
+      "text": "T-011 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T21:20:26+07:00",
+      "text": "T-011 verifying"
+    },
+    {
+      "at": "2026-10-12T21:24:39+07:00",
+      "text": "T-011 done"
+    },
+    {
+      "at": "2026-10-12T21:24:45+07:00",
+      "text": "T-012 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-12T22:19:01+07:00",
+      "text": "T-012 verifying"
+    },
+    {
+      "at": "2026-10-12T22:25:43+07:00",
+      "text": "T-012 done"
+    },
+    {
+      "at": "2026-10-12T22:25:48+07:00",
+      "text": "T-013 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-13T00:23:38+07:00",
+      "text": "T-013 verifying"
+    },
+    {
+      "at": "2026-10-13T00:27:46+07:00",
+      "text": "T-013 done"
+    },
+    {
+      "at": "2026-10-13T00:28:32+07:00",
+      "text": "T-014 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-13T00:28:32+07:00",
+      "text": "T-015 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-13T00:28:32+07:00",
+      "text": "T-014 and T-015 run in parallel: T-014 rebuilds the GLB (z03_pipeline), T-015 edits demo src only (demo_render). Contract: T-014 tags wall vents that should steam with extras.fx='steam' (+ kind 'vent'); T-015 handles every fx:steam anchor generically. T-015 reruns shots/perf if the GLB is rebuilt mid-run."
+    },
+    {
+      "at": "2026-10-13T03:00:47+07:00",
+      "text": "T-014 verifying"
+    },
+    {
+      "at": "2026-10-13T03:01:22+07:00",
+      "text": "T-015 verifying"
+    },
+    {
+      "at": "2026-10-13T03:25:45+07:00",
+      "text": "T-014 done"
+    },
+    {
+      "at": "2026-10-13T04:05:13+07:00",
+      "text": "T-015 done"
+    },
+    {
+      "at": "2026-10-13T04:05:17+07:00",
+      "text": "T-016 started (attempt 1)"
+    },
+    {
+      "at": "2026-10-13T06:09:23+07:00",
+      "text": "T-016 verifying"
+    },
+    {
+      "at": "2026-10-13T06:37:54+07:00",
+      "text": "T-016 done"
+    },
+    {
+      "at": "2026-10-13T06:38:29+07:00",
+      "text": "project finished → FINAL.md"
+    }
+  ],
+  "first_eta": "1.5–5.5 h of work"
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploration</title>
+<style>
+:root {
+  --bg: #15130f; --panel: #1e1b16; --line: #3a342b; --ink: #f2ece2; --mute: #a89e8f; --faint: #6e665a; --accent: #d9a441;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif Thai", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans Thai", Thonburi, sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); padding: 56px 64px 80px; min-height: 100vh; }
+.eyebrow { font: 600 14px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 500 64px/1.05 var(--serif); margin: 16px 0 12px; }
+.brief { font: italic 22px/1.4 var(--serif); color: var(--mute); max-width: 1100px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+.chip { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 14px/1 var(--mono); color: var(--mute); }
+.chip b { color: var(--ink); }
+.chip.locked { border-color: var(--accent); color: var(--accent); }
+.tree { position: relative; display: flex; gap: 96px; margin-top: 48px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 32px; }
+.col h3 { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.node { width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; display: block; position: relative; z-index: 1; transition: transform .15s, border-color .15s; }
+.node:hover { transform: translateY(-3px); border-color: var(--accent); }
+.node .pic { height: 170px; background: #26221c; display: flex; align-items: center; justify-content: center; font: 500 48px var(--serif); color: var(--faint); }
+.node .pic img { width: 100%; height: 100%; object-fit: cover; }
+.node .body { padding: 14px 16px 16px; }
+.node .id { font: 700 13px/1 var(--mono); color: var(--accent); letter-spacing: .08em; }
+.node .t { font: 500 20px/1.25 var(--serif); margin: 8px 0 6px; }
+.node .m { font: 13px/1.4 var(--mono); color: var(--mute); }
+.node.abandoned { opacity: .35; filter: grayscale(1); }
+.node.locked { border: 2px solid var(--accent); box-shadow: 0 0 0 6px rgba(217,164,65,.15); }
+.node.latest::after { content: "latest"; position: absolute; top: 10px; right: 10px; font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; background: var(--ink); color: var(--bg); padding: 5px 8px; border-radius: 4px; }
+svg.edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+svg.edges path { fill: none; stroke: var(--line); stroke-width: 2; }
+svg.edges path.live { stroke: var(--accent); }
+.criteria { margin-top: 56px; color: var(--mute); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="eyebrow">Design exploration</div>
+<h1 id="title"></h1>
+<p class="brief" id="brief"></p>
+<div class="chips" id="chips"></div>
+<div class="tree" id="tree"><svg class="edges" id="edges"></svg></div>
+<p class="criteria" id="criteria"></p>
+
+<script id="index-data" type="application/json">/*__INDEX_DATA__*/</script>
+<script>
+const D = JSON.parse(document.getElementById('index-data').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const { idea, rounds } = D;
+if (idea.accent) document.documentElement.style.setProperty('--accent', idea.accent);
+document.documentElement.lang = idea.language || 'en';
+document.title = idea.title + ' · exploration';
+document.getElementById('title').textContent = idea.title;
+document.getElementById('brief').textContent = idea.brief;
+document.getElementById('chips').innerHTML = [
+  `<span class="chip">type <b>${esc(idea.type)}</b></span>`,
+  `<span class="chip"><b>${rounds.length}</b> rounds</span>`,
+  idea.status === 'locked' && idea.locked ? `<span class="chip locked">locked · ${esc(idea.locked.round)} ${esc(idea.locked.option)} · <a href="final.md" style="color:inherit">final.md</a></span>` : `<span class="chip">status <b>open</b></span>`
+].join('');
+document.getElementById('criteria').textContent = 'Criteria: ' + idea.criteria.map(c => `${c.label} ×${c.weight}`).join(' · ');
+
+const tree = document.getElementById('tree');
+const maxDepth = Math.max(0, ...rounds.map(r => r.depth));
+for (let d = 0; d <= maxDepth; d++) {
+  const col = document.createElement('div');
+  col.className = 'col';
+  col.innerHTML = `<h3>Depth ${d + 1}</h3>` + rounds.filter(r => r.depth === d).map(r => `
+    <a class="node ${r.state}" id="n-${r.id}" href="${esc(r.deck)}">
+      <div class="pic">${r.thumb ? `<img src="${esc(r.thumb)}" alt="">` : esc(r.id)}</div>
+      <div class="body"><div class="id">${esc(r.id)}${r.parents.length ? ` <span style="color:var(--faint)">← ${r.parents.map(p => esc(p.round + ' ' + p.option)).join(' + ')}</span>` : ''}</div>
+      <div class="t">${esc(r.title)}</div>
+      <div class="m">${r.count} options · ${esc(r.variance)}<br>${r.pick ? `picked ${esc(r.pick)}` : r.claude ? `claude ◆ ${esc(r.claude)}` : ''}</div></div>
+    </a>`).join('');
+  tree.appendChild(col);
+}
+
+function edges() {
+  const svg = document.getElementById('edges');
+  const box = tree.getBoundingClientRect();
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  svg.innerHTML = rounds.flatMap(r => r.parents.map(p => {
+    const a = document.getElementById('n-' + p.round), b = document.getElementById('n-' + r.id);
+    if (!a || !b) return '';
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.right - box.left, y1 = ra.top + 85 - box.top, x2 = rb.left - box.left, y2 = rb.top + 85 - box.top, mx = (x1 + x2) / 2;
+    const live = r.state !== 'abandoned' && rounds.find(q => q.id === p.round).state !== 'abandoned';
+    return `<path class="${live ? 'live' : ''}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
+  })).join('');
+}
+addEventListener('load', edges);
+addEventListener('resize', edges);
+edges();
+</script>
+</body>
+</html>

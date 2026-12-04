@@ -1,0 +1,23 @@
+T-009 Ceiling: trusses, ducts, AC units, lights - acceptance evidence (2026-10-12)
+
+1. Visual: alive/shots/T-009/compare_ceil.jpg (ceil before | after, over ceiling_kit.png | concept V2), compare_v1.jpg / compare_v2.jpg (row 1 after, row 2 before; demo | concept); copies evidence/T-009_compare_*.jpg
+   Built (build log): 11 secondary Warren trusses, 690 purlins, 30 X braces; 5 duct runs r140/168 (cut at the Board)/214/226 with seam bands, trapeze hangers, 59 louvred grilles; 4 cable-tray runs; 52 AC units (vent faces, fan grille); 246 linear LEDs (180 at +9.6 over the floor, 66 at +12.6 over the +8 roofs); 175 downlights. GLB Z03A_roof_deck baseColorFactor [0.115, 0.13, 0.19].
+2. Triangles (zone_03.report.json): before 320216 -> after 393112 = +72896 (limit 80000). GLB 18099284 -> 20604608 B; nodes 3256 -> 3734; meshes 697 -> 705; materials 33 -> 33
+   draw calls v1: before 470 (scene 226) -> after 414 (scene 198)
+   draw calls v2: before 254 (scene 118) -> after 198 (scene 90)
+   draw calls ceil: before 254 (scene 124) -> after 198 (scene 96)
+   (GLB-only effect with the old decor still on, round r1: v2 254 -> 252 calls; the kit adds 2 roof-layer buckets, lamp_white + steel_dark; dropping the decor bars removes their instanced meshes)
+3. Build: evidence/T-009_build.txt (run_all.sh --no-tex, AO 256): 0 Traceback / Error:, export result ['FINISHED']; 0 _tmp_ nodes in the GLB
+   Walk: evidence/T-009_walk.json (walk.mjs "&npcs=0", the recorded query): crossings B, C, L pass; gate results and the 3 routes identical to walk_result.json; errors []
+   Crowd: check_crowd.mjs -> 191 people, feet max 0.40 cm, paths 1344 rays 0 hits, page errors 0. Lowest hanging geometry: LED housings at +9.5 m; AC units, ducts and trays >= +14.8 m
+   fps uncapped v1: 122.5 (p95 9.3 ms)  [floor >= 60; T-008: v1 117.8 / v2 135.3]
+   fps uncapped v2: 137.3 (p95 8.1 ms)  [floor >= 60; T-008: v1 117.8 / v2 135.3]
+   fps uncapped ceil: 174.6 (p95 6.5 ms)  [floor >= 60; T-008: v1 117.8 / v2 135.3]
+   capped run (final shots): v1, v2, g_gates, b_island, ceil all 60 fps; pageerrors 0, console errors 0, warnings 0; npm run build ok
+   note: from ~18:00 to 18:30 the machine ran 3-5x slower for any GLB and look (control: the git-HEAD GLB in the bright look gave 37-61 fps against a 189 baseline); the numbers above are from after it recovered
+4. Luma (PIL L, whole image), demo / concept, band 0.85-1.15:
+   before v1 demo 67.0 concept 75.5 ratio 0.888 top 39.3 floor 72.1
+   before v2 demo 71.3 concept 79.5 ratio 0.897 top 59.9 floor 49.8
+   after v1 demo 67.5 concept 75.5 ratio 0.894 top 60.9 floor 50.6
+   after v2 demo 74.4 concept 79.5 ratio 0.935 top 90.7 floor 35.7
+   retune (D T-009.1): LOOKS.hall decor -> null, roof_deck tint removed, exposure 1.5 -> 1.7

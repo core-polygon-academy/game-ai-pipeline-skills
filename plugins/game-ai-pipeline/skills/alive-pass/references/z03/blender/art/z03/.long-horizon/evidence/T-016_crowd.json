@@ -1,0 +1,270 @@
+{
+ "check": {
+  "count": 203,
+  "people": 203,
+  "feetMaxAbsDy": 0,
+  "feetBad": [],
+  "segments": 1344,
+  "segmentHits": 0,
+  "hits": []
+ },
+ "inView": {
+  "v1": {
+   "inView": 58,
+   "byGroup": {
+    "pc_q2": 10,
+    "pc_q3": 5,
+    "pc_staff": 2,
+    "pc_press": 3,
+    "pc_wait": 4,
+    "gate_walk_ave": 4,
+    "nave_r166": 8,
+    "nave_r176.5": 2,
+    "ave_cross": 8,
+    "v1_family": 3,
+    "board_a": 4,
+    "board_c": 3,
+    "board_d": 2
+   }
+  },
+  "v1_counter": {
+   "inView": 28,
+   "byGroup": {
+    "pc_q2": 10,
+    "pc_q3": 5,
+    "pc_staff": 2,
+    "pc_notice": 3,
+    "pc_press": 3,
+    "pc_wait": 4,
+    "v1_family": 1
+   }
+  },
+  "q_counter": {
+   "inView": 24,
+   "byGroup": {
+    "pc_q2": 10,
+    "pc_q3": 5,
+    "pc_staff": 3,
+    "pc_notice": 3,
+    "pc_wait": 3
+   }
+  },
+  "q_gates": {
+   "inView": 59,
+   "byGroup": {
+    "gate_q1": 5,
+    "gate_q2": 5,
+    "gate_walk_nave": 2,
+    "gate_walk_ave": 1,
+    "nave_r191.5": 4,
+    "nave_r203": 5,
+    "north_esc": 8,
+    "ram_esc": 4,
+    "ram_loop": 1,
+    "board_b": 2,
+    "far_cross": 3,
+    "far_bin": 3,
+    "chat_w": 2,
+    "chat_col": 3,
+    "vend_paid": 2,
+    "pod_bench": 3,
+    "stall_stools": 5,
+    "stall_cook": 1
+   }
+  },
+  "v2": {
+   "inView": 67,
+   "byGroup": {
+    "nave_r191.5": 6,
+    "nave_r203": 5,
+    "north_esc": 5,
+    "ram_esc": 9,
+    "ram_loop": 5,
+    "board_b": 2,
+    "far_back_a": 2,
+    "far_back_b": 3,
+    "far_cross": 5,
+    "far_bin": 3,
+    "chat_w": 4,
+    "chat_col": 3,
+    "pod_bench": 2,
+    "stall_stools": 5,
+    "stall_cook": 1,
+    "gal_rail": 7
+   }
+  },
+  "g_gates": {
+   "inView": 41,
+   "byGroup": {
+    "gate_q1": 5,
+    "gate_q2": 5,
+    "gate_walk_nave": 2,
+    "gate_walk_ave": 1,
+    "nave_r191.5": 1,
+    "nave_r203": 5,
+    "ave_cross": 1,
+    "north_esc": 5,
+    "ram_esc": 2,
+    "board_b": 1,
+    "far_cross": 1,
+    "far_bin": 2,
+    "chat_col": 3,
+    "pod_bench": 3,
+    "stall_stools": 4
+   }
+  },
+  "b_island": {
+   "inView": 38,
+   "byGroup": {
+    "pc_press": 1,
+    "gate_walk_nave": 2,
+    "gate_walk_ave": 2,
+    "nave_r166": 2,
+    "nave_r176.5": 5,
+    "nave_r191.5": 4,
+    "nave_r203": 1,
+    "ave_cross": 3,
+    "board_a": 2,
+    "board_b": 2,
+    "board_c": 3,
+    "esc_foot": 4,
+    "pod_bench": 3,
+    "stall_stools": 4
+   }
+  },
+  "b_stall": {
+   "inView": 31,
+   "byGroup": {
+    "nave_r191.5": 2,
+    "north_esc": 3,
+    "ram_esc": 4,
+    "ram_loop": 5,
+    "far_back_a": 3,
+    "far_cross": 1,
+    "far_bin": 1,
+    "chat_w": 4,
+    "pod_bench": 2,
+    "stall_stools": 5,
+    "stall_cook": 1
+   }
+  },
+  "ceil": {
+   "inView": 26,
+   "byGroup": {
+    "nave_r191.5": 2,
+    "north_esc": 2,
+    "ram_loop": 1,
+    "board_b": 1,
+    "pod_luggage": 1,
+    "chat_w": 4,
+    "pod_bench": 3,
+    "stall_stools": 5,
+    "gal_rail": 7
+   }
+  },
+  "s_sign": {
+   "inView": 28,
+   "byGroup": {
+    "pc_press": 2,
+    "gate_walk_nave": 2,
+    "gate_walk_ave": 3,
+    "nave_r166": 8,
+    "nave_r176.5": 4,
+    "ave_cross": 6,
+    "board_c": 3
+   }
+  },
+  "s_column": {
+   "inView": 45,
+   "byGroup": {
+    "nave_r191.5": 2,
+    "nave_r203": 4,
+    "north_esc": 3,
+    "ram_esc": 6,
+    "ram_loop": 6,
+    "board_b": 1,
+    "far_back_a": 3,
+    "far_back_b": 3,
+    "far_cross": 3,
+    "chat_w": 4,
+    "chat_col": 3,
+    "gal_rail": 7
+   }
+  },
+  "s_floor": {
+   "inView": 37,
+   "byGroup": {
+    "nave_r191.5": 3,
+    "nave_r203": 3,
+    "north_esc": 6,
+    "ram_esc": 6,
+    "ram_loop": 5,
+    "board_b": 1,
+    "far_back_b": 3,
+    "far_cross": 3,
+    "chat_w": 4,
+    "chat_col": 3
+   }
+  },
+  "f_steam": {
+   "inView": 53,
+   "byGroup": {
+    "nave_r191.5": 3,
+    "nave_r203": 4,
+    "north_esc": 7,
+    "ram_esc": 7,
+    "board_b": 3,
+    "far_back_b": 3,
+    "far_cross": 3,
+    "far_pt3": 4,
+    "far_bin": 3,
+    "chat_col": 3,
+    "pod_bench": 2,
+    "stall_stools": 3,
+    "stall_cook": 1,
+    "gal_rail": 7
+   }
+  },
+  "f_dust": {
+   "inView": 36,
+   "byGroup": {
+    "gate_walk_nave": 3,
+    "nave_r166": 4,
+    "nave_r176.5": 7,
+    "nave_r191.5": 3,
+    "nave_r203": 2,
+    "north_esc": 2,
+    "ram_esc": 2,
+    "board_d": 2,
+    "far_cross": 1,
+    "far_pt3": 4,
+    "esc_foot": 4,
+    "gal_rail": 2
+   }
+  },
+  "w_services": {
+   "inView": 1,
+   "byGroup": {
+    "ram_esc": 1
+   }
+  },
+  "w_tube": {
+   "inView": 31,
+   "byGroup": {
+    "pc_q2": 10,
+    "pc_q3": 5,
+    "pc_staff": 2,
+    "pc_notice": 2,
+    "pc_press": 3,
+    "pc_wait": 4,
+    "gate_walk_ave": 3,
+    "ave_cross": 2
+   }
+  },
+  "w_window": {
+   "inView": 0,
+   "byGroup": {}
+  }
+ },
+ "errors": []
+}

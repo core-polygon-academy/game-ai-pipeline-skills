@@ -1,0 +1,74 @@
+floor_rubber {'tile_m': 2.4, 'normal_strength': 1.0, 'files': ['floor_rubber_col.png', 'floor_rubber_nrm.png', 'floor_rubber_orm.png']}
+floor_vest {'tile_m': 2.4, 'normal_strength': 1.0, 'files': ['floor_vest_col.png', 'floor_vest_nrm.png', 'floor_vest_orm.png']}
+vinyl_grey {'tile_m': 3.0, 'files': ['vinyl_grey_col.png', 'vinyl_grey_orm.png']}
+tactile_yellow {'tile_m': 0.6, 'files': ['tactile_yellow_col.png', 'tactile_yellow_nrm.png', 'tactile_yellow_orm.png']}
+fibreglass_wall {'tile_m': [4.8, 9.6], 'files': ['fibreglass_wall_col.png', 'fibreglass_wall_nrm.png', 'fibreglass_wall_orm.png']}
+shell_white {'tile_m': 1.0, 'files': ['shell_white_col.png', 'shell_white_nrm.png', 'shell_white_orm.png']}
+steel_teal {'tile_m': 2.0, 'files': ['steel_teal_col.png', 'steel_teal_nrm.png', 'steel_teal_orm.png']}
+composite_black {'tile_m': 1.0, 'files': ['composite_black_col.png', 'composite_black_nrm.png', 'composite_black_orm.png']}
+hazard_stripes {'tile_m': 0.8, 'files': ['hazard_stripes_col.png', 'hazard_stripes_nrm.png', 'hazard_stripes_orm.png']}
+paint_yellow {'tile_m': 1.0, 'files': ['paint_yellow_col.png', 'paint_yellow_orm.png']}
+grating {'tile_m': 1.0, 'alpha': 'MASK', 'files': ['grating_col.png', 'grating_nrm.png', 'grating_orm.png']}
+aluminium_ribbed {'tile_m': 0.4, 'files': ['aluminium_ribbed_col.png', 'aluminium_ribbed_nrm.png', 'aluminium_ribbed_orm.png']}
+steel_dark {'tile_m': 1.0, 'files': ['steel_dark_col.png', 'steel_dark_orm.png']}
+roof_deck {'tile_m': 2.0, 'files': ['roof_deck_col.png', 'roof_deck_nrm.png', 'roof_deck_orm.png']}
+ceiling_panels {'tile_m': 2.4, 'files': ['ceiling_panels_col.png', 'ceiling_panels_nrm.png', 'ceiling_panels_orm.png']}
+concrete {'tile_m': 4.0, 'files': ['concrete_col.png', 'concrete_nrm.png', 'concrete_orm.png']}
+glass_hex {'tile_m': [2.4, 2.0766], 'alpha': 'BLEND', 'files': ['glass_hex_col.png', 'glass_hex_orm.png']}
+board_face {'tile_m': None, 'unique': True, 'emissive_strength': 1.0, 'files': ['board_face_col.png', 'board_face_emi.png', 'board_face_orm.png']}
+rivet_wall {'tile_m': 2.0, 'files': ['rivet_wall_col.png', 'rivet_wall_nrm.png', 'rivet_wall_orm.png']}
+permit_wall {'tile_m': None, 'unique': True, 'files': ['permit_wall_col.png', 'permit_wall_orm.png']}
+floor_target {'tile_m': None, 'unique': True, 'emissive_strength': 2.0, 'files': ['floor_target_col.png', 'floor_target_emi.png', 'floor_target_orm.png']}
+signs {'tile_m': None, 'unique': True, 'cells': ['B', 'C', 'L', 'NW-3', 'W-3', 'S-36', 'ticker'], 'files': ['signs_col.png', 'signs_emi.png']}
+floor_rubber {'tile_m': 4.8, 'normal_strength': 1.0, 'src': 'alive/concept/floor_plate.png + procedural studs', 'wet': 'orm.R', 'plates': 1.2, 'studs_per_plate': 20, 'files': ['floor_rubber_col.png', 'floor_rubber_nrm.png', 'floor_rubber_orm.png']}
+floor_vest {'tile_m': 4.8, 'normal_strength': 1.0, 'src': 'alive/concept/floor_plate.png + procedural studs', 'wet': 'orm.R', 'plates': 1.2, 'studs_per_plate': 20, 'files': ['floor_vest_col.png', 'floor_vest_nrm.png', 'floor_vest_orm.png']}
+fibreglass_wall {'tile_m': [4.8, 9.6], 'src': 'frp_offwhite', 'files': ['fibreglass_wall_col.png', 'fibreglass_wall_nrm.png', 'fibreglass_wall_orm.png']}
+shell_white {'tile_m': 1.0, 'src': 'frp_offwhite', 'files': ['shell_white_col.png', 'shell_white_nrm.png', 'shell_white_orm.png']}
+steel_teal {'tile_m': 2.0, 'src': 'steel_teal', 'files': ['steel_teal_col.png', 'steel_teal_nrm.png', 'steel_teal_orm.png']}
+composite_black {'tile_m': 1.0, 'src': 'composite_black', 'files': ['composite_black_col.png', 'composite_black_nrm.png', 'composite_black_orm.png']}
+concrete {'tile_m': 2.0, 'src': 'concrete', 'files': ['concrete_col.png', 'concrete_nrm.png', 'concrete_orm.png']}
+hazard_stripes {'tile_m': 0.8, 'src': 'hazard_worn + grime_mask', 'files': ['hazard_stripes_col.png', 'hazard_stripes_nrm.png', 'hazard_stripes_orm.png']}
+screens {'tile_m': None, 'unique': True, 'src': 'screen_tvm / screen_map / screen_gate / screen_vend', 'cells': {'tvm': [0, 0, 768, 1024], 'map': [768, 0, 1536, 1024], 'gate': [1536, 0, 2048, 512], 'vend': [1536, 512, 2048, 640]}, 'files': ['screens_col.png', 'screens_emi.png', 'screens_orm.png']}
+floor_wet {'tile_m': 4.8, 'files': ['floor_wet.png'], 'channels': {'R': 'floor_rubber', 'G': 'floor_vest'}}
+ART-Z03 ceilings: removed 349 hall ceiling faces above +15
+ART-Z03 kit meshes textured: 335 in 36 kit collections; [('beacon_amber', 3), ('cable_black', 5), ('composite_black', 100), ('glass_clear', 10), ('glass_smoked', 13), ('hazard_stripes', 7), ('lamp_white', 6), ('led_turq', 8), ('orange', 14), ('paint_yellow', 8), ('shell_white', 87), ('signs', 2), ('steel_dark', 52), ('steel_teal', 20)]
+ART-Z03 great board meshes: 137
+ART-Z03 permit press meshes: 87
+ART-Z03 props: 231 sources
+ART-Z03 phase materials 0.2s
+ART-Z03 railings: 14 runs
+ART-Z03 columns: 16
+ART-Z03 trusses: 11
+ART-Z03 escalators dressed
+ART-Z03 floor marks
+ART-Z03 glazing + hull
+ART-Z03 props modelled {'^PR-BIN': 6, '^PR-BRUSH': 4, '^PR-CART': 12, '^PR-HOSE': 4, '^PR-PLANT': 6, '^PR-STAN': 8, '^PR-TM7': 6}; removed 438 greybox prop faces
+ART-Z03 permit wall faces: 1
+ART-Z03 signs: WF-2 instances retargeted 5
+ART-Z03 bevelled meshes: 158
+ART-Z03 board legs: 4
+ART-Z03 jack-leg casings: 2
+ART-Z03 bucket top station
+ART-Z03 board soffit downlights: 20
+ART-Z03 gates: G-7 / G-7W / G-7L cabinets, hoods, decks, treadles rebuilt
+ART-Z03 vending: HD-1 / ND-2 / PT-3 shells and fascias, LK-4 bays rebuilt
+ART-Z03 totem WF-7 rebuilt
+ART-Z03 tube station UR-PS face rebuilt
+ART-Z03 call bollards: 2
+ART-Z03 gate booth rebuilt
+ART-Z03 softened kit box parts: 89
+ART-Z03 saved <central-city>/blender/central-city_ART-Z03.blend
+ART-Z03 BAKE bake objects 112
+ART-Z03 BAKE meshes with LM 683
+ART-Z03 BAKE packed F 247 faces
+ART-Z03 BAKE packed H 17315 faces
+ART-Z03 BAKE packed L 4289 faces
+ART-Z03 BAKE device METAL ['Apple M2 Pro (GPU - 19 cores)']
+ART-Z03 BAKE render-hidden for bake 14093
+ART-Z03 BAKE joined 22943 faces
+ART-Z03 BAKE bake 168.9 s 256 samples
+ART-Z03 BAKE floor mean 0.530 p5 0.000
+ART-Z03 BAKE main mean 0.487 p5 0.000
+ART-Z03 BAKE saved <central-city>/blender/central-city_ART-Z03.blend total 211.6 s
+ART-Z03 EXPORT {"file": "blender/export/art/zone_03.glb", "bytes": 18099284, "roots": 483, "triangles": 320216, "objects": 909, "openable_nodes": 49, "export_s": 33.5, "materials": 33, "images": 62, "image_bytes": 6420978, "meshes": 697, "nodes": 3256, "result": ["FINISHED"], "extensions": ["KHR_materials_emissive_strength", "EXT_texture_webp"], "floor_wet_tex": {"Z03A_floor_rubber": 53, "Z03A_floor_vest": 60}, "notes": ["CROSS DRUM_leg_07_ram_rod (drum) is a child of OO-SHRINE (zone_09): exported with its root"]}
+EXIT 0

@@ -1,0 +1,31 @@
+T-004 Hall look: acceptance evidence (2026-10-12)
+
+1. Default look: http://localhost:5178/?spawn=03:X-B (no look param)
+   browser check (playwright, headless Chrome): __demo.looks.id = 'hall'; HUD look options = hall, bright, brightToon, airport, indoor, pbr, toon, original (hall first, selected); 0 console errors / pageerrors
+   shoot_alive round5 (run with no --look): url http://localhost:5178/?spawn=03:X-B -> look hall
+
+2. Compare sheets: alive/shots/T-004/compare_v1.jpg, compare_v2.jpg (round5, demo | concept); copies in evidence/T-004_compare_v1.jpg, _v2.jpg
+   Per-round sheets: alive/shots/T-004/round1..round5/compare_v*.jpg (round5 sheets add the airport baseline row below)
+
+3. Mean luma (PIL 'L', whole image) demo vs concept, target ratio 0.85..1.15:
+   round1 v1 demo 35.4 concept 75.5 ratio 0.469 (top quarter 40.4, floor third 20.3)
+   round1 v2 demo 33.3 concept 79.5 ratio 0.419 (top quarter 47.5, floor third 6.7)
+   round2 v1 demo 45.6 concept 75.5 ratio 0.604 (top quarter 36.9, floor third 35.1)
+   round2 v2 demo 47.2 concept 79.5 ratio 0.593 (top quarter 52.2, floor third 19.4)
+   round3 v1 demo 69.1 concept 75.5 ratio 0.915 (top quarter 38.0, floor third 72.6)
+   round3 v2 demo 69.3 concept 79.5 ratio 0.872 (top quarter 60.9, floor third 43.6)
+   round4 v1 demo 69.5 concept 75.5 ratio 0.920 (top quarter 39.0, floor third 78.8)
+   round4 v2 demo 69.7 concept 79.5 ratio 0.876 (top quarter 58.2, floor third 50.3)
+   round5 v1 demo 70.8 concept 75.5 ratio 0.938 (top quarter 38.8, floor third 84.5)
+   round5 v2 demo 71.0 concept 79.5 ratio 0.894 (top quarter 59.3, floor third 55.0)
+   FINAL (round5): v1 70.8 vs 75.5 -> 0.938 (-6.2 %); v2 71.0 vs 79.5 -> 0.894 (-10.6 %)
+
+4. fps (profile floor: uncapped >= 60 in v1/v2, default look, 1600x900):
+   v1: 157.7 fps uncapped, 238 calls, 2209204 tris
+   v2: 184.1 fps uncapped, 130 calls, 1011538 tris
+   g_gates: 159 fps uncapped, 211 calls, 1907994 tris
+   b_island: 151.9 fps uncapped, 231 calls, 2162186 tris
+   ceil: 200.5 fps uncapped, 136 calls, 1037932 tris
+   console errors 0; shoot log: pageerrors 0 · console errors 0 · warnings 0
+   (baseline uncapped: bright v1 189 / v2 213, airport v1 71 / v2 91; airport after D T-004.1 pool shader loop: v1 153 / v2 175)
+   npm run build (walkable-demo): ✓ built in 179ms, dist/assets/index-*.js 961 kB

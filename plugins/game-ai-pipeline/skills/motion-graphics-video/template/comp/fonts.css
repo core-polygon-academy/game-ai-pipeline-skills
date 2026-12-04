@@ -1,0 +1,3 @@
+/* Local font files only (put them in fonts/ with their licences). font-display: block — never paint a fallback.
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+*/

@@ -1,0 +1,9 @@
+T-006 toggle test: __demo.looks.setFx('reflect', on|off) changes the floor pixels
+command (from central-city): node blender/art/z03/alive/check_reflect.mjs /tmp/z03alive_T-006/chk   (exit 0)
+(hall look, 1600x900 headless Chrome, render loop stopped, same frame snapshotted reflect on -> off -> on again; changed = max channel diff > 8/255)
+
+v1: reflect on vs off 338458 px changed (23.5 %; lower half 338458, upper 0) · control 0 · luma on 67.1 / off 66.7 · pass ran true/false/true
+v2: reflect on vs off 450041 px changed (31.25 %; lower half 448485, upper 1556) · control 0 · luma on 70.6 / off 66.7 · pass ran true/false/true
+console errors 0 · PASS
+
+picture: T-006_toggle_diff.jpg (off | on | changed-pixel mask, v1 and v2 rows)

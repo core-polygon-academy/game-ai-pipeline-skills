@@ -1,0 +1,17 @@
+GLB blender/export/art/zone_03.glb: 3612 nodes
+fx anchors: 3 (steam: 3)
+   {"node": "a03_island_fx_steam_1", "pos_xyz": [451.908, 1.45, 287.151], "mesh": false, "extras": {"bc_cat": "prop", "fx": "steam", "radius_m": 0.23, "src": "noodle stall pot"}}
+   {"node": "a03_island_fx_steam_2", "pos_xyz": [452.327, 1.45, 286.529], "mesh": false, "extras": {"bc_cat": "prop", "fx": "steam", "radius_m": 0.23, "src": "noodle stall pot"}}
+   {"node": "a03_island_fx_steam_3", "pos_xyz": [452.774, 1.31, 285.866], "mesh": false, "extras": {"bc_cat": "prop", "fx": "steam", "radius_m": 0.16, "src": "noodle stall pot"}}
+seat anchors: 11
+   {"node": "a03_island_seat_stall_1", "pos_xyz": [453.541, 0.0, 288.735], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "stall_stools", "yaw_deg": 56.0, "seat_h": 0.76, "kind": "stool"}}}
+   {"node": "a03_island_seat_stall_2", "pos_xyz": [454.044, 0.0, 287.989], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "stall_stools", "yaw_deg": 56.0, "seat_h": 0.76, "kind": "stool"}}}
+   {"node": "a03_island_seat_stall_3", "pos_xyz": [454.548, 0.0, 287.243], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "stall_stools", "yaw_deg": 56.0, "seat_h": 0.76, "kind": "stool"}}}
+   {"node": "a03_island_seat_stall_4", "pos_xyz": [451.099, 0.0, 289.066], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "stall_stools", "yaw_deg": 326.0, "seat_h": 0.76, "kind": "stool"}}}
+   {"node": "a03_island_seat_stall_5", "pos_xyz": [451.621, 0.0, 289.418], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "stall_stools", "yaw_deg": 326.0, "seat_h": 0.76, "kind": "stool"}}}
+   {"node": "a03_island_seat_pod_1", "pos_xyz": [458.255, 0, 289.855], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "pod_bench", "yaw_deg": 138.0, "seat_h": 0.47, "kind": "bench"}}}
+   {"node": "a03_island_seat_pod_2", "pos_xyz": [457.512, 0, 289.186], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "pod_bench", "yaw_deg": 138.0, "seat_h": 0.47, "kind": "bench"}}}
+   {"node": "a03_island_seat_pod_3", "pos_xyz": [456.769, 0, 288.517], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "pod_bench", "yaw_deg": 138.0, "seat_h": 0.47, "kind": "bench"}}}
+   {"node": "a03_island_seat_pod_4", "pos_xyz": [457.131, 0, 291.103], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "pod_bench", "yaw_deg": 318.0, "seat_h": 0.47, "kind": "bench"}}}
+   {"node": "a03_island_seat_pod_5", "pos_xyz": [456.388, 0, 290.434], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "pod_bench", "yaw_deg": 318.0, "seat_h": 0.47, "kind": "bench"}}}
+   {"node": "a03_island_seat_pod_6", "pos_xyz": [455.645, 0, 289.765], "mesh": false, "extras": {"bc_cat": "prop", "seat": {"group": "pod_bench", "yaw_deg": 318.0, "seat_h": 0.47, "kind": "bench"}}}

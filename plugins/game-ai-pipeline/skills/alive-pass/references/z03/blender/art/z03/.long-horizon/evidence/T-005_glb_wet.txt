@@ -1,0 +1,4 @@
+glb blender/export/art/zone_03.glb  materials 33  textures 84
+material[22] Z03A_floor_rubber: extras.wet_tex={"index": 53, "texCoord": 0, "channel": 0, "tile_m": 4.8, "range": [0, 1]}  metallicRoughnessTexture.index=53 (same=True)  image 'floor_rubber_orm' image/webp 1024x1024  wet mean 0.250  wet>0.8 0.075  rough mean 0.555  |GLB R - floor_wet.png[R]| mean 0.0103  corr(wet, rough) -0.94
+material[24] Z03A_floor_vest: extras.wet_tex={"index": 60, "texCoord": 0, "channel": 0, "tile_m": 4.8, "range": [0, 1]}  metallicRoughnessTexture.index=60 (same=True)  image 'floor_vest_orm' image/webp 512x512  wet mean 0.416  wet>0.8 0.183  rough mean 0.467  |GLB R - floor_wet.png[G]| mean 0.0130  corr(wet, rough) -0.98
+missing: none

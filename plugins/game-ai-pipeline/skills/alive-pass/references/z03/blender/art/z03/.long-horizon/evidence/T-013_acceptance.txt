@@ -1,0 +1,52 @@
+T-013 Board Island: noodle stall and waiting pod - acceptance evidence (2026-10-13)
+
+Builder: blender/scripts/art_z03/z03_alive_island.py run(B), hooked in ART-Z03_build.run() after z03_alive_signs.
+Also: tex_ai.stall (new set stall_atlas 2048x1024: menu / lantern / sign / kitchen cells from codex art in alive/concept:
+stall_menu.png, stall_lantern.png, stall_sign.png, stall_kitchen.png, each with its .prompt.txt; refs view1_1, view2_1,
+noodle_stall.png), z03_materials stall_atlas / wood_top / cushion_orange, ART-Z03_bake NO_AO += stall_atlas,
+ART-Z03_export.tag_anchors (z03_extras custom property -> glTF node extras; report.json "anchors").
+walkable-demo/public/crowd.json: stall_stools filled from the GLB seat anchors and enabled (5 x p03), pod_bench moved to
+the 6 pod seats, new stand group stall_cook (s07 noodle cook). alive/views.json: b_stall (stall-framed view, concept V2_2).
+Kit instances Z03_VD-ND2 and Z03_WB-WS3D parked (kits shared with other zones). ND-2 / WS-3D placements not moved.
+Decisions D T-013.1-3.
+
+Built (final run, AO 256):
+- Stall (5984 tris) in front of the UR-R pillar's wide face, ND-2 orientation: kitchen with lit back wall art, stainless
+  worktop + 3 stock pots, L bar counter (front + left return toward the gate side) with wooden top, 3 off-white corner posts
+  with hazard bands, dark-teal fascia with the lit sign on front + left faces, warm strips under it, 6 backlit menu boards,
+  4 paper lanterns (warm emissive), 5 bar stools (orange seats, chrome legs, foot rings), bowls + caddies, roof AC unit,
+  yellow pipe rail, riser pipe. Sitters face out (front-only seated sprites).
+- Pod (4080 tris) at WS-3D, double-sided: arched white canopy, 4 warm LED strips underneath, 4 rounded legs with hazard
+  plinths + cyan LED strips, glazed ends, spine with glass screen, 2 benches with orange seat/back cushions on vented plinths.
+
+1. v2 and b_island compare: lit stall with lanterns and menu, pod shelter with bench (verifier vs view2_1 / view2_2)
+   T-013_compare_v2_view2_1.jpg, T-013_compare_v2_view2_2.jpg: stall right of centre at the UR-R pillar (S-36 box above it
+     intact), lit sign, orange lanterns, menu boards, 5 bowl eaters on stools + cook; pod right with warm canopy and seated people
+   T-013_compare_b_island_view2_1.jpg / _view2_2.jpg: stall left (sign, lantern, menu board, bowl eater), pod centre-right
+     (canopy LED underside, glass end, orange benches with 3 sitters), Board behind
+   T-013_compare_b_stall_view2_2.jpg: stall-framed view (b_stall added to views.json; b_island frames the stall from its side)
+   (alive/shots/T-013: v2, b_island, b_stall JPG + 5 compare sheets + shoot.json, 4.2 MB)
+   Pool lights: stall glows warm; the pillar, the Board and the pod are not blown out in v2 / b_island / b_stall (lantern
+   emission dimmed 0.9 -> 0.4 after round 1, where bloom turned them pale pink).
+2. GLB has >= 2 fx: steam anchors and >= 8 seat anchors
+   T-013_anchors.txt (GLB inspection of blender/export/art/zone_03.glb): fx anchors 3 (steam 3), at the pot tops +1.45 / +1.31;
+   seat anchors 11 (stall_stools 5, pod_bench 6), node extras.seat {group, yaw_deg, seat_h, kind}; report.json anchors
+   {"fx:steam": 3, "seat": 11}. T-013_anchors.json = the same as JSON (source of crowd.json seats).
+3. Build log clean; walk test passes; added tris <= 50k
+   - T-013_build.txt (run_all.sh --no-tex, AO 256): EXIT 0, 0 Traceback / Error:, export ["FINISHED"]
+   - added triangles: stall 5984 + pod 4080 = 10064 (build log); GLB 427014 (T-012) -> 428092 (+1078 net: the ND-2 and WS-3D
+     kit instances were removed); materials 45 -> 48 (stall_atlas, wood_top, cushion_orange)
+   - walk (T-013_walk.json, walk.mjs "&npcs=0" from a /tmp copy): crossings B/C/L pass; gate pass/fail identical to
+     walk_result.json; routes 13/13 86.6 s (rec. 86.7), 8/8 42.2 s (42.2), 6/6 57.9 s (T-012 57.9); errors []
+   - check_crowd.mjs (T-013_crowd.json): 203 people, feet 0 off (max 0.30 cm), 1344 path rays 0 hits, page errors 0
+   - T-011 luggage: a03_luggage 0 overlapping triangles with the stall / pod, nearest 0.45 m (stall back wall) / 2.30 m
+     (pod) -> no move needed; trolleys and queue belts 0 overlaps
+4. fps / demo (T-013_shoot.txt): uncapped v1 119.6 / 120.7, v2 137.7 / 138.4 (floor >= 60; T-012 118.7 / 133.8); the first
+   uncapped run right after the 21-min bake read 44 / 55 under load and was rerun (profile: perf swings when busy);
+   capped v1, v1_counter, v2, g_gates, b_island, b_stall 60 fps; pageerrors 0, console errors 0; npm run build ok.
+
+Notes for later tickets:
+- looks.js emissiveClusters drops clusters within spacing_m (7 m) of a stronger one: the stall and the pod (5.6 m apart)
+  share one pool; T-016 may want spacing tuned if the pod should have its own.
+- T-015: steam anchors are nodes a03_island_fx_steam_1..3 (extras.fx = "steam", radius_m = pot radius), positioned just
+  above the broth surface.

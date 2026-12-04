@@ -1,0 +1,29 @@
+T-014 Walls: services, glazing and banners - acceptance evidence (2026-10-13)
+
+Builder: blender/scripts/art_z03/z03_alive_walls.py run(B), hooked in ART-Z03_build.run() after z03_alive_island.
+Also: ART-Z03_build wall_rule/grime_uv (frp_grime band), z03_materials (frp_grime, pipe_grey, tube_glow, banner,
+backdrop_night unlit), ART-Z03_bake NO_AO += tube_glow/banner/backdrop_night, tex_ai frp_grime/banner/backdrop_night,
+codex art alive/concept/backdrop_night.png (+prompt; codex returned 3:1, cropped to 4:1 in tex_ai) and banner_chevron.png (+prompt).
+alive/views.json: w_services, w_tube, w_window. Decisions D T-014.1-5. No walkable-demo/src or crowd.json edits.
+
+1. v1/v2 compare: walls carry pipes, vents, lamps, units; windows show the night mountains; banners present
+   shots/T-014/compare_v1.jpg (vs view1_1): counter upper wall with grey + orange pipes, AC unit, vents, risers, lit glass
+     tube column with orange rings at the right; B301 upper wall services.
+   shots/T-014/compare_v2.jpg (vs view2_1) and compare_v2_2.jpg (vs view2_2): hull west wall left with chevron banners,
+     pipe runs, lamps, AC units; raised rim window bays with the night mountains / lit tether city at the far end.
+   shots/T-014/compare_details.jpg: w_services vs wall_services FRONT, w_tube vs the tube sheet, w_window vs glazing_view.
+   Build log: runs conduit 443+448 m, grey 417 m, orange 319 m, upper 358 m (135 pieces, 42 joined over plane edges);
+   fittings ac 33, box 50, lamp 62, riser 33, vent_high 34, vent_low 33; banners hull 9 + pier 5; shutter housings 12.
+   Pool rule: lamp lenses + tube rings emissive (small warm pools, no blow-out in shots); pipes/brackets/banners not;
+   backdrop card unlit (KHR_materials_unlit -> MeshBasicMaterial, skipped by looks.js emissiveClusters: no pool).
+   Steam contract: 4 anchors a03_walls_fx_steam_0..3 {fx: steam, kind: vent, radius_m 0.35, dir}; report anchors fx:steam 7.
+2. added tris <= 70k; build log clean; walk test passes; fps >= 50 (profile: >= 60 uncapped)
+   - T-014_build.txt (run_all.sh --no-tex, AO 256): EXIT 0, 0 Traceback / Error:, export ["FINISHED"]
+   - walls module 58449 tris (services 55236, tube 1427, rim+backdrop+banners 1786); GLB 428092 -> 473797 (+45705 net,
+     12 SPD-S kit instances parked); materials 48 -> 53
+   - walk (T-014_walk.json, walk.mjs "&npcs=0" from a /tmp copy): crossings B/C/L pass, gates identical to walk_result.json,
+     routes 13/13 86.6 s (rec 86.7), 8/8 42.2 s (42.2), 6/6 57.9 s (59.0); errors []
+   - crowd (T-014_crowd.json): 203 people, 1344 segments, 0 path hits, 0 feet off (max |dy| 0.003)
+   - fps (T-014_shoot.txt): capped 60 everywhere; uncapped quiet reruns v1 106.5 / 83.0, v2 119.0 / 76.5 (first runs under
+     GPU contention from other headless Chrome: 60.4/60.8, 26.9/56.3); 0 pageerrors, 0 console errors
+   - npm run build (walkable-demo): ok

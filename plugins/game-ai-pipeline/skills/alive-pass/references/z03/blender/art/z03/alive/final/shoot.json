@@ -1,0 +1,590 @@
+{
+ "date": "2026-10-12T22:45:52.504Z",
+ "url": "http://localhost:5178/?spawn=03:X-B",
+ "look": "hall",
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+ "viewport": [
+  1600,
+  900
+ ],
+ "pixelRatio": 1,
+ "perfSeconds": 3,
+ "uncapped": false,
+ "zone03": [
+  {
+   "id": "zone_03",
+   "lod": "near",
+   "fetchMs": 300,
+   "meshNodes": 4551,
+   "drawCalls": 69,
+   "renderTris": 473797,
+   "colliderTris": 473365,
+   "openableMeshes": 25,
+   "anchors": 18,
+   "mergeMs": 112,
+   "bvhMs": 131,
+   "totalMs": 543
+  },
+  {
+   "id": "zone_03",
+   "lod": "far",
+   "fetchMs": 4984,
+   "meshNodes": 2735,
+   "drawCalls": 17,
+   "renderTris": 75108,
+   "colliderTris": 74388,
+   "openableMeshes": 49,
+   "anchors": 0,
+   "mergeMs": 25,
+   "bvhMs": 22,
+   "totalMs": 5031
+  }
+ ],
+ "views": [
+  {
+   "cam": [
+    452.52,
+    1.4,
+    299.78
+   ],
+   "camDist": 2.5,
+   "player": [
+    455,
+    0,
+    300
+   ],
+   "ground": true,
+   "calls": 508,
+   "tris": 4717713,
+   "scene_calls": 243,
+   "scene_tris": 2355391,
+   "fps": 60,
+   "frames": 180,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "v1"
+  },
+  {
+   "cam": [
+    461.67,
+    1.28,
+    307.04
+   ],
+   "camDist": 2.5,
+   "player": [
+    463.6,
+    0,
+    308.6
+   ],
+   "ground": true,
+   "calls": 494,
+   "tris": 4625837,
+   "scene_calls": 238,
+   "scene_tris": 2309627,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "v1_counter"
+  },
+  {
+   "cam": [
+    466.58,
+    2.43,
+    306.82
+   ],
+   "camDist": 2.8,
+   "player": [
+    467.19,
+    0,
+    309.42
+   ],
+   "ground": true,
+   "calls": 431,
+   "tris": 3913265,
+   "scene_calls": 202,
+   "scene_tris": 1945537,
+   "fps": 60,
+   "frames": 180,
+   "ms_median": 16.7,
+   "ms_p95": 16.8,
+   "ms_max": 16.8,
+   "id": "q_counter"
+  },
+  {
+   "cam": [
+    440.98,
+    2.69,
+    320.39
+   ],
+   "camDist": 3,
+   "player": [
+    441.3,
+    0.03,
+    317.6
+   ],
+   "ground": true,
+   "calls": 364,
+   "tris": 2907733,
+   "scene_calls": 169,
+   "scene_tris": 1450407,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "q_gates"
+  },
+  {
+   "cam": [
+    447.87,
+    1.67,
+    298.2
+   ],
+   "camDist": 2.2,
+   "player": [
+    448,
+    0,
+    296
+   ],
+   "ground": true,
+   "calls": 294,
+   "tris": 2326317,
+   "scene_calls": 136,
+   "scene_tris": 1159693,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "v2"
+  },
+  {
+   "cam": [
+    440.76,
+    1.12,
+    320.71
+   ],
+   "camDist": 2.4,
+   "player": [
+    441.8,
+    0,
+    318.6
+   ],
+   "ground": true,
+   "calls": 445,
+   "tris": 4059565,
+   "scene_calls": 215,
+   "scene_tris": 2027603,
+   "fps": 60,
+   "frames": 180,
+   "ms_median": 16.7,
+   "ms_p95": 16.8,
+   "ms_max": 16.8,
+   "id": "g_gates"
+  },
+  {
+   "cam": [
+    447.63,
+    1.23,
+    290.71
+   ],
+   "camDist": 2.5,
+   "player": [
+    450,
+    0,
+    290
+   ],
+   "ground": true,
+   "calls": 505,
+   "tris": 4776985,
+   "scene_calls": 243,
+   "scene_tris": 2356353,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.8,
+   "ms_max": 16.8,
+   "id": "b_island"
+  },
+  {
+   "cam": [
+    453.45,
+    1.38,
+    295.49
+   ],
+   "camDist": 2.2,
+   "player": [
+    452.8,
+    0,
+    293.4
+   ],
+   "ground": true,
+   "calls": 284,
+   "tris": 2331323,
+   "scene_calls": 132,
+   "scene_tris": 1173687,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "b_stall"
+  },
+  {
+   "cam": [
+    449.95,
+    0.45,
+    299.64
+   ],
+   "camDist": 2,
+   "player": [
+    450,
+    0,
+    298
+   ],
+   "ground": true,
+   "calls": 291,
+   "tris": 2271517,
+   "scene_calls": 142,
+   "scene_tris": 1164161,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.8,
+   "ms_max": 16.8,
+   "id": "ceil"
+  },
+  {
+   "cam": [
+    463.48,
+    0.91,
+    300.72
+   ],
+   "camDist": 2.2,
+   "player": [
+    465.5,
+    0,
+    300.2
+   ],
+   "ground": true,
+   "calls": 474,
+   "tris": 4572239,
+   "scene_calls": 229,
+   "scene_tris": 2295889,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.8,
+   "ms_max": 16.8,
+   "id": "s_sign"
+  },
+  {
+   "cam": [
+    450.32,
+    0.95,
+    290.13
+   ],
+   "camDist": 2.2,
+   "player": [
+    449,
+    0,
+    288.5
+   ],
+   "ground": true,
+   "calls": 251,
+   "tris": 1960209,
+   "scene_calls": 118,
+   "scene_tris": 986973,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "s_column"
+  },
+  {
+   "cam": [
+    447.9,
+    3.27,
+    295.34
+   ],
+   "camDist": 3.2,
+   "player": [
+    446.5,
+    0,
+    293
+   ],
+   "ground": true,
+   "calls": 280,
+   "tris": 2232543,
+   "scene_calls": 126,
+   "scene_tris": 1105023,
+   "fps": 60,
+   "frames": 180,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "s_floor"
+  },
+  {
+   "cam": [
+    448.61,
+    1.16,
+    291.47
+   ],
+   "camDist": 1.4,
+   "player": [
+    449.4,
+    0,
+    290.4
+   ],
+   "ground": true,
+   "calls": 361,
+   "tris": 3272891,
+   "scene_calls": 182,
+   "scene_tris": 1744879,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "f_steam"
+  },
+  {
+   "cam": [
+    464.75,
+    1.2,
+    287.51
+   ],
+   "camDist": 2,
+   "player": [
+    466,
+    0,
+    286
+   ],
+   "ground": true,
+   "calls": 358,
+   "tris": 3239801,
+   "scene_calls": 174,
+   "scene_tris": 1677259,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.8,
+   "ms_max": 16.8,
+   "id": "f_dust"
+  },
+  {
+   "cam": [
+    427.69,
+    0.95,
+    263.24
+   ],
+   "camDist": 2.2,
+   "player": [
+    426,
+    0,
+    262
+   ],
+   "ground": true,
+   "calls": 225,
+   "tris": 1684057,
+   "scene_calls": 103,
+   "scene_tris": 839705,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "w_services"
+  },
+  {
+   "cam": [
+    460.32,
+    0.55,
+    310.7
+   ],
+   "camDist": 2,
+   "player": [
+    462,
+    0,
+    311
+   ],
+   "ground": true,
+   "calls": 488,
+   "tris": 4624545,
+   "scene_calls": 238,
+   "scene_tris": 2309407,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "w_tube"
+  },
+  {
+   "cam": [
+    447.14,
+    9.11,
+    225.57
+   ],
+   "camDist": 2,
+   "player": [
+    446,
+    8,
+    224
+   ],
+   "ground": true,
+   "calls": 192,
+   "tris": 1601781,
+   "scene_calls": 85,
+   "scene_tris": 791755,
+   "fps": 60,
+   "frames": 181,
+   "ms_median": 16.7,
+   "ms_p95": 16.7,
+   "ms_max": 16.8,
+   "id": "w_window"
+  }
+ ],
+ "pageerrors": [],
+ "consoleErrors": [],
+ "warnings": [],
+ "machine": {
+  "before": {
+   "loadavg": [
+    2.23,
+    2.99,
+    3.03
+   ],
+   "cpus": 12,
+   "blender": {
+    "n": 1,
+    "cpu": 1.3
+   },
+   "codex": {
+    "n": 6,
+    "cpu": 0
+   },
+   "chrome": {
+    "n": 47,
+    "cpu": 0.4
+   },
+   "node": {
+    "n": 8,
+    "cpu": 14.6
+   },
+   "top_cpu": [
+    {
+     "pid": 6519,
+     "cpu": 14.5,
+     "cmd": "node"
+    },
+    {
+     "pid": 1044,
+     "cpu": 5.5,
+     "cmd": "claude"
+    },
+    {
+     "pid": 6516,
+     "cpu": 1.7,
+     "cmd": "zsh"
+    },
+    {
+     "pid": 6154,
+     "cpu": 1.3,
+     "cmd": "Blender"
+    },
+    {
+     "pid": 6522,
+     "cpu": 1.2,
+     "cmd": "ugrep"
+    },
+    {
+     "pid": 36622,
+     "cpu": 1.1,
+     "cmd": "Visual"
+    },
+    {
+     "pid": 54765,
+     "cpu": 0.7,
+     "cmd": "Fork"
+    },
+    {
+     "pid": 6521,
+     "cpu": 0.4,
+     "cmd": "cut"
+    }
+   ]
+  },
+  "after": {
+   "loadavg": [
+    4.83,
+    4.41,
+    3.63
+   ],
+   "cpus": 12,
+   "blender": {
+    "n": 1,
+    "cpu": 1.3
+   },
+   "codex": {
+    "n": 6,
+    "cpu": 0
+   },
+   "chrome": {
+    "n": 56,
+    "cpu": 45.7
+   },
+   "node": {
+    "n": 8,
+    "cpu": 0.5
+   },
+   "top_cpu": [
+    {
+     "pid": 6542,
+     "cpu": 29.5,
+     "cmd": "Google"
+    },
+    {
+     "pid": 6532,
+     "cpu": 15.2,
+     "cmd": "Google"
+    },
+    {
+     "pid": 411,
+     "cpu": 2.1,
+     "cmd": "WindowServer"
+    },
+    {
+     "pid": 1044,
+     "cpu": 1.9,
+     "cmd": "claude"
+    },
+    {
+     "pid": 6154,
+     "cpu": 1.3,
+     "cmd": "Blender"
+    },
+    {
+     "pid": 36672,
+     "cpu": 1,
+     "cmd": "Visual"
+    },
+    {
+     "pid": 60302,
+     "cpu": 0.9,
+     "cmd": "Visual"
+    },
+    {
+     "pid": 577,
+     "cpu": 0.7,
+     "cmd": "searchpartyd"
+    }
+   ]
+  }
+ }
+}

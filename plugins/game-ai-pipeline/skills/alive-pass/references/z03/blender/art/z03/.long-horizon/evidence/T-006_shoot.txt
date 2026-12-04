@@ -1,0 +1,7 @@
+look hall · ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version) · http://localhost:5178/?spawn=03:X-B · uncapped
+v1 fps 119.1 calls 470 tris 4419278 (scene 226 / 2209630) · p95 9.8 ms · cam 452.52,1.4,299.78 d 2.5
+v2 fps 136.4 calls 254 tris 2023946 (scene 118 / 1011964) · p95 8.2 ms · cam 447.87,1.67,298.2 d 2.2
+g_gates fps 130.8 calls 412 tris 3816670 (scene 199 / 1908420) · p95 8.9 ms · cam 437.59,1.51,321.06 d 2.5
+pageerrors 0 · console errors 0 · warnings 0
+machine: load 4.78 4.07 3.46 · blender 1 (1.2% cpu) · codex 5 (0%) · chrome 43 (17.3%)
+wrote 3 shots + shoot.json to /tmp/z03alive_T-006/final

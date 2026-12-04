@@ -1,0 +1,9 @@
+crowd count 191 (people placed 191)
+feet: max |feet - floor ray| 0.00 cm over 191 people; off by > 5 cm (or off their level): 0
+paths: 1344 segment rays, 0 hits
+view v1: 58 people in view · {"pc_q1":5,"pc_q2":6,"pc_q3":5,"pc_press":3,"pc_wait":4,"gate_walk_ave":4,"nave_r166":8,"nave_r176.5":2,"ave_cross":8,"v1_family":3,"board_a":4,"board_c":3,"board_d":3}
+view v2: 72 people in view · {"gate_walk_nave":2,"nave_r176.5":6,"nave_r191.5":8,"nave_r203":5,"north_esc":7,"ram_esc":6,"ram_loop":4,"board_b":1,"far_back_a":2,"far_back_b":3,"far_cross":6,"far_bin":3,"chat_w":4,"chat_col":3,"pod_bench":4,"gal_rail":8}
+view g_gates: 60 people in view · {"gate_q1":5,"gate_q2":5,"gate_walk_nave":6,"gate_walk_ave":1,"nave_r176.5":6,"nave_r191.5":5,"nave_r203":3,"north_esc":8,"ram_esc":1,"board_a":3,"board_b":2,"board_d":1,"far_cross":1,"far_bin":1,"pod_luggage":3,"chat_col":3,"vend_paid":1,"pod_bench":5}
+view b_island: 50 people in view · {"pc_press":1,"gate_walk_nave":4,"gate_walk_ave":1,"nave_r166":6,"nave_r176.5":9,"nave_r191.5":4,"ave_cross":5,"board_a":4,"board_b":3,"board_c":3,"board_d":1,"far_pt3":2,"pod_luggage":2,"esc_foot":2,"pod_bench":3}
+view ceil: 23 people in view · {"nave_r191.5":2,"north_esc":2,"ram_loop":1,"pod_luggage":2,"chat_w":4,"pod_bench":5,"gal_rail":7}
+page errors 0

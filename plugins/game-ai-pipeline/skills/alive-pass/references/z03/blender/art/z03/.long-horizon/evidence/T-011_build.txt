@@ -1,0 +1,56 @@
+ART-Z03 ceilings: removed 349 hall ceiling faces above +15
+ART-Z03 kit meshes textured: 335 in 36 kit collections; [('beacon_amber', 3), ('cable_black', 5), ('composite_black', 100), ('glass_clear', 10), ('glass_smoked', 13), ('hazard_stripes', 7), ('lamp_white', 6), ('led_turq', 8), ('orange', 14), ('paint_yellow', 8), ('shell_white', 87), ('signs', 2), ('steel_dark', 52), ('steel_teal', 20)]
+ART-Z03 great board meshes: 137
+ART-Z03 permit press meshes: 87
+ART-Z03 props: 231 sources
+ART-Z03 phase materials 0.2s
+ART-Z03 railings: 14 runs
+ART-Z03 columns: 16
+ART-Z03 trusses: 11
+ART-Z03 escalators dressed
+ART-Z03 floor marks
+ART-Z03 glazing + hull
+ART-Z03 props modelled {'^PR-BIN': 6, '^PR-BRUSH': 4, '^PR-HOSE': 4, '^PR-PLANT': 6, '^PR-TM7': 6}; removed 438 greybox prop faces
+ART-Z03 permit wall faces: 1
+ART-Z03 signs: WF-2 instances retargeted 5
+ART-Z03 bevelled meshes: 158
+ART-Z03 board legs: 4
+ART-Z03 jack-leg casings: 2
+ART-Z03 bucket top station
+ART-Z03 board soffit downlights: 20
+ART-Z03 gates: G-7 / G-7W / G-7L cabinets, hoods, decks, treadles rebuilt
+ART-Z03 vending: HD-1 / ND-2 / PT-3 shells and fascias, LK-4 bays rebuilt
+ART-Z03 totem WF-7 rebuilt
+ART-Z03 tube station UR-PS face rebuilt
+ART-Z03 call bollards: 2
+ART-Z03 gate booth rebuilt
+ART-Z03 softened kit box parts: 89
+ART-Z03 ceiling: obstacle BVH: 2030 meshes, 233156 triangles in z 6.5..16.38
+ART-Z03 ceiling: frame: 11 secondary trusses, 690 purlins, 30 braces, 12684 tris
+ART-Z03 ceiling: ducts: 5 runs (r, b0, b1, seams, hangers, grilles) [(140.0, 295.6, 329.4, 69, 22, 12), (168.0, 295.4, 311.1, 42, 10, 5), (168.0, 312.7, 329.6, 46, 11, 6), (214.0, 295.4, 329.6, 114, 22, 12), (226.0, 295.4, 329.6, 114, 22, 12)]; trays: 4 runs; 14636 tris
+ART-Z03 ceiling: AC units: 52 placed, 3 skipped (clash / headroom), 462 tris each
+ART-Z03 ceiling: linear LEDs: 246 placed in 22 rows (per height {12.6: 66, 9.6: 180}), 194 skipped, 15252 tris
+ART-Z03 ceiling: downlights: 175 placed, 34 skipped, 36 tris each
+ART-Z03 ceiling: added triangles (instanced count): 72896
+ART-Z03 counter: parked 12 kit instances ['Z03_BL-CB3E-07', 'Z03_BL-HS1-PC-01', 'Z03_BL-HS1-PC-02', 'Z03_BL-HS1-PC-03', 'Z03_BL-HS1-PC-04', 'Z03_BL-HS1-PC-05', 'Z03_UR-CV-PC__0001', 'Z03_UR-CV-PC__0002', 'Z03_UR-CV-PC__0003', 'Z03_UR-CV-PC__0004', 'Z03_WF4-PC', 'Z03_WF5-PC']; removed 36 desk / chair prop faces
+ART-Z03 counter: windows [(1.0, 2.8), (5.0, 6.8), (7.6, 9.4)] (closed [1]), 25 shutter slats, pilasters [(-0.15, 0.55), (3.55, 4.25), (6.95, 7.45), (9.5, 9.85)], pendants at s [1.9, 4.2, 6.5, 8.5, 10.8], fire cabinet s (18.72, 19.47), notice board W-SO-B301 s (13.2, 16.5); view right = -s
+ART-Z03 counter: added triangles: counter 2062, notice board 62, total 2124
+ART-Z03 props: stanchions: gate 8 posts / 4 belts restyled, counter 14 posts / 10 belts; lane centres s {'A': 5.9, 'B': 4.825, 'C': 3.775, 'W3': 8.5}
+ART-Z03 props: trolleys: 12 at ['PR-CART-1', 'PR-CART-2', 'PR-CART-3', 'PR-CART-4', 'PR-CART-5', 'PR-CART-6', 'PR-CART-7', 'PR-CART-8', 'PR-CART-9', 'PR-CART-10', 'PR-CART-11', 'PR-CART-12']
+ART-Z03 props: luggage: 6 hard-case stacks, 10 loose cases
+ART-Z03 props: added triangles: belts 6144, trolleys 17636, luggage 6212, total 29992
+ART-Z03 saved <central-city>/blender/central-city_ART-Z03.blend
+ART-Z03 BAKE bake objects 117
+ART-Z03 BAKE meshes with LM 696
+ART-Z03 BAKE packed F 247 faces
+ART-Z03 BAKE packed H 26723 faces
+ART-Z03 BAKE packed L 5642 faces
+ART-Z03 BAKE device METAL ['Apple M2 Pro (GPU - 19 cores)']
+ART-Z03 BAKE render-hidden for bake 14110
+ART-Z03 BAKE joined 34746 faces
+ART-Z03 BAKE bake 268.0 s 256 samples
+ART-Z03 BAKE floor mean 0.538 p5 0.000
+ART-Z03 BAKE main mean 0.467 p5 0.000
+ART-Z03 BAKE saved <central-city>/blender/central-city_ART-Z03.blend total 318.0 s
+ART-Z03 EXPORT {"file": "blender/export/art/zone_03.glb", "bytes": 23286448, "roots": 481, "triangles": 415310, "objects": 1380, "openable_nodes": 49, "export_s": 42.3, "materials": 43, "images": 65, "image_bytes": 6922428, "meshes": 702, "nodes": 3654, "result": ["FINISHED"], "extensions": ["KHR_materials_emissive_strength", "EXT_texture_webp"], "floor_wet_tex": {"Z03A_floor_rubber": 71, "Z03A_floor_vest": 78}, "notes": ["CROSS DRUM_leg_07_ram_rod (drum) is a child of OO-SHRINE (zone_09): exported with its root"]}
+exit 0
