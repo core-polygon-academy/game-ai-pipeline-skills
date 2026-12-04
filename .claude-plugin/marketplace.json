@@ -11,9 +11,18 @@
       "name": "game-ai-pipeline",
       "source": "./plugins/game-ai-pipeline",
       "description": "The 11 skills taught in the AI game pipeline course: ideation, 2D, 3D, audio, asset bible and trailer.",
-      "version": "1.1.0",
+      "version": "1.1.1",
+      "license": "MIT",
       "category": "game-development",
-      "keywords": ["game-dev", "pre-production", "concept-art", "3d", "blender", "audio", "trailer"]
+      "keywords": [
+        "game-dev",
+        "pre-production",
+        "concept-art",
+        "3d",
+        "blender",
+        "audio",
+        "trailer"
+      ]
     }
   ]
 }

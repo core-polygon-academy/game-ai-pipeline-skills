@@ -82,3 +82,7 @@ scripts/sync-skills.sh [source_dir]   # default ~/.claude/skills
 ```
 
 The script refuses to finish if a copied file contains a home-directory path or `~/.claude/skills`. Skills refer to their own files through `${CLAUDE_SKILL_DIR}` (in `SKILL.md`) and `$SKILL_DIR` (in reference files). Bump `version` in both `plugin.json` and `marketplace.json` for each release so installed copies update.
+
+## License
+
+[MIT](LICENSE) © 2026 Core Polygon. The bundled Hybrid Core example in `alive-pass` is covered by the same license.
