@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--hue", action="append", default=[], help="name=lo-hi in degrees, e.g. teal=150-200")
     a = ap.parse_args()
     hues = [(n, *map(float, r.split("-"))) for n, r in (h.split("=") for h in a.hue or ["teal=150-200"])]
-    views = json.loads(Path(a.views).read_text())
+    views = json.loads(Path(a.views).read_text(encoding="utf-8"))
     views = views.get("views", views)
     for v in views:
         if not v.get("concept"):

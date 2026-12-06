@@ -9,12 +9,17 @@ Run `lht.py -h` for commands. State lives in <root>/.long-horizon/.
 """
 import argparse
 import datetime as dt
-import fcntl
 import json
 import os
 import statistics
 import sys
 import tempfile
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 
 STATE_DIR = ".long-horizon"
 POINTS = {"S": 1, "M": 2, "L": 4}
@@ -55,14 +60,14 @@ def load(root):
     p = plan_path(root)
     if not os.path.exists(p):
         die(f"no plan at {p}; run `init` first")
-    with open(p) as f:
+    with open(p, encoding="utf-8") as f:
         return json.load(f)
 
 
 def atomic_write(path, text):
     d = os.path.dirname(path)
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".tmp-")
-    with os.fdopen(fd, "w") as f:
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(text)
         f.flush()
         os.fsync(f.fileno())
@@ -74,13 +79,37 @@ def save(root, plan):
     render(root, plan)
 
 
-def locked_append(path, text):
-    with open(path, "a") as f:
+def lock(f):
+    """Block until this process holds an exclusive lock on open file f."""
+    if fcntl:
         fcntl.flock(f, fcntl.LOCK_EX)
+        return
+    pos = f.tell()
+    f.seek(0)
+    while True:
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+            break
+        except OSError:
+            pass  # LK_LOCK gives up after ~10 s; keep waiting
+    f.seek(pos)
+
+
+def unlock(f):
+    if fcntl:
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return
+    f.seek(0)
+    msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def locked_append(path, text):
+    with open(path, "a", encoding="utf-8") as f:
+        lock(f)
         f.write(text)
         f.flush()
         os.fsync(f.fileno())
-        fcntl.flock(f, fcntl.LOCK_UN)
+        unlock(f)
 
 
 def ticket(plan, tid):
@@ -199,7 +228,7 @@ def decision_counts(root):
     if not os.path.exists(p):
         return 0, 0
     total = high = 0
-    with open(p) as f:
+    with open(p, encoding="utf-8") as f:
         for line in f:
             if line.startswith("- **D "):
                 total += 1
@@ -434,7 +463,7 @@ def last_journal_time(root, tid):
     if not os.path.exists(p):
         return None
     last = None
-    with open(p) as f:
+    with open(p, encoding="utf-8") as f:
         for line in f:
             stamp = line.split(" ", 1)[0]
             try:
@@ -517,8 +546,8 @@ def cmd_journal(a):
 
 def cmd_decide(a):
     p = decisions_path(a.root)
-    with open(p, "a+") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+    with open(p, "a+", encoding="utf-8") as f:
+        lock(f)
         f.seek(0)
         n = sum(1 for line in f if line.startswith(f"- **D {a.ticket}."))
         entry = (f"- **D {a.ticket}.{n + 1}** · {a.choice} · why: {a.why} · "
@@ -527,7 +556,7 @@ def cmd_decide(a):
         f.write(entry)
         f.flush()
         os.fsync(f.fileno())
-        fcntl.flock(f, fcntl.LOCK_UN)
+        unlock(f)
     print(f"D {a.ticket}.{n + 1}")
 
 
@@ -542,7 +571,7 @@ def cmd_hook(a):
     if not os.path.exists(p):
         return
     try:
-        with open(p) as f:
+        with open(p, encoding="utf-8") as f:
             plan = json.load(f)
     except (OSError, json.JSONDecodeError):
         return
@@ -561,6 +590,9 @@ def cmd_hook(a):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles default to a legacy code page
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(prog="lht.py", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=os.getcwd(), help="project root (default: cwd)")

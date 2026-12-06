@@ -27,7 +27,7 @@ def weighted(opt, criteria):
 
 
 def load_round(idea_dir, rid):
-    return json.loads((idea_dir / rid / "round.json").read_text())
+    return json.loads((idea_dir / rid / "round.json").read_text(encoding="utf-8"))
 
 
 def data_uri(path):
@@ -46,8 +46,8 @@ def main():
     bundle = "--bundle" in sys.argv
     rdir = Path(args[0]).resolve()
     idea_dir = rdir.parent
-    idea = json.loads((idea_dir / "idea.json").read_text())
-    rnd = json.loads((rdir / "round.json").read_text())
+    idea = json.loads((idea_dir / "idea.json").read_text(encoding="utf-8"))
+    rnd = json.loads((rdir / "round.json").read_text(encoding="utf-8"))
     crit = idea["criteria"]
     errors, warns = [], []
 
@@ -105,11 +105,11 @@ def main():
 
     data = {"idea": idea, "round": rnd, "parents": parents, "totals": totals, "top": top}
     tpl_path = idea_dir / "deck-template.html"
-    tpl = (tpl_path if tpl_path.exists() else SKILL / "assets" / "deck-template.html").read_text()
+    tpl = (tpl_path if tpl_path.exists() else SKILL / "assets" / "deck-template.html").read_text(encoding="utf-8")
 
     def write(name, payload):
         js = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-        (rdir / name).write_text(tpl.replace("/*__DECK_DATA__*/", js))
+        (rdir / name).write_text(tpl.replace("/*__DECK_DATA__*/", js), encoding="utf-8")
         print(rdir / name)
 
     write("deck.html", data)

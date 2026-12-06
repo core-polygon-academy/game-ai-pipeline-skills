@@ -115,7 +115,7 @@ def cut_intervals(poly, A, B):
 
 # ---------- project ----------
 def load(p):
-    with open(p) as f: return json.load(f)
+    with open(p, encoding="utf-8") as f: return json.load(f)
 
 class Proj:
     def __init__(s, root):
@@ -453,7 +453,7 @@ def check_zone(P, zid, errs, warns):
 # ---------- svg ----------
 def svg(view, body, out):
     x, y, w, h = view
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.2f} {y:.2f} {w:.2f} {h:.2f}" '
                 f'font-family="Helvetica, Arial, sans-serif"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fbfaf7"/>'
                 + "".join(body) + "</svg>")
@@ -864,7 +864,7 @@ class Obj:
             a, b = k, (k + 1) % n
             s.face([bot[a], bot[b], top[b], top[a]])
     def write(s, path, mtllib):
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.write(f"# greybox, metres, right-handed Y-up (X east, Z south)\nmtllib {mtllib}\n")
             for v in s.v: f.write(f"v {v[0]:.3f} {v[1]:.3f} {v[2]:.3f}\n")
             for x in s.f: f.write((x if isinstance(x, str) else "f " + " ".join(map(str, x))) + "\n")
@@ -973,7 +973,7 @@ def preview(o, out, title, size=2000):
 
 def pack(P):
     out = os.path.join(P.root, "build"); os.makedirs(os.path.join(out, "zones"), exist_ok=True)
-    with open(os.path.join(out, "greybox.mtl"), "w") as f:
+    with open(os.path.join(out, "greybox.mtl"), "w", encoding="utf-8") as f:
         for k, c in MTL.items(): f.write(f"newmtl {k}\nKd {c[0]} {c[1]} {c[2]}\n\n")
     allo = Obj(); rows = []; zids = [z for z in P.zones if P.zone(z)[1] is not None]
     for zid in zids:
@@ -994,13 +994,13 @@ def pack(P):
             z = sz(r, lv); w_, d_ = obb(r["polygon"]); n = sum(1 for pl in b.get("placements", []) if pl.get("room") == r["id"])
             rrows.append([zid, r["id"], r["name"], r.get("level", ""), z, r.get("ceiling_z", ""), round(area(r["polygon"]), 1), round(w_, 2), round(d_, 2),
                           r.get("use", ""), r.get("access", ""), r.get("floor", ""), r.get("walls", ""), r.get("ceiling", ""), r.get("light", ""), n, ";".join(r.get("open_to", []))])
-    with open(os.path.join(out, "rooms.csv"), "w", newline="") as f:
+    with open(os.path.join(out, "rooms.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["zone", "id", "name", "level", "z", "ceiling_z", "area_m2", "long_m", "short_m", "use", "access", "floor", "walls", "ceiling", "light", "furniture", "open_to"]); w.writerows(rrows)
     allo.write(os.path.join(out, "greybox.obj"), "greybox.mtl")
-    with open(os.path.join(out, "placements.csv"), "w", newline="") as f:
+    with open(os.path.join(out, "placements.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["zone", "id", "ref", "variant", "state", "level", "x", "y", "z", "rot_deg", "w", "d", "h", "mount", "line"]); w.writerows(rows)
     errs, warns = check(P, list(P.zones))
-    with open(os.path.join(out, "check.txt"), "w") as f:
+    with open(os.path.join(out, "check.txt"), "w", encoding="utf-8") as f:
         f.write(f"{len(errs)} errors, {len(warns)} warnings\n\n" + "\n".join(["ERROR " + e for e in errs] + ["WARN  " + w for w in warns]) + "\n")
     print(f"build/: greybox.obj ({len(allo.v)} verts), {len(zids)} zone OBJs, placements.csv ({len(rows)} rows), rooms.csv ({len(rrows)} rooms), check.txt ({len(errs)} errors, {len(warns)} warnings)")
 

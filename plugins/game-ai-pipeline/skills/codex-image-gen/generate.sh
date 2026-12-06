@@ -29,7 +29,12 @@ mkdir -p "$(dirname "$out")"
 say() { printf '[gen %s] %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 
 # Codex runs as node -> native binary; signal the whole tree so nothing is orphaned.
-kill_tree() { local p="$1" sig="$2" c; for c in $(pgrep -P "$p" 2>/dev/null); do kill_tree "$c" "$sig"; done; kill "-$sig" "$p" 2>/dev/null; }
+# Git Bash on Windows has no pgrep: let taskkill end the tree by its Windows pid.
+kill_tree() {
+  if ! command -v pgrep >/dev/null 2>&1 && [ -r "/proc/$1/winpid" ]; then
+    taskkill //T //F //PID "$(cat "/proc/$1/winpid")" >/dev/null 2>&1; return 0
+  fi
+  local p="$1" sig="$2" c; for c in $(pgrep -P "$p" 2>/dev/null); do kill_tree "$c" "$sig"; done; kill "-$sig" "$p" 2>/dev/null; }
 stop_codex() { kill_tree "$1" TERM; sleep 2; kill_tree "$1" KILL; }
 
 pid=""; log=""
@@ -41,7 +46,7 @@ pngs() { [ -n "$1" ] && [ -d "$gen_dir/$1" ] && find "$gen_dir/$1" -type f -name
 # One Codex run under the watchdog. Sets sid and why (empty on a clean exit).
 attempt() {
   sid=""; why=""; local t0=$SECONDS last=$SECONDS img_at="" n
-  log="$(mktemp -t codex-image-gen)"
+  log="$(mktemp "${TMPDIR:-/tmp}/codex-image-gen.XXXXXX")"
   # Codex collects its images in $gen_dir/<session id>/, so parallel jobs never swap images.
   # stdin is /dev/null: an open stdin makes `codex exec` wait for more input forever.
   # `--` ends options: codex's -i is variadic and would otherwise swallow the prompt as an image path.

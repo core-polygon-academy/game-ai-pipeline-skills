@@ -1,6 +1,6 @@
 """ART-Z03: art pass of zone 03 (Ticket Hall & Gate Line) on the accepted blockout, for three.js.
 
-    B="/Applications/Blender 4.5.app/Contents/MacOS/Blender"
+    B=<Blender 4.5 executable>   (macOS /Applications/Blender 4.5.app/Contents/MacOS/Blender, Windows .../blender.exe)
     "$B" -b blender/central-city_T-020.blend --python blender/scripts/art_z03/ART-Z03_build.py -- run
         -> blender/central-city_ART-Z03.blend  (T-020 is never written)
 

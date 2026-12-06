@@ -25,7 +25,7 @@ def data_uri(path: Path) -> str:
 def main() -> None:
     src = Path(sys.argv[1]).resolve()
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_name(src.stem + ".bundle.html")
-    html = src.read_text()
+    html = src.read_text(encoding="utf-8")
     cache, missing = {}, []
 
     def swap(m: re.Match) -> str:
@@ -43,7 +43,7 @@ def main() -> None:
 
     html = re.sub(r'((?:src|href|xlink:href)=["\'])([^"\']+)(["\'])', swap, html)
     html = re.sub(r'(url\(["\']?)([^"\')]+)(["\']?\))', swap, html)
-    out.write_text(html)
+    out.write_text(html, encoding="utf-8")
     print(f"{out} {out.stat().st_size / 1e6:.1f} MB, {len(cache)} images embedded")
     for ref in missing:
         print(f"missing: {ref}", file=sys.stderr)

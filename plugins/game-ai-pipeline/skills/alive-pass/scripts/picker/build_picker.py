@@ -32,7 +32,7 @@ def main():
     out = os.path.abspath(args[args.index('--out') + 1]) if '--out' in args else base
     web = os.path.join(out, 'web')
     os.makedirs(web, exist_ok=True)
-    spec = json.load(open(spec_path))
+    spec = json.load(open(spec_path, encoding="utf-8"))
 
     def jpg(src, name):
         src = os.path.join(base, src)
@@ -55,10 +55,10 @@ def main():
     data = {'title': spec.get('title', 'Concept picks'), 'key': spec.get('storage_key', 'alive-picks'),
             'intro': spec.get('intro', ''), 'fname': spec.get('feedback_name', 'concept-feedback.md'),
             'questions': spec.get('questions', []), 'areas': areas}
-    tpl = open(os.path.join(HERE, 'picker.template.html')).read()
+    tpl = open(os.path.join(HERE, 'picker.template.html'), encoding="utf-8").read()
     page = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
     page = page.replace('<!--TITLE-->', data['title'])
-    open(os.path.join(out, 'index.html'), 'w').write(page)
+    open(os.path.join(out, 'index.html'), 'w', encoding="utf-8").write(page)
     print(os.path.join(out, 'index.html'), f'{len(areas)} areas, {n_img} images')
 
 

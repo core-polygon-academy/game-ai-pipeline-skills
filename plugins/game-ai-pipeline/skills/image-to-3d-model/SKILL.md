@@ -20,7 +20,7 @@ A **pipeline** of stages. Each stage ends on a **check**: a measured fact (trian
   - Otherwise: `3d/<N>/` in the user's working directory.
   - Keep one copy of each file: point the brief at an existing reference image instead of copying it twice. Create a folder only when something goes into it; delete any still empty at the end.
   - Keep a `PROGRESS.md` there (stage, settings used, checks, what is pending) so a later session can resume.
-- **Blender**: newest `/Applications/Blender*.app` at 4.2 or later (`Contents/MacOS/Blender -b --version`). If only an older one exists, ask before installing the current LTS from download.blender.org. Every script here runs headless: `"$BLENDER" -b --python ${CLAUDE_SKILL_DIR}/scripts/<script>.py -- <args>`; each script's docstring lists its arguments and outputs.
+- **Blender**: the newest install at 4.2 or later, set as `BLENDER`: macOS `/Applications/Blender*.app/Contents/MacOS/Blender`, Windows `C:/Program Files/Blender Foundation/Blender */blender.exe`, Linux `blender` on PATH or the extracted folder's `blender`. Check it with `"$BLENDER" -b --version`. If only an older one exists, ask before installing the current LTS from download.blender.org. Every script here runs headless: `"$BLENDER" -b --python ${CLAUDE_SKILL_DIR}/scripts/<script>.py -- <args>`; each script's docstring lists its arguments and outputs.
 - **Browser**: Claude-in-Chrome tools, in a new tab per site; the user is already logged in to Hunyuan and Mixamo. If `list_connected_browsers` is empty, ask the user to connect the extension before the browser stages.
 - **Live Blender**: the scripts run headless. If you also inspect files in the user's open Blender (MCP), check `get_scene_info` first and work only in an empty or unsaved default scene. Say so in the report.
 
@@ -28,7 +28,7 @@ A **pipeline** of stages. Each stage ends on a **check**: a measured fact (trian
 
 Downloading needs the user's go-ahead: before the first one, list every file you will download (site, file, approximate size), and wait for a yes.
 
-Before each download, `touch /tmp/dl_marker`. Chrome either saves straight to `~/Downloads` under the site's filename (Mixamo: the upload name for the rig, the clip name for animations), or asks where to save. The native Save dialog is out of the agent's reach: if it appears, tell the user the exact folder and filename. After the download, find the file with `find 3d/<N> ~/Downloads -newer /tmp/dl_marker -name '*.<ext>'`, then move and rename it into the workspace yourself. A hidden `~/Downloads/.com.google.Chrome.*` file means a dialog is still waiting. A `name (1).fbx` that differs from `name.fbx` only at byte 28 (the FBX timestamp, `cmp` reports it) is a duplicate download.
+Before each download, `touch 3d/<N>/.dl_marker`. Chrome either saves straight to `~/Downloads` under the site's filename (Mixamo: the upload name for the rig, the clip name for animations), or asks where to save. The native Save dialog is out of the agent's reach: if it appears, tell the user the exact folder and filename. After the download, find the file with `find 3d/<N> ~/Downloads -newer 3d/<N>/.dl_marker -name '*.<ext>'`, then move and rename it into the workspace yourself, and delete the marker at the end. A `*.crdownload` file, or on macOS a hidden `~/Downloads/.com.google.Chrome.*` one, means the download or a dialog is still waiting. A `name (1).fbx` that differs from `name.fbx` only at byte 28 (the FBX timestamp, `cmp` reports it) is a duplicate download.
 
 ## 1. Brief
 

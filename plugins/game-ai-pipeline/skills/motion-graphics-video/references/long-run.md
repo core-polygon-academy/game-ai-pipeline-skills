@@ -48,7 +48,7 @@ Composition contract: $SKILL_DIR/references/composition.md.
 - Final: tools/qc.sh all PASS; contact sheet viewed.
 
 ## Cleanup
-- Kill journaled background processes (servers, generators); delete /tmp/<id>-* and $PV/tmp files.
+- Kill journaled background processes (servers, generators); delete the ticket's temp files (`<id>-*` in the system temp folder) and $PV/tmp files.
 - frames/ and renders/test are regenerable and may be deleted; never delete accepted versioned files.
 
 ## Checkpoint

@@ -14,10 +14,10 @@ SKILL = Path(__file__).resolve().parent.parent
 
 def main():
     idea_dir = Path(sys.argv[1]).resolve()
-    idea = json.loads((idea_dir / "idea.json").read_text())
+    idea = json.loads((idea_dir / "idea.json").read_text(encoding="utf-8"))
     rounds = {}
     for f in sorted(idea_dir.glob("r[0-9]*/round.json")):
-        rounds[f.parent.name] = json.loads(f.read_text())
+        rounds[f.parent.name] = json.loads(f.read_text(encoding="utf-8"))
     if not rounds:
         sys.exit(f"no rounds under {idea_dir}")
 
@@ -62,9 +62,9 @@ def main():
 
     data = {"idea": idea, "rounds": nodes}
     js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    tpl = (SKILL / "assets" / "index-template.html").read_text()
+    tpl = (SKILL / "assets" / "index-template.html").read_text(encoding="utf-8")
     out = idea_dir / "index.html"
-    out.write_text(tpl.replace("/*__INDEX_DATA__*/", js))
+    out.write_text(tpl.replace("/*__INDEX_DATA__*/", js), encoding="utf-8")
     print(f"{out} · {len(nodes)} rounds · live {sorted(live)}")
 
 

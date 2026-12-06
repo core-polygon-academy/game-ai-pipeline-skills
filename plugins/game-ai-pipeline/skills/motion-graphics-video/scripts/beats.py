@@ -57,7 +57,7 @@ def main():
     a = ap.parse_args()
     r = analyse(a.audio, a.beats_per_bar)
     if a.json:
-        with open(a.json, "w") as f:
+        with open(a.json, "w", encoding="utf-8") as f:
             json.dump(r, f, indent=1)
     print(f"{a.audio}: dur={r['duration_s']}s bpm={r['bpm_librosa']} (ibi {r['bpm_median_ibi']}) "
           f"first beats={r['beats_s'][:4]} downbeats={r['downbeats_s'][:6]}")

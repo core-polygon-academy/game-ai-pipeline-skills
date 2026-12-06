@@ -30,7 +30,7 @@ Codex CLI has a built-in image tool. `generate.sh` (next to this file) runs it h
 
 | Kind | Add to prompt | Check after |
 |---|---|---|
-| Texture (Blender / game) | "seamless tileable, top-down orthographic, flat even lighting, no baked shadows or highlights, fills the frame" | `magick in.png -roll +50%+50% /tmp/seam.png`, then Read it: seams show as a cross through the centre. Resize to power of two: `magick in.png -resize 1024x1024! in.png` |
+| Texture (Blender / game) | "seamless tileable, top-down orthographic, flat even lighting, no baked shadows or highlights, fills the frame" | `magick in.png -roll +50%+50% seam-check.png`, then Read it and delete it: seams show as a cross through the centre. Resize to power of two: `magick in.png -resize 1024x1024! in.png` |
 | Icon / sprite | "centered single object, transparent background, clear silhouette, readable at small size" | Transparency is real: `magick in.png -format '%[fx:p{0,0}.a]' info:` prints `0` |
 | Character design | "full body, neutral A-pose or turnaround front/side/back, plain background" | Anatomy, hands, consistent costume across views |
 | Concept art / illustration | medium and era ("gouache matte painting", "80s anime cel") plus camera and mood | Composition reads at thumbnail size |
@@ -47,7 +47,7 @@ Codex CLI has a built-in image tool. `generate.sh` (next to this file) runs it h
 | Image saved, Codex still running 30 s later | stop Codex, keep the image |
 | Attempt passes `--timeout` (default 240 s) | kill, retry |
 | Auth error in the log | stop, no retry |
-| Mac goes to sleep (drops Codex's connection) | `caffeinate -is` holds it awake while Codex runs; a lid-close sleep still happens, logs `clock jumped Ns`, and hits the timeout on wake |
+| Computer goes to sleep (drops Codex's connection) | on macOS `caffeinate -is` holds it awake while Codex runs; on Windows and Linux, ask the user to keep it awake. A lid-close sleep still happens, logs `clock jumped Ns`, and hits the timeout on wake |
 
 `--retries N` (default 1) sets the extra attempts. Every kill takes Codex's whole process tree, including when the script itself is killed, so stopping a `generate.sh` job is the way to stop its Codex. Raise `--timeout` for `--count` above 2; when `timeout × (retries + 1)` passes 9 minutes, run the call as a background job.
 

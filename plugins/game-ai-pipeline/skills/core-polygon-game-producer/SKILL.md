@@ -13,7 +13,7 @@ You are the **producer**: you read the project, find its **frontier** (the earli
 bash "${CLAUDE_SKILL_DIR}/scripts/scan.sh" "<project root>"
 ```
 
-The scan matches by name only, at any depth. Open every hit that could be a hand-off artifact (idea, GDD, asset manifest, spec, tickets, bug log) and read enough to judge it against its exit check; read `.docx` through `textutil -convert txt -stdout`. A file that exists but is a stub fails its check. When the folder holds several games or engine projects, ask which one this session is about.
+The scan matches by name only, at any depth. Open every hit that could be a hand-off artifact (idea, GDD, asset manifest, spec, tickets, bug log) and read enough to judge it against its exit check; read a `.docx` as text with `python3 -c "import re,sys,zipfile; print(re.sub(r'<[^>]+>', ' ', zipfile.ZipFile(sys.argv[1]).read('word/document.xml').decode('utf-8')))" <file>`. A file that exists but is a stub fails its check. When the folder holds several games or engine projects, ask which one this session is about.
 
 **Done when** each of the seven stages is marked *passed*, *partial (what is missing)* or *not started*, with the file that proves it.
 

@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--stems", help="also write bgm/sfx/vo stems (pre-loudnorm) to this folder")
     a = ap.parse_args()
 
-    cs = json.load(open(a.cues))
+    cs = json.load(open(a.cues, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(a.cues))
     fps = cs.get("fps", 30)
     dur = cs.get("duration_s") or sys.exit("cue sheet needs duration_s")

@@ -52,6 +52,11 @@ Add this to a project's `.claude/settings.json`. Anyone who opens and trusts the
 | 09 Audio and VFX | `browser-audio-production` | BGM and SFX from Pixabay, voiceover from Google AI Studio |
 | 10 Asset Bible | `asset-preproduction` | Asset list, bible sheets, gathering, review and a one-page asset board |
 | 13 Shipping and Marketing | `motion-graphics-video` | Code-built motion-graphics trailer or explainer as an MP4 |
+| Playtest | `simulate-playthrough` | Traces the game code to answer pacing questions ("how long until chapter 2?") and checks each system is actually wired up |
+| Any stage | `research-first-workflow` | Researches the domain first, saves principles and a reading list to `research/`, then does the task citing them |
+| Any stage | `trashcan` | Backs files up to `trashcan/` before an agent deletes or rewrites them, and restores them on request |
+| Any stage | `explain-simply` | Recaps finished work in plain words (cause, changes, problems, your next step) in `docs/explanations/` |
+| Any stage | `long-horizon-task-clean-up` | Finds finished or abandoned `long-horizon-task` runs, archives each to one zip, and restores them |
 
 Several skills call each other: `design-exploration`, `landscape-architect-team` and `alive-pass` make images through `codex-image-gen`, and `alive-pass` runs its polish pass with `long-horizon-task`. Install the whole plugin rather than copying single folders.
 
@@ -62,13 +67,20 @@ Several skills call each other: `design-exploration`, `landscape-architect-team`
 | [Claude Code](https://claude.com/claude-code) | all |
 | [Codex CLI](https://github.com/openai/codex), signed in | `codex-image-gen` and every skill that makes images: `character-from-photo`, `design-exploration`, `landscape-architect-team`, `alive-pass`, `asset-preproduction`, `motion-graphics-video`, `image-to-3d-model` |
 | [Blender](https://www.blender.org/download/) 4.2+ | `image-to-3d-model`, `alive-pass`, `asset-preproduction`, `long-horizon-task` (for Blender work) |
-| Python 3 | `design-exploration`, `landscape-architect-team`, `long-horizon-task`, `alive-pass`, `motion-graphics-video` |
+| Python 3 | `design-exploration`, `landscape-architect-team`, `long-horizon-task`, `long-horizon-task-clean-up`, `trashcan`, `alive-pass`, `motion-graphics-video` |
 | Node.js 20+ (npm, Playwright) and Google Chrome | `alive-pass`, `motion-graphics-video` |
 | ffmpeg | `motion-graphics-video`, `asset-preproduction` |
+| ImageMagick 7 (`magick`) | `codex-image-gen`, `motion-graphics-video`, `alive-pass`, `landscape-architect-team` |
 | Claude in Chrome extension | `image-to-3d-model` (Hunyuan 3D, Mixamo), `browser-audio-production` (Pixabay, Google AI Studio) |
 | Unity 2022.3 LTS (URP) | optional: `image-to-3d-model` Unity export |
 
-On macOS: `brew install python node ffmpeg librsvg` and `npm install -g @openai/codex`.
+The skills run on Windows, macOS and Linux:
+
+- **macOS:** `brew install python node ffmpeg imagemagick librsvg`
+- **Windows:** `winget install Git.Git Python.Python.3.12 OpenJS.NodeJS.LTS Gyan.FFmpeg ImageMagick.ImageMagick`. Claude Code on Windows runs commands in Git Bash, which the skills' shell scripts need. If `python3` opens the Microsoft Store, turn off the `python3` entry under Settings › Apps › Advanced app settings › App execution aliases; the skills then fall back to `python` or `py -3`.
+- **Linux (Debian/Ubuntu):** `sudo apt install python3 nodejs npm ffmpeg imagemagick librsvg2-bin`, plus Google Chrome or Chromium.
+
+Then `npm install -g @openai/codex` on all three. Scripts that use Chrome find it on PATH or in its default install folder; set `CHROME` to its executable if it lives elsewhere. Set `BLENDER` to the Blender executable the same way.
 
 ## Example project
 

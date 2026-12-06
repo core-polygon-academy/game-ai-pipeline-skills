@@ -1,8 +1,8 @@
 {
   "name": "game-ai-pipeline",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "license": "MIT",
-  "description": "The 11 skills taught in the Core Polygon Academy AI game pipeline course (ideation, 2D, 3D, audio, asset bible, trailer) plus a game producer that tracks the project stage and picks the next skill.",
+  "description": "The 11 skills taught in the Core Polygon Academy AI game pipeline course (ideation, 2D, 3D, audio, asset bible, trailer) plus a game producer that tracks the project stage and picks the next skill, and workflow helpers: file backups, plain-language recaps, research-first work, playthrough simulation and long-run clean-up.",
   "author": {
     "name": "Core Polygon Academy"
   },

@@ -22,6 +22,8 @@ If the `web-design-engineer` skill is installed, run it; its checkpoints (design
 
 ## Stills
 
+`BLENDER` is the Blender 4.2+ executable (macOS `/Applications/Blender.app/Contents/MacOS/Blender`, Windows `C:/Program Files/Blender Foundation/Blender <version>/blender.exe`, Linux `blender`).
+
 ```bash
 "$BLENDER" -b --python $SKILL_DIR/scripts/render_board_stills.py -- \
   docs/assets/board/stills name=path[:clip[:frame]][@scale] ...
@@ -32,15 +34,16 @@ It renders a transparent orthographic 3/4-front still of a GLB or rigged `.blend
 ## Export
 
 ```bash
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"   # Windows: "/c/Program Files/Google/Chrome/Application/chrome.exe"; Linux: google-chrome
 B="$PWD/docs/assets/board/Preproduction Asset Board"
+url="file://${B// /%20}.html"; command -v cygpath >/dev/null && url="file:///$(cygpath -m "$B" | sed 's/ /%20/g').html"   # Git Bash
 for s in 1 2; do
   out="$B.png"; [ $s = 2 ] && out="$B@2x.png"
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --window-size=1920,1080 \
     --force-device-scale-factor=$s --virtual-time-budget=8000 --allow-file-access-from-files \
-    --screenshot="$out" "file://${B// /%20}.html"
+    --screenshot="$out" "$url"
 done
-sips -g pixelWidth -g pixelHeight "$B.png" "$B@2x.png"
+magick identify -format '%f %wx%h\n' "$B.png" "$B@2x.png"
 ```
 
 `--virtual-time-budget` gives web fonts and images time to load before capture; `--allow-file-access-from-files` lets the relative asset paths resolve. Then read the 1× PNG: clipped text, overflowing panels or broken images mean fix the HTML and export again.
