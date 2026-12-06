@@ -39,6 +39,8 @@ One project per folder. A `start` where `.long-horizon/` already exists becomes 
   FINAL.md         end report
 ```
 
+`.long-horizon/` is the run's own record and gets archived once the run ends (long-horizon-task-clean-up zips it). Deliverables live in the project tree: pages and decks show copies of renders placed in the project's images folder, and scripts, hooks and build tools the project keeps go under its own folders. `evidence/` holds proof for verification and nothing the project needs.
+
 The **profile** (`profiles/<name>.md`, or `.long-horizon/profile.md`) defines, for its domain, how a ticket is verified, how its side effects are cleaned up, how it is checkpointed, and which resources are exclusive. Read it before planning, resuming or verifying.
 
 ## The run loop
@@ -56,7 +58,9 @@ The run is unattended: the plan was approved once, and from here you decide alon
    - Fail on attempt 2 → `L fail <id> --reason "..."`.
    - Needs something only the user can give → `L block <id> --reason "..."` and move on. That means logging in, accepting terms, paying, passing a CAPTCHA, or facts only they hold. An approval, gate, sign-off, spend or retry is not on that list. Settle it yourself under the profile's **Decision style**, whose default is decided by the master and reported afterwards, unless the user says otherwise. Log it with `L decide --impact high`.
 5. **Check usage.** When a usage warning reports the 5-hour or weekly limit at 80 % or more, or a subagent dies on a rate limit: let running tickets finish and settle, start nothing new, `L pause --reason "usage limit" --until "<reset time>"`, notify (below) and stop. Paused time is excluded from the ETA. Otherwise go to 1.
-6. **End of queue.** Pending tickets remain but all are blocked or failed → `L halt --reason "..."`, notify, list each blocker with what it needs, stop. Nothing remains → write `FINAL.md` (below), `L finish`, notify.
+6. **End of queue.** Pending tickets remain but all are blocked or failed → `L halt --reason "..."`, notify, list each blocker with what it needs, stop. Nothing remains → make the project stand alone (below), write `FINAL.md` (below), `L finish`, notify.
+
+**Stand alone**: search the project, outside `.long-horizon/`, for paths into it. Pages that show its images get a copy of each image in the project's images folder and the link rewritten; scripts, hooks or configs that run files kept in it get those files moved into the project tree. Done when only notes citing evidence still point inside.
 
 Keep your own context **thin**: subagent summaries are capped at 15 lines, deliverables stay on disk, and the next action always comes from `L status`, not from memory.
 

@@ -26,6 +26,11 @@ When the spec leaves a choice open that matters beyond this ticket, choose, then
     --choice "..." --why "..." --alternatives "..." --reversible "yes (how) | no" --impact low|medium|high
 Skip trivial choices (names, ordering).
 
+Deliverables go in the project tree. .long-horizon/ is run state that gets archived when the
+run ends: save proof renders to .long-horizon/evidence/, and when a page, deck or board you
+build shows one, copy it into the project's images folder and link the copy. Scripts and
+tools the project keeps go in project folders.
+
 Before returning, check each acceptance criterion yourself and remove your own temporary
 side effects that are not deliverables. Leave version control commits to the master.
 

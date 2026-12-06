@@ -3,7 +3,7 @@ name: alive-pass
 description: >-
   Takes a game or fiction place from architecture design doc to a lived-in 3D scene: greybox
   walkable demo, a modelled and textured area, target concept art painted over demo
-  screenshots, then a ticketed polish pass until the scene matches the concept. Use when the
+  screenshots, then a polish loop that converges each area on its concept. Use when the
   user wants a design doc turned into a walkable greybox, or a 3D area (landscape or interior)
   polished, dressed or made to feel alive like its concept art; starts at whatever stage the
   project has reached.
@@ -63,8 +63,10 @@ Done when every view has one approved image saved in the project's images folder
 
 ## 5. Polish
 
-Turn the gap between demo and approved concept into tickets and run them with `/long-horizon-task`. Read [references/polish-plan.md](references/polish-plan.md) before planning.
+Make each area **converge** on its approved concept: rounds of work per area, each scored against the gap list, run with `/long-horizon-task`. Read [references/polish-plan.md](references/polish-plan.md) before planning.
 
-Done when the long-horizon plan is approved (its own gate) and running. Its `FINAL.md` closes the alive pass: report the gap list score and the final demo | concept sheets.
+**Gate:** the user sets a mode per area. **quality** loops rounds until the area converges, then moves to the next area. **time** gives the area a fixed round budget, then moves on. Record the modes in `ALIVE.md`.
+
+Done when every quality area has converged and been approved (or accepted by the user at a stall), and every time area has used its round budget. The run's `FINAL.md` closes the alive pass: each area's score and round history, and the final demo | concept sheets.
 
 **Touch-ups while it runs.** The user will walk the demo mid-pass and ask for fixes ("too bright", "too orange"). These touch the files the running ticket holds (z06: the dusk look in `config.js` was being edited by T-012), so before editing, pause the task (`/long-horizon-task` pause) or wait for the current ticket, then record the touch-up as a ticket or a State entry in `profile.md` so later tickets build on it. Otherwise the touch-up and the ticket's work end up tangled in the same files and one commit.

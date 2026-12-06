@@ -16,7 +16,7 @@ If the `web-design-engineer` skill is installed, run it; its checkpoints (design
 - **Design system:** the project's style guide bible (palette hex values, fonts, title emblem), so the board looks like the game it documents.
 - **Header:** project, scope tier, engine, date, manifest path, and status chips with counts from the manifest (approved, awaiting user review, blocked).
 - **Panels:** one per manifest category that has rows. Visual categories (characters, backgrounds, props, UI, bibles) get thumbnails and most of the area; audio and other text-only rows get a compact list.
-- **Thumbnails:** `<img src>` the real asset files by path relative to the board folder; copy nothing. 3D models appear as stills, and characters stand in one lineup at true relative height.
+- **Thumbnails:** `<img src>` the real asset files by path relative to the board folder; copy nothing. A picture that exists only as run output (anything under `.long-horizon/`, such as a turnaround render) is not an asset file: copy it into `stills/` and link that, so the board survives the run being archived. 3D models appear as stills, and characters stand in one lineup at true relative height.
 - **Captions:** the spec the team acts on. 3D: height, triangles, bones, clip names. 2D: size and states. Audio: duration and loop.
 - **Gaps:** blocked and pending rows appear with their reason.
 

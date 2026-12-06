@@ -11,7 +11,7 @@ Inside Claude Code:
 /plugin install game-ai-pipeline@core-polygon-academy
 ```
 
-Restart Claude Code and the skills are ready. Ask in plain words ("give me five variations of this character") or call one by name, e.g. `/game-ai-pipeline:design-exploration`.
+Restart Claude Code and the skills are ready. Not sure where to start? Ask "what's next for my game?" in your project folder, or run `/game-ai-pipeline:core-polygon-game-producer`. Ask in plain words ("give me five variations of this character") or call one by name, e.g. `/game-ai-pipeline:design-exploration`.
 
 Update to the latest version with `/plugin marketplace update core-polygon-academy`.
 
@@ -40,6 +40,7 @@ Add this to a project's `.claude/settings.json`. Anyone who opens and trusts the
 
 | Section | Skill | What it does |
 |---|---|---|
+| All stages | `core-polygon-game-producer` | Reads the project folder, finds its production stage, sets up the engine and its MCP bridge, and walks you to the next step with the right skill |
 | 05 Ideation and Concept | `graphic-design-prompt` | Art-directed image prompt brief for any visual |
 | 05 Ideation and Concept | `character-from-photo` | Original character, profile and character sheets from a reference photo |
 | 05 Ideation and Concept | `design-exploration` | 3–10 scored design variations as a slide deck, iterated round by round |

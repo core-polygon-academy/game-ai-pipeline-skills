@@ -2,7 +2,7 @@
 
 Build the deck on a responsive slide engine: a 1920×1080 stage scaled to fit the window, ← → Space to move between slides, and a 1-indexed `data-screen-label` on each slide. If the `web-design-engineer` skill is installed, use the engine in its `references/advanced-patterns.md` section "Responsive Slide Engine"; otherwise write one to that spec. Design the deck's look from the style bible: its palette for backgrounds and accents, its signage style for headings, so the deck feels like a document from inside the world.
 
-`index.html` sits in the project root and references `images/…` and `*/plan.svg` by relative path. Inline the master `plan.svg` only on the zone-index slide, where it carries links.
+`index.html` sits in the project root and references `images/…` and `*/plan.svg` by relative path. A progress shot that exists only in a long-horizon run's `.long-horizon/evidence/` goes into `images/` as `progress-<what it shows>.png` first, so the deck survives the run being archived. Inline the master `plan.svg` only on the zone-index slide, where it carries links.
 
 ## Slide order
 

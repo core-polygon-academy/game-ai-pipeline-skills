@@ -10,6 +10,7 @@ SKILLS=(
   codex-image-gen
   image-to-3d-model long-horizon-task landscape-architect-team alive-pass
   browser-audio-production asset-preproduction motion-graphics-video
+  core-polygon-game-producer
 )
 for s in "${SKILLS[@]}"; do
   [ -f "$SRC/$s/SKILL.md" ] || { echo "missing $SRC/$s/SKILL.md" >&2; exit 1; }
